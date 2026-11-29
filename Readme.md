@@ -19,7 +19,7 @@ Equipo 4
 ## 1. QUÉ ES LA SOLUCIÓN
 
 Es una aplicación para gestionar imprevistos en despachos de
-camiones. Permite que el despachador de planta registre rápidamente un
+camiones. Permite que el Coordinador de Despacho registre rápidamente un
 imprevisto (camión no disponible, retraso en carga/descarga o ruta
 bloqueada) y que ese cambio se notifique automáticamente (WhatsApp,
 correo o app) a las personas afectadas, dejando un historial trazable
@@ -34,7 +34,7 @@ riesgos de ruta y cuellos de botella en carga/descarga?
 
 La solución se compone de tres capas:
 - **Registro:** historial trazable del imprevisto y su resolución.
-- **Interacción:** tablero donde el despachador ingresa el cambio.
+- **Interacción:** tablero donde el Coordinador de Despacho ingresa el cambio.
 - **Automatización (capa dominante):** envío automático de la
   notificación a las áreas afectadas, sin que nadie tenga que
   "correr la voz" por llamadas o radio.
@@ -70,7 +70,7 @@ movimiento de materias primas entre faenas mineras y las empresas de
 transporte que les prestan servicio (ej. Enaex S.A.).
 
 **Usuarios directos:**
-- Coordinador/a de despachos de planta: hoy coordina la salida y
+- Coordinador de Despacho: hoy coordina la salida y
   llegada de camiones por radio y planillas; es quien registra los
   imprevistos.
 - Conductores de flota: registran o consultan el estado de sus rutas
@@ -147,18 +147,18 @@ muestra el folio y el estado de los avisos.
 
 **Roadmap:**
 - **Ahora:**
-  - El despachador identifica el despacho y el camión afectado.
-  - El despachador registra el imprevisto y sus consecuencias.
-  - Despachador, jefe y cliente obtienen el número de caso para
+  - El Coordinador de Despacho identifica el despacho y el camión afectado.
+  - El Coordinador de Despacho registra el imprevisto y sus consecuencias.
+  - Coordinador de Despacho, jefe y cliente obtienen el número de caso para
     consultas posteriores.
 - **Próximo:**
   - El cliente puede confirmar recepción.
   - Los involucrados (jefe, cliente, transportista) reciben
     automáticamente los cambios de estado.
-  - El despachador revisa estado e historial por número de caso.
+  - El Coordinador de Despacho revisa estado e historial por número de caso.
 - **Después:**
-  - El despachador comunica la resolución del imprevisto.
-  - El despachador puede cerrar un imprevisto resuelto,
+  - El Coordinador de Despacho comunica la resolución del imprevisto.
+  - El Coordinador de Despacho puede cerrar un imprevisto resuelto,
     conservando los antecedentes.
   - Los involucrados reciben una actualización automática al
     cerrarse el caso.

@@ -17,7 +17,7 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 | | |
 |---|---|
-| **Rol** | Como Coordinador/a de despachos de planta, |
+| **Rol** | Como Coordinador de Despacho, |
 | **Acción** | quiero registrar un imprevisto de un despacho en curso, indicando la planta, el tipo de imprevisto (carga no lista, retraso o camión en espera) y una breve descripción, |
 | **Beneficio** | para que el aviso quede con folio y el jefe de operaciones y el conductor se enteren sin tener que llamarlos uno a uno. |
 
@@ -25,7 +25,7 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 | | |
 |---|---|
-| **Rol** | Como Coordinador/a de despachos de planta, |
+| **Rol** | Como Coordinador de Despacho, |
 | **Acción** | quiero buscar el despacho afectado por planta o por patente del camión, |
 | **Beneficio** | para encontrarlo rápido aunque haya retiros en varias plantas al mismo tiempo. |
 
@@ -49,7 +49,7 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 | | |
 |---|---|
-| **Rol** | Como Coordinador/a de despachos de planta, |
+| **Rol** | Como Coordinador de Despacho, |
 | **Acción** | quiero ver, junto al folio del imprevisto, si cada aviso fue enviado o falló, |
 | **Beneficio** | para saber a quién tengo que contactar directamente. |
 

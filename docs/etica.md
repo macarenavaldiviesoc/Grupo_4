@@ -4,7 +4,7 @@
 
 | Actor | Tarea que deja de hacer | Cómo se redefine su rol | Riesgo |
 |---|---|---|---|
-| Ejecuta: Coordinador/a de despachos | Llamar uno por uno a jefe y conductor | Registra el imprevisto y el sistema avisa por él | Si no registra a tiempo, nadie se entera |
+| Ejecuta: Coordinador de Despacho | Llamar uno por uno a jefe y conductor | Registra el imprevisto y el sistema avisa por él | Si no registra a tiempo, nadie se entera |
 | Decide/supervisa: Jefe/a de Operaciones | Monitorear cada despacho por radio | Revisa alertas por correo y decide si interviene | Si no revisa el correo, no interviene a tiempo |
 | Excluido: Conductor/a sin cobertura en ruta, o con teléfono básico/antiguo sin apps de correo cómodas | Enterarse por radio en tiempo real | Depende de un correo que puede no llegarle o que no puede revisar bien desde su teléfono | Sigue una ruta desactualizada sin saberlo |
 
@@ -12,10 +12,10 @@
 
 | Campo | Dato personal | Finalidad (historia) | Quién accede | Conservación |
 |---|---|---|---|---|
-| Planta o patente (P1) | No | HU-02: ubicar el despacho | Coordinador/a | 12 meses desde el cierre del caso |
-| Tipo de imprevisto (P2) | No | HU-01: clasificar el imprevisto | Coordinador/a, Jefe/a | 12 meses desde el cierre del caso |
-| Descripción breve (P2) | No (texto libre) | HU-01: detallar qué pasó | Coordinador/a, Jefe/a, Conductor/a | 12 meses desde el cierre del caso |
-| Nombre y correo del destinatario (P2, P4) | Sí | HU-03/HU-04: enviar el aviso a la persona correcta | Sistema (envío), Coordinador/a (ver estado) | En el aviso: 12 meses desde el cierre del caso. En la ficha del usuario: se eliminan 12 meses después de que la persona queda inactiva |
+| Planta o patente (P1) | No | HU-02: ubicar el despacho | Coordinador de Despacho | 12 meses desde el cierre del caso |
+| Tipo de imprevisto (P2) | No | HU-01: clasificar el imprevisto | Coordinador de Despacho, Jefe/a | 12 meses desde el cierre del caso |
+| Descripción breve (P2) | No (texto libre) | HU-01: detallar qué pasó | Coordinador de Despacho, Jefe/a, Conductor/a | 12 meses desde el cierre del caso |
+| Nombre y correo del destinatario (P2, P4) | Sí | HU-03/HU-04: enviar el aviso a la persona correcta | Sistema (envío), Coordinador de Despacho (ver estado) | En el aviso: 12 meses desde el cierre del caso. En la ficha del usuario: se eliminan 12 meses después de que la persona queda inactiva |
 
 **Plazo propuesto por el equipo:** 12 meses permite comparar los imprevistos de un año
 completo (temporadas, plantas y rutas que se repiten) sin guardar datos personales

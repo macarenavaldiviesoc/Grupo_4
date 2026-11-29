@@ -64,7 +64,7 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
 - **P0 · Inicio de sesión** es la pantalla con la que comienza la app en el
   prototipo ([p0-inicio-sesion.jpg](capturas/p0-inicio-sesion.jpg)). La PoC
   publicada no la incluye: en el camino delgado no hay login y todas las
-  acciones se asocian a un coordinador fijo de prueba (ver
+  acciones se asocian a un Coordinador de Despacho fijo de prueba (ver
   [arquitectura.md](arquitectura.md), «Inicio de sesión en esta etapa»).
 - **Se quitó «← Volver» de P4 y P4b (23-11-2026).** En la prueba de la PoC en
   Vercel se detectó que ese botón regresaba a P2 con los datos aún escritos y, al
@@ -78,7 +78,7 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
 
 | Pantalla | Historia | Criterio que verifica | Simulado | Funcional |
 |---|---|---|---|---|
-| P0 · Inicio de sesión | — (sin historia de usuario) | Solo una cuenta de despachador entra a la app | Validación de usuario y clave, recuperar contraseña | Ingresar, navegación a P1 |
+| P0 · Inicio de sesión | — (sin historia de usuario) | Solo una cuenta de Coordinador de Despacho entra a la app | Validación de usuario y clave, recuperar contraseña | Ingresar, navegación a P1 |
 | P1 · Buscar despacho | HU-02 | Se elige un despacho en curso antes de registrar | Lista de despachos de ejemplo | Búsqueda, selección, navegación a P2 |
 | P1 vacío | HU-02 (estado vacío) | Si la búsqueda no encuentra nada, se dice por qué y no queda una lista en blanco | Resultado de búsqueda vacío | Mensaje «No hay despachos en curso en esta planta», Buscar de nuevo |
 | P2 · Registrar imprevisto | HU-01 | Tipo y descripción obligatorios | Envío real de la notificación | Validación del tipo, Confirmar, Volver |

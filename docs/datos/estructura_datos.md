@@ -146,7 +146,7 @@ erDiagram
 | Tabla origen (1) | Tabla destino (N) | Cardinalidad | Significado |
 |---|---|---|---|
 | CARGOS | USUARIOS | 1 : N (N : 1 al revés) | Un cargo puede tener muchos usuarios; cada usuario tiene un solo cargo |
-| USUARIOS (despachador) | DESPACHOS | 1 : N | Un despachador registra muchos despachos |
+| USUARIOS (Coordinador de Despacho) | DESPACHOS | 1 : N | Un Coordinador de Despacho registra muchos despachos |
 | USUARIOS (jefe de operaciones) | DESPACHOS | 1 : N | Un jefe de operaciones supervisa muchos despachos; cada despacho tiene un jefe responsable, que es a quien se notifica (paso 4 del caso de uso) |
 | USUARIOS (conductor) | VEHICULOS | 1 : N | Cada vehículo tiene a lo sumo un conductor asignado actualmente; un mismo conductor puede figurar como asignado en más de un vehículo. El modelo no guarda el historial de asignaciones |
 | EMPRESAS_TRANSPORTE | VEHICULOS | 1 : N | Una empresa de transporte posee varios camiones |
@@ -172,7 +172,7 @@ erDiagram
 
 | id_cargo | nombre_cargo | descripcion |
 |---|---|---|
-| 1 | Despachador | Registra imprevistos en el despacho de camiones y comunica cambios |
+| 1 | Coordinador de Despacho | Registra imprevistos en el despacho de camiones y comunica cambios |
 | 2 | Conductor | Conduce el vehículo asignado y consulta el estado de sus rutas |
 | 3 | Jefe de Operaciones | Recibe por correo el aviso del imprevisto para decidir qué hacer |
 
@@ -240,6 +240,8 @@ erDiagram
 
 **Obligatorios:** `id_despacho`, `id_vehiculo`, `id_despachador`, `id_jefe_operaciones`, `origen`, `destino`, `fecha_programada`, `estado`
 (cada registro debe tener **al menos uno** de `id_cliente` o `id_planta` lleno)
+
+> `id_despachador` es el nombre técnico de la columna en la base de datos (Supabase) y corresponde al **Coordinador de Despacho**. No se renombra porque la PoC la usa directamente.
 
 `id_vehiculo` es el camión **actual** del despacho; si un imprevisto provoca un cambio de camión, el original queda guardado en `IMPREVISTOS.id_vehiculo_original`.
 `destino` es el punto específico de entrega (bodega, andén, polvorín), no el nombre del cliente, que ya está en CLIENTES.

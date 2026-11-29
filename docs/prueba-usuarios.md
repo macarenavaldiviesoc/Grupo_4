@@ -3,12 +3,12 @@
 ## 1. Objetivo, hipótesis y alcance
 
 **Pregunta que responde la prueba:** una persona que cumple el rol de
-coordinador/a de despachos, ¿entiende y logra completar sola el flujo
+Coordinador de Despacho, ¿entiende y logra completar sola el flujo
 principal (encontrar el despacho afectado, registrar el imprevisto y saber
 si los avisos llegaron) usando el prototipo?
 
 **Hipótesis (retoma la del Avance 2):**
-Creemos que un/a coordinador/a de despachos, sin que nadie le explique qué
+Creemos que un Coordinador de Despacho, sin que nadie le explique qué
 hacer, podrá registrar un imprevisto y confirmar a quién se avisó usando el
 prototipo. Lo sabremos cuando observemos que completa el registro del
 imprevisto y lee el estado de los avisos sin pedir ayuda ni perderse en el
@@ -19,13 +19,13 @@ camino.
   asociadas a roles de trabajo.
 - No se prueba la resolución ni el cierre del imprevisto (no está en el
   prototipo actual).
-- Para el perfil de coordinador/a (P1), la prueba se hace en un entorno
+- Para el perfil de Coordinador de Despacho (P1), la prueba se hace en un entorno
   controlado, con el prototipo en una pantalla. El conductor que ha quedado
   sin señal en ruta (perfil excluido, P2) **sí se incluye**, en sus
   condiciones reales (ver secciones 3 y 5).
 
 Participantes de referencia para los umbrales de esta sección: **5
-personas** que cumplan el perfil de coordinador/a de despachos o un rol
+personas** que cumplan el perfil de Coordinador de Despacho o un rol
 similar de logística.
 
 ## 2. Tareas, métricas y umbral
@@ -63,7 +63,7 @@ opina sobre si conviene adoptarla.
 
 | Perfil | Usuario o stakeholder | N.º | Cómo se contacta | Por qué |
 |---|---|---|---|---|
-| P1 · Coordinador/a de despachos de planta (minería) | Usuario | 5 | A través de la coordinadora ya entrevistada  y personas con cargos similares | Ejecuta HU-01, HU-02 y HU-05 directamente en el prototipo; representa a quien usará la app a diario |
+| P1 · Coordinador de Despacho (minería) | Usuario | 5 | A través de la coordinadora ya entrevistada  y personas con cargos similares | Ejecuta HU-01, HU-02 y HU-05 directamente en el prototipo; representa a quien usará la app a diario |
 | P2 · Conductor/a sin cobertura en ruta o con teléfono básico/antiguo | Usuario | 5 | Conductor de transporte minero como rol similar | Es el perfil que docs/etica.md (B1) identifica como excluido; probarlo como usuario permite observar si realmente puede recibir y leer el aviso (HU-04) en sus condiciones reales, en vez de solo asumirlo |
 | S1 · Jefe/a de Operaciones | Stakeholder | 0 | De momento no se planea contactar debido a que no es el usuario principal y solo es evaluar notificaciones | Según HU-03 solo recibe el aviso por correo y decide si interviene; no ejecuta pantallas, pero sus condiciones para confiar en el aviso afectan si la solución se adopta |
 | S2 · Jefe de logística / supervisor de operaciones | Stakeholder | 0 | De momento no se planea contactar debido a que no es el usuario principal y solo es evaluar notificaciones| Según Readme.md ("Quién autoriza/decide") es quien aprueba cambios en el proceso de despacho; no usa la app, pero decide si el equipo puede adoptarla |
@@ -75,7 +75,7 @@ Este plan cubre las sesiones con **usuarios** (P1 y P2, sección 3), que son
 quienes ejecutan tareas en el celular y por eso se pueden grabar en pantalla.
 Los stakeholders (S1, S2) no se consultan debido a que solo es una notificación y no uso.
 
-**Número de sesiones:** 10 en total — 5 con P1 (Coordinador/a de despachos)
+**Número de sesiones:** 10 en total — 5 con P1 (Coordinador de Despacho)
 y 5 con P2 (Conductor/a, perfil excluido), una sesión por participante.
 
 **Duración:** máximo 20 minutos por sesión, incluyendo el tiempo de

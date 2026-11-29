@@ -1,16 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
+  LIMITES,
   TIPOS_IMPREVISTO,
+  validarImprevistoInput,
   type DespachoItem,
   type ImprevistoCreadoResponse,
 } from "@/lib/imprevistos";
+import { mensajeDeError } from "@/lib/mensajes";
 
 type Screen = "P1" | "P2" | "P4";
 
 export default function ImprevistosFlow() {
+  const router = useRouter();
   const [screen, setScreen] = useState<Screen>("P1");
+  const [duplicado, setDuplicado] = useState<{ id: number; folio: string } | null>(null);
 
   // Estado P1 · Buscar despacho
   const [despachos, setDespachos] = useState<DespachoItem[]>([]);
@@ -39,11 +46,15 @@ export default function ImprevistosFlow() {
     setLoadError(null);
     try {
       const response = await fetch("/api/despachos", { cache: "no-store" });
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
+      if (response.status === 401) {
+        router.replace("/login?next=/imprevistos/nuevo");
+        return;
+      }
       if (!response.ok) {
         throw new Error(
-          data?.error || "No se pudieron cargar los despachos en curso."
+          mensajeDeError(data, "No se pudieron cargar los despachos en curso.")
         );
       }
 
@@ -53,14 +64,14 @@ export default function ImprevistosFlow() {
       setDespachos(lista);
     } catch (err) {
       setLoadError(
-        err instanceof Error
+        err instanceof Error && !(err instanceof TypeError)
           ? err.message
-          : "No fue posible conectar con el servidor."
+          : "No hay conexión con el servidor (problema de red). Revisa tu conexión y presiona Reintentar."
       );
     } finally {
       setLoadingDespachos(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     void cargarDespachos();
@@ -95,14 +106,28 @@ export default function ImprevistosFlow() {
 
   const handleConfirmar = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!selectedDespacho || submitting) return;
+    if (!selectedDespacho || submitting) return; // evita el doble envío
 
-    setSubmitting(true);
     setFormError(null);
     setErrorField(null);
+    setDuplicado(null);
 
+    // Primera capa: validación en el formulario, con las mismas reglas y
+    // mensajes que el servidor (lib/imprevistos.ts). El servidor vuelve a
+    // validar porque una solicitud puede llegar sin pasar por esta pantalla.
+    const local = validarImprevistoInput({
+      id_despacho: selectedDespacho.id_despacho,
+      tipo,
+      descripcion,
+    });
+    if (!local.ok) {
+      setFormError(local.error);
+      setErrorField(local.field);
+      return;
+    }
+
+    setSubmitting(true);
     try {
-      // Se envía al backend sin bloquear en HTML5 para que la validación ocurra realmente en el servidor.
       const response = await fetch("/api/imprevistos", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -113,12 +138,21 @@ export default function ImprevistosFlow() {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
-      if (!response.ok) {
-        // P3 · Falta un dato o error de validación: se muestra el aviso conservando lo escrito.
+      if (response.status === 401) {
         setFormError(
-          data?.error || "No se pudo registrar el imprevisto. Intenta nuevamente."
+          "Tu sesión expiró. Inicia sesión de nuevo; lo que escribiste se perderá al salir de esta pantalla, así que cópialo si lo necesitas."
+        );
+        return;
+      }
+      if (response.status === 409 && data?.id_imprevisto) {
+        setDuplicado({ id: Number(data.id_imprevisto), folio: String(data.folio) });
+      }
+      if (!response.ok) {
+        // P3 · Falta un dato, error de validación o de permiso: se conserva lo escrito.
+        setFormError(
+          mensajeDeError(data, "No se pudo registrar el imprevisto. Intenta nuevamente.")
         );
         setErrorField(typeof data?.field === "string" ? data.field : null);
         return;
@@ -128,7 +162,7 @@ export default function ImprevistosFlow() {
       setScreen("P4");
     } catch {
       setFormError(
-        "No fue posible conectar con el servidor. Tus datos siguen guardados en pantalla para reintentar."
+        "No hay conexión con el servidor (problema de red, no de tus datos). Lo que escribiste sigue en pantalla: revisa tu conexión y presiona Confirmar de nuevo."
       );
       setErrorField(null);
     } finally {
@@ -148,13 +182,7 @@ export default function ImprevistosFlow() {
   };
 
   return (
-    <main className="page-shell">
-      <div className="app-card">
-        <header className="app-header">
-          <div className="app-header-title">Despachos / Imprevistos</div>
-          <div className="app-header-logo">Logo</div>
-        </header>
-
+    <>
         {/* P1 · Buscar despacho */}
         {screen === "P1" && (
           <section className="app-body" aria-label="Buscar despacho">
@@ -323,6 +351,7 @@ export default function ImprevistosFlow() {
                   errorField === "descripcion" ? "input-error" : ""
                 }`}
                 placeholder="Ej. La carga aún no está disponible. Se estima una espera de 2 horas."
+                maxLength={LIMITES.descripcion.max}
                 value={descripcion}
                 disabled={submitting}
                 onChange={(e) => {
@@ -333,6 +362,9 @@ export default function ImprevistosFlow() {
                   }
                 }}
               />
+              <span className="char-count">
+                {descripcion.trim().length}/{LIMITES.descripcion.max}
+              </span>
             </div>
 
             {!formError && (
@@ -348,6 +380,12 @@ export default function ImprevistosFlow() {
             {formError && (
               <div className="alert-box" role="alert">
                 {formError}
+                {duplicado && (
+                  <>
+                    {" "}
+                    <Link href={`/imprevistos/${duplicado.id}`}>Ver {duplicado.folio}</Link>
+                  </>
+                )}
               </div>
             )}
 
@@ -432,10 +470,12 @@ export default function ImprevistosFlow() {
               >
                 Volver a despachos
               </button>
+              <Link className="btn btn-primary" href={`/imprevistos/${resultado.id_imprevisto}`}>
+                Ver imprevisto
+              </Link>
             </div>
           </section>
         )}
-      </div>
-    </main>
+    </>
   );
 }

@@ -62,10 +62,10 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
   avanza al hacer clic en el modo de presentación de Figma. Pendiente: probar el
   enlace en una ventana de incógnito para confirmar que abre sin iniciar sesión.
 - **P0 · Inicio de sesión** es la pantalla con la que comienza la app en el
-  prototipo ([p0-inicio-sesion.jpg](capturas/p0-inicio-sesion.jpg)). La PoC
-  publicada no la incluye: en el camino delgado no hay login y todas las
-  acciones se asocian a un Coordinador de Despacho fijo de prueba (ver
-  [arquitectura.md](arquitectura.md), «Inicio de sesión en esta etapa»).
+  prototipo ([p0-inicio-sesion.jpg](capturas/p0-inicio-sesion.jpg)). En el
+  camino delgado del Avance 7 la PoC no la incluía; **desde el Avance 8 la
+  aplicación publicada sí tiene inicio de sesión** con Supabase Auth (ver
+  [permisos.md](permisos.md)).
 - **Se quitó «← Volver» de P4 y P4b (23-11-2026).** En la prueba de la PoC en
   Vercel se detectó que ese botón regresaba a P2 con los datos aún escritos y, al
   confirmar de nuevo, se guardaba un imprevisto duplicado con otro folio. La PoC

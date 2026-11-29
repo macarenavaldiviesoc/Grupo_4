@@ -1,5 +1,5 @@
-import ImprevistosFlow from "@/components/ImprevistosFlow";
+import { redirect } from "next/navigation";
 
 export default function HomePage() {
-  return <ImprevistosFlow />;
+  redirect("/imprevistos");
 }

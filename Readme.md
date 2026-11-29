@@ -8,8 +8,11 @@ Equipo 4
 
 | Qué | Enlace |
 |---|---|
-| PoC publicada (Avance 7) | <https://grupo-4-sigma.vercel.app/> |
-| Video de demostración de la PoC | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
+| Aplicación publicada (requiere inicio de sesión desde el Avance 8) | <https://grupo-4-sigma.vercel.app/> |
+| Video de las pruebas de rotura (Avance 8) | ⏳ *enlace pendiente* |
+| Video de demostración de la PoC (Avance 7) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
+| Robustecimiento: reglas de validación y pruebas | [docs/robustecimiento.md](docs/robustecimiento.md) |
+| Permisos: matriz, políticas RLS y pruebas de rotura | [docs/permisos.md](docs/permisos.md) |
 | Prototipo en Figma | [Entrega 4](https://www.figma.com/file/LsDxkm3a9WNEiHiWuEvOw0?node-id=41:339&locale=en&type=design) |
 | Arquitectura y camino delgado | [docs/arquitectura.md](docs/arquitectura.md) |
 | Bitácora de uso de IA | [docs/bitacora-ia/bitacora.md](docs/bitacora-ia/bitacora.md) |
@@ -89,9 +92,11 @@ transporte que les prestan servicio (ej. Enaex S.A.).
 
 ## 3. CÓMO SE INSTALA
 
-Para usar la prueba de concepto (PoC) no hay que instalar nada: está
-publicada en **<https://grupo-4-sigma.vercel.app/>** y se abre desde
-cualquier navegador, sin inicio de sesión.
+Para usar la aplicación no hay que instalar nada: está publicada en
+**<https://grupo-4-sigma.vercel.app/>** y se abre desde cualquier
+navegador. Desde el Avance 8 **pide iniciar sesión**. Las cuentas de
+prueba (ficticias, con roles distintos) se entregan por correo y no
+están en el repositorio.
 
 Para correrla en un computador propio (solo desarrollo):
 
@@ -99,16 +104,28 @@ Para correrla en un computador propio (solo desarrollo):
 2. Clonar el repositorio y entrar a la carpeta del código: `cd src`
 3. Instalar las dependencias: `npm install`
 4. Copiar [.env.example](.env.example) a `src/.env.local` y completar
-   `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`. Las claves se piden al
-   equipo y **nunca** se suben a GitHub.
+   `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave
+   pública de Supabase). Los valores se piden al equipo y **nunca** se
+   suben a GitHub. La clave secreta (`service_role`) ya no se usa.
+5. Una sola vez, en Supabase → SQL Editor, ejecutar por pasos
+   [docs/sql/avance8-supabase.sql](docs/sql/avance8-supabase.sql), que
+   agrega las restricciones, los roles y las políticas RLS.
 
 ---
 
 ## 4. CÓMO SE EJECUTA
 
-**Versión publicada:** abrir <https://grupo-4-sigma.vercel.app/>, elegir
-un despacho en curso, registrar el imprevisto y confirmar. La pantalla
-muestra el folio y el estado de los avisos.
+**Versión publicada:** abrir <https://grupo-4-sigma.vercel.app/> e
+iniciar sesión. Según el rol, se puede:
+- **Coordinador de Despacho:** registrar un imprevisto (elegir un
+  despacho propio, el tipo y la descripción), ver el listado de
+  imprevistos con su estado, cambiar el tipo y anular los propios
+  mientras estén abiertos, indicando el motivo.
+- **Jefe/a de Operaciones:** ver el listado, cambiar el tipo y cerrar
+  los imprevistos de los despachos que supervisa, con la descripción de
+  la resolución.
+
+La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 
 **Video de demostración:** el recorrido completo de la PoC está grabado en
 [esta carpeta de Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing).
@@ -120,7 +137,7 @@ muestra el folio y el estado de los avisos.
 
 ## 5. EN QUÉ ESTADO ESTÁ
 
-**Etapa actual:** Avance 7, diagrama de arquitectura y prueba de concepto (PoC) del flujo principal, publicada en <https://grupo-4-sigma.vercel.app/>.
+**Etapa actual:** Avance 8, robustecimiento funcional, seguridad y permisos sobre la acción de la PoC (el imprevisto).
 
 **Completado:**
 - **Avance 1:** definición del problema y del usuario.
@@ -133,7 +150,10 @@ muestra el folio y el estado de los avisos.
 - **Correcciones según la retroalimentación** (ver sección 9).
 
 **En curso:**
-- A la espera de la retroalimentación del Avance 7. Después de la prueba de punta a punta de la PoC se corrigió el imprevisto duplicado al volver desde P4 y se agregó la validación de la descripción.
+- **Avance 8:**
+  - **Parte A, robustecimiento ([docs/robustecimiento.md](docs/robustecimiento.md)):** listado de imprevistos con su estado, cambio de tipo, cierre con resolución y anulación con motivo (borrado lógico). Validación en tres capas (formulario, servidor y base de datos), estados de carga, vacío, error y éxito, y pruebas de robustez.
+  - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.
+  - **Falta:** ejecutar el SQL en Supabase, crear las dos cuentas de prueba, ejecutar las pruebas en Vercel y grabar el video.
 
 **Por hacer:**
 - Flujo de tareas/acciones de la aplicación.

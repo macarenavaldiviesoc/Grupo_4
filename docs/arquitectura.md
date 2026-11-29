@@ -68,6 +68,8 @@ La solución depende del **servicio externo de correo** para notificar automáti
 
 En este camino delgado **no existe pantalla de login ni gestión de cuentas o permisos**. Al abrir la aplicación se ingresa directamente a la selección de despachos (P1), y todas las acciones de registro se asocian automáticamente a un **Coordinador de Despacho fijo de prueba (seed)** precargado en la tabla `USUARIOS` de Supabase (junto con los 2–3 despachos semilla en `DESPACHOS`). Esto permite probar el flujo real de punta a punta sin bloquear el avance por autenticación.
 
+> **Actualización (Avance 8):** el Coordinador de Despacho fijo de prueba se reemplazó por **inicio de sesión con Supabase Auth**. Cada acción queda a nombre de la persona que inició sesión y se verifica su rol en el servidor y en las políticas RLS. El servidor dejó de usar la clave secreta (`service_role`). Detalle en la sección 3 y en [permisos.md](permisos.md).
+
 ### Por qué corresponde al supuesto más frágil de la solución
 
 El valor central de la aplicación (según la entrevista y las historias de usuario en `docs/historias.md`) es que un Coordinador de Despacho pueda registrar un imprevisto en pocos segundos, obtener un **folio trazable** y saber quiénes quedan avisados, reduciendo la dependencia de llamadas y radio que hoy derivan en retrasos y multas por sobreestadía.
@@ -79,8 +81,8 @@ El supuesto más frágil es que **todo el circuito completo —desde el gesto de
 | Qué queda fuera | Razón / Cuándo entra |
 |---|---|
 | **Envío real de notificaciones por correo electrónico (HU-03 y HU-04)** | **Siguiente iteración.** En el camino delgado los avisos se guardan en Supabase y se muestran en P4 como registrados/simulados. Integrar el proveedor de correo externo y la detección real de fallos (P4b) se aborda una vez que el registro y folio punta a punta ya corren estables. |
-| **Cuentas, claves, inicio de sesión y permisos por rol** | Se reemplaza temporalmente por un **Coordinador de Despacho fijo de prueba (seed)** en Supabase. La autenticación real se diseña cuando el camino base ya funciona desplegado. |
-| **Editar, borrar o cerrar imprevistos, e historial consultable** | Llega al robustecer lo funcional, después de validar el alta de imprevistos con folio. |
+| **Cuentas, claves, inicio de sesión y permisos por rol** | Se reemplaza temporalmente por un **Coordinador de Despacho fijo de prueba (seed)** en Supabase. La autenticación real se diseña cuando el camino base ya funciona desplegado. **Incorporado en el Avance 8.** |
+| **Editar, borrar o cerrar imprevistos, e historial consultable** | Llega al robustecer lo funcional, después de validar el alta de imprevistos con folio. **Incorporado en el Avance 8** (listado, cambio de tipo, cierre y anulación; ver [robustecimiento.md](robustecimiento.md)). |
 | **Mantenedor de despachos y datos reales de producción** | En la PoC se usan **2–3 despachos semilla (seed)** precargados en Supabase para evitar construir pantallas administrativas antes de probar el flujo principal. |
 | **Diseño visual terminado, modo sin conexión y otros canales (WhatsApp / app)** | Se utiliza el sistema mínimo funcional de `docs/prototipo.md`; pulido visual, soporte offline y canales adicionales quedan para etapas posteriores. |
 | **Revisión de duplicados en el servidor** | **Siguiente iteración.** En la PoC el duplicado se evita desde la pantalla (ver punto 4 de «Qué ve la persona si algo falla»). El backend todavía no revisa si ya existe un imprevisto igual para el mismo despacho antes de guardarlo. |
@@ -91,3 +93,32 @@ El supuesto más frágil es que **todo el circuito completo —desde el gesto de
 2. **Error de servidor o caída de conexión con Supabase:** La persona ve un mensaje visible de error indicando que el imprevisto no pudo registrarse, sin borrar los datos ingresados en el formulario, permitiéndole reintentar.
 3. **Falla del servicio externo de correo (cuando se integre en la siguiente iteración — P4b):** La persona ve igualmente el **folio** del imprevisto guardado y la etiqueta **«Fallido»** junto al destinatario afectado, para poder contactarlo directamente por teléfono o radio.
 4. **Riesgo de imprevisto duplicado:** En la prueba en Vercel se detectó que, desde la confirmación (P4), el botón «← Volver» regresaba al formulario (P2) con los datos aún escritos; al confirmar de nuevo se guardaba un segundo imprevisto con otro folio y otros dos avisos. Se resolvió quitando ese botón: en P4 solo queda **«Volver a despachos»**, que limpia el formulario y vuelve a P1. Así, cada confirmación corresponde a un único folio.
+
+---
+
+## 3. Cambios del Avance 8 (robustecimiento y seguridad)
+
+```mermaid
+flowchart LR
+    U["Persona con cuenta (Navegador)"]
+    MW["Middleware (Next.js): exige sesión"]
+    FE["Frontend (Next.js / React): valida el formulario"]
+    BE["Backend API (Route Handlers): valida, verifica rol y pertenencia"]
+    AUTH["Supabase Auth"]
+    DB[("Supabase / PostgreSQL: restricciones + RLS")]
+
+    U -- "Inicia sesión (correo y clave)" --> AUTH
+    U -- "Abre una pantalla" --> MW
+    MW -- "Con sesión" --> FE
+    MW -. "Sin sesión: redirige a /login" .-> U
+    FE -- "Solicitud con la cookie de sesión (HTTPS / JSON)" --> BE
+    BE -- "Consulta con la clave pública + sesión del usuario" --> DB
+```
+
+| Pieza | Qué cambió |
+|---|---|
+| **Frontend** | Pantalla de inicio de sesión; listado de imprevistos con su estado (`/imprevistos`); detalle con las acciones de cambiar el tipo, cerrar y anular (`/imprevistos/[id]`); validación del formulario antes de enviar, con los mismos mensajes del servidor |
+| **Middleware** | Toda pantalla interna exige sesión; sin ella redirige a `/login`. Si falta la configuración, también redirige (falla cerrado) |
+| **Backend (API)** | Cada ruta verifica la sesión (401), el rol y la pertenencia del registro (403) y valida los datos (400) antes de actuar. Detecta el registro repetido (409). La baja es lógica: no existe borrado |
+| **Datos** | Restricciones `NOT NULL` y `CHECK` en `IMPREVISTOS`, estado «anulado» con motivo, RLS activado en las tablas de la acción, permisos por columna y sin privilegio de borrado ([docs/sql/avance8-supabase.sql](sql/avance8-supabase.sql)) |
+| **Credenciales** | Solo la clave pública (`NEXT_PUBLIC_SUPABASE_ANON_KEY`), que sin sesión no da acceso a datos. La clave secreta `service_role` se retiró del código |

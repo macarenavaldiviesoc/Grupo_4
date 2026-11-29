@@ -41,6 +41,49 @@ export interface ValidationErrorDetail {
   message: string;
 }
 
+/** Estados del imprevisto. «anulado» es la baja lógica: el registro no se borra. */
+export const ESTADOS_IMPREVISTO = [
+  { value: "abierto", label: "Abierto" },
+  { value: "en_proceso", label: "En proceso" },
+  { value: "resuelto", label: "Resuelto" },
+  { value: "cerrado", label: "Cerrado" },
+  { value: "anulado", label: "Anulado" },
+] as const;
+
+export function getEstadoLabel(estado: string): string {
+  return ESTADOS_IMPREVISTO.find((e) => e.value === estado)?.label ?? estado;
+}
+
+/** Límites de las reglas de validación (docs/robustecimiento.md). */
+export const LIMITES = {
+  descripcion: { min: 3, max: 500 },
+  resolucion: { min: 10, max: 500 },
+  motivo: { min: 10, max: 300 },
+} as const;
+
+export interface ImprevistoListado {
+  id_imprevisto: number;
+  folio: string;
+  tipo: string;
+  tipo_label: string;
+  estado: string;
+  estado_label: string;
+  fecha_registro: string;
+  planta: string;
+  patente: string;
+  registrado_por: string;
+}
+
+export interface ImprevistoDetalle extends ImprevistoListado {
+  id_despacho: number;
+  descripcion: string;
+  descripcion_resolucion: string | null;
+  fecha_resolucion: string | null;
+  motivo_anulacion: string | null;
+  fecha_anulacion: string | null;
+  acciones_permitidas: ("cambiar_tipo" | "cerrar" | "anular")[];
+}
+
 const VALID_TIPO_MAP = new Map<string, string>(
   TIPOS_IMPREVISTO.map((t) => [t.value, t.label])
 );
@@ -55,6 +98,44 @@ const DESCRIPCION_PERMITIDA =
 
 export function getTipoLabel(tipo: string): string {
   return VALID_TIPO_MAP.get(tipo) ?? tipo;
+}
+
+export function esTipoValido(tipo: unknown): tipo is TipoImprevistoValue {
+  return typeof tipo === "string" && VALID_TIPO_MAP.has(tipo);
+}
+
+/**
+ * Valida un texto libre con las mismas reglas de caracteres que la
+ * descripción. Devuelve el mensaje de error o null si es válido.
+ */
+export function validarTextoLibre(
+  valor: unknown,
+  nombre: string,
+  min: number,
+  max: number
+): { ok: true; valor: string } | { ok: false; error: string } {
+  const texto = typeof valor === "string" ? valor.trim() : "";
+  if (!texto) {
+    return { ok: false, error: `Para continuar debe ingresar ${nombre}.` };
+  }
+  if (texto.length < min) {
+    return { ok: false, error: `${capitalizar(nombre)} debe tener al menos ${min} caracteres.` };
+  }
+  if (texto.length > max) {
+    return { ok: false, error: `${capitalizar(nombre)} no puede superar los ${max} caracteres.` };
+  }
+  if (!DESCRIPCION_PERMITIDA.test(texto)) {
+    return {
+      ok: false,
+      error: `${capitalizar(nombre)} solo puede contener texto, números y signos de puntuación básicos.`,
+    };
+  }
+  return { ok: true, valor: texto };
+}
+
+function capitalizar(texto: string): string {
+  // "el motivo de la anulación" → "El motivo de la anulación"
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
 export function formatFolio(

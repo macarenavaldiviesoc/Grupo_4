@@ -1,0 +1,9 @@
+# Matriz de roles y permisos
+
+| Rol (arquetipo) | Crear un registro | Ver | Modificar | Cerrar o anular | Cambiar reglas y usuarios |
+|---|---|---|---|---|---|
+| **Quien registra**<br>*(despachador)* | **Solo los propios** · es quien detecta el imprevisto en sus despachos | **Todos** · para no duplicar imprevistos ya reportados | **Todos**, solo el tipo de imprevisto · corrige si lo clasificó mal | **Solo los propios**, solo anular y mientras estén abiertos · para descartar un registro erróneo | **Ninguno** · no administra el sistema |
+| **Quien resuelve**<br>*(jefe de operaciones)* | **Ninguno** · no está en planta, lo informa el despachador | **Todos** · necesita el contexto de toda la operación | **Todos**, solo el tipo de imprevisto · reclasifica al revisar el caso | **Solo los propios**, solo cerrar · es quien resuelve; anular le quitaría trazabilidad | **Ninguno** · no administra el sistema |
+| **Quien es afectado**<br>*(conductor)* | **Ninguno** · lo informa el despachador | **Solo los propios** · los de su vehículo | **Todos**, solo el tipo de imprevisto · conoce lo que pasó en ruta | **Ninguno** · no le corresponde decidir | **Ninguno** · no administra el sistema |
+| **Quien supervisa**<br>*(supervisor de logística)* | **Ninguno** · controla, no opera | **Todos** · necesita la visión global | **Todos**, solo el tipo de imprevisto · ajusta la clasificación global | **Ninguno** · controla, no ejecuta | **Ninguno** · no administra el sistema |
+| **Quien administra**<br>*(administrador)* | **Todos** · puede registrar, igual que el despachador, para casos excepcionales | **Todos** · responsable del sistema | **Todos**, solo el tipo de imprevisto · corrige casos excepcionales | **Todos** · anular siempre exige dejar el motivo registrado | **Todos** · es el único que gestiona roles, usuarios y reglas |

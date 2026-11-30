@@ -3,6 +3,7 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
+import { destinoSeguro } from "@/lib/redireccion";
 
 function FormularioLogin() {
   const router = useRouter();
@@ -12,11 +13,6 @@ function FormularioLogin() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const destino = (() => {
-    const next = params.get("next") ?? "";
-    // Solo se aceptan rutas internas, para no redirigir a otro sitio.
-    return next.startsWith("/") && !next.startsWith("//") ? next : "/imprevistos";
-  })();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,11 +39,16 @@ function FormularioLogin() {
         );
         return;
       }
-      router.replace(destino);
+      router.replace(destinoSeguro(params.get("next"), window.location.origin));
       router.refresh();
-    } catch {
+    } catch (err) {
+      // Distingue un problema de configuración del sistema de uno de red.
+      const esConfiguracion =
+        err instanceof Error && err.message.includes("Faltan variables de entorno");
       setError(
-        "No hay conexión con el servidor. Revisa tu conexión a internet e intenta de nuevo."
+        esConfiguracion
+          ? "No se pudo iniciar sesión por un problema de configuración del sistema, no de tus datos. Avisa al equipo responsable."
+          : "No hay conexión con el servidor. Revisa tu conexión a internet e intenta de nuevo."
       );
     } finally {
       setEnviando(false);

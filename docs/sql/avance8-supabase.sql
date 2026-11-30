@@ -187,6 +187,7 @@ create policy imprevistos_actualizar on public.imprevistos
                   and (public.mi_cargo() = 5
                        or (public.mi_cargo() = 3 and public.es_jefe_de(id_despacho))))
               or (estado::text = 'anulado'
+                  and id_usuario_anula = public.mi_id_usuario()
                   and (public.mi_cargo() = 5
                        or (public.mi_cargo() = 1 and id_usuario_registra = public.mi_id_usuario()))));
 
@@ -241,21 +242,21 @@ create policy historial_crear on public.historial
 
 revoke update, delete on public.historial from authenticated;
 
--- USUARIOS · solo nombre y cargo (el correo y el teléfono no se exponen)
+-- USUARIOS · solo nombre y cargo (el correo y el teléfono no se exponen), y solo para cuentas con un rol activo
 drop policy if exists usuarios_consultar on public.usuarios;
 create policy usuarios_consultar on public.usuarios
-  for select to authenticated using (true);
+  for select to authenticated using (public.mi_cargo() is not null);
 
 revoke select, insert, update, delete on public.usuarios from authenticated;
 grant select (id_usuario, nombre, id_cargo) on public.usuarios to authenticated;
 
--- Tablas de referencia: lectura para quien inició sesión, sin escritura
+-- Tablas de referencia: lectura solo para cuentas con un rol activo, sin escritura
 drop policy if exists cargos_consultar on public.cargos;
-create policy cargos_consultar on public.cargos for select to authenticated using (true);
+create policy cargos_consultar on public.cargos for select to authenticated using (public.mi_cargo() is not null);
 drop policy if exists plantas_consultar on public.plantas;
-create policy plantas_consultar on public.plantas for select to authenticated using (true);
+create policy plantas_consultar on public.plantas for select to authenticated using (public.mi_cargo() is not null);
 drop policy if exists vehiculos_consultar on public.vehiculos;
-create policy vehiculos_consultar on public.vehiculos for select to authenticated using (true);
+create policy vehiculos_consultar on public.vehiculos for select to authenticated using (public.mi_cargo() is not null);
 
 revoke insert, update, delete on public.cargos, public.plantas, public.vehiculos from authenticated;
 

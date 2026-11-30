@@ -9,7 +9,7 @@ Equipo 4
 | Qué | Enlace |
 |---|---|
 | Aplicación publicada (requiere inicio de sesión desde el Avance 8) | <https://grupo-4-sigma.vercel.app/> |
-| Video de las pruebas de rotura (Avance 8) | ⏳ *enlace pendiente* |
+| Video de las pruebas de rotura (Avance 8) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
 | Video de demostración de la PoC (Avance 7) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
 | Robustecimiento: reglas de validación y pruebas | [docs/robustecimiento.md](docs/robustecimiento.md) |
 | Permisos: matriz, políticas RLS y pruebas de rotura | [docs/permisos.md](docs/permisos.md) |
@@ -127,8 +127,7 @@ iniciar sesión. Según el rol, se puede:
 
 La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 
-**Video de demostración:** el recorrido completo de la PoC está grabado en
-[esta carpeta de Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing).
+**Videos:** en [esta carpeta de Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) están el recorrido de la PoC (Avance 7) y las pruebas de rotura con las dos cuentas de prueba (Avance 8).
 
 **Versión local:** desde `src/`, ejecutar `npm run dev` y abrir
 <http://localhost:3000>.
@@ -153,7 +152,8 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 - **Avance 8:**
   - **Parte A, robustecimiento ([docs/robustecimiento.md](docs/robustecimiento.md)):** listado de imprevistos con su estado, cambio de tipo, cierre con resolución y anulación con motivo (borrado lógico). Validación en tres capas (formulario, servidor y base de datos), estados de carga, vacío, error y éxito, y pruebas de robustez.
   - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.
-  - **Falta:** ejecutar el SQL en Supabase, crear las dos cuentas de prueba, ejecutar las pruebas en Vercel y grabar el video.
+  - **Hecho:** SQL ejecutado en Supabase (restricciones, roles y RLS activado en las 8 tablas), dos cuentas de prueba creadas y vinculadas, variables configuradas en Vercel y video de las pruebas de rotura ([Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing)).
+  - **Falta:** registrar en [docs/robustecimiento.md](docs/robustecimiento.md) y [docs/permisos.md](docs/permisos.md) el resultado observado de cada prueba y el minuto del video en que aparece.
 
 **Por hacer:**
 - Flujo de tareas/acciones de la aplicación.

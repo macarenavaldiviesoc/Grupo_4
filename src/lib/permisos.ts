@@ -23,6 +23,15 @@ export const NOMBRE_CARGO: Record<number, string> = {
   [CARGO.ADMINISTRADOR]: "Administrador/a",
 };
 
+/** Etiquetas de rol para las pantallas de la maqueta Figma. */
+export const NOMBRE_CARGO_UI: Record<number, string> = {
+  [CARGO.COORDINADOR]: "Coordinador de despacho",
+  [CARGO.CONDUCTOR]: "Conductor/a",
+  [CARGO.JEFE_OPERACIONES]: "Jefe/a de Operaciones",
+  [CARGO.SUPERVISOR]: "Supervisor de logística",
+  [CARGO.ADMINISTRADOR]: "Administrador/a",
+};
+
 export interface Perfil {
   id_usuario: number;
   nombre: string;
@@ -119,4 +128,53 @@ export function accionesPermitidas(perfil: Perfil, imp: ImprevistoContexto): Acc
   if (puedeCerrar(perfil, imp)) acciones.push("cerrar");
   if (puedeAnular(perfil, imp)) acciones.push("anular");
   return acciones;
+}
+
+/** Ruta inicial tras autenticarse según el cargo del usuario. */
+export function rutaInicioPorCargo(idCargo: number): string {
+  switch (idCargo) {
+    case CARGO.COORDINADOR:
+      return "/coordinador";
+    case CARGO.CONDUCTOR:
+      return "/conductor";
+    case CARGO.SUPERVISOR:
+      return "/supervisor";
+    case CARGO.JEFE_OPERACIONES:
+    case CARGO.ADMINISTRADOR:
+      return "/imprevistos";
+    default:
+      return "/login";
+  }
+}
+
+/** Denegación por defecto a nivel de ruta: exige perfil activo con un cargo permitido. */
+export function tieneAccesoARuta(
+  perfil: Perfil | null,
+  cargosPermitidos: readonly number[]
+): boolean {
+  if (!perfil || !esRolConocido(perfil)) return false;
+  return cargosPermitidos.includes(perfil.id_cargo);
+}
+
+/** Verifica si una ruta `next` corresponde a un área permitida para el cargo. */
+export function puedeEntrarARuta(perfil: Perfil, pathname: string): boolean {
+  if (!esRolConocido(perfil)) return false;
+  if (pathname.startsWith("/coordinador")) return perfil.id_cargo === CARGO.COORDINADOR;
+  if (pathname.startsWith("/conductor")) return perfil.id_cargo === CARGO.CONDUCTOR;
+  if (pathname.startsWith("/supervisor")) return perfil.id_cargo === CARGO.SUPERVISOR;
+  if (pathname.startsWith("/imprevistos/nuevo")) return puedeRegistrar(perfil);
+  if (pathname.startsWith("/imprevistos")) {
+    return (
+      perfil.id_cargo === CARGO.JEFE_OPERACIONES ||
+      perfil.id_cargo === CARGO.ADMINISTRADOR ||
+      perfil.id_cargo === CARGO.COORDINADOR ||
+      perfil.id_cargo === CARGO.SUPERVISOR
+    );
+  }
+  return pathname === "/";
+}
+
+/** Consultar despachos: todos los roles conocidos (RLS filtra al Conductor a sus propios vehículos). */
+export function puedeConsultarDespachos(perfil: Perfil): boolean {
+  return esRolConocido(perfil);
 }

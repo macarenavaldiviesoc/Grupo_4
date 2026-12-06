@@ -69,7 +69,7 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 ## 3. Criterios de aceptación de la historia principal (HU-01)
 
-**Escenario principal: el imprevisto se registra y se avisa**
+**C1 · Escenario principal: el imprevisto se registra y se avisa**
 
 | | |
 |---|---|
@@ -79,7 +79,7 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 *(Avance 9: antes decía «cada uno con estado "Enviado"». Se cambió porque la aplicación no envía correos; ver la nota de alcance en la sección 2.)*
 
-**Escenario alternativo: falta un dato obligatorio**
+**C2 · Escenario alternativo: falta un dato obligatorio**
 
 | | |
 |---|---|
@@ -89,7 +89,22 @@ Todas las historias pertenecen al flujo principal: registrar un imprevisto y avi
 
 ## 4. Criterios de aceptación agregados en el Avance 9
 
-### HU-02 · Consultar el estado del despacho encontrado
+Aprobados por el equipo para el MVP. Cada criterio se prueba en [docs/pruebas.md](pruebas.md) con tres filas: flujo completo, camino alternativo o de error, y caso límite. Los textos entre «» son los que muestra la aplicación.
+
+### C3 · HU-02 · Buscar y seleccionar el despacho
+
+| | |
+|---|---|
+| **Dado** | que estoy en «Buscar despacho» y tengo despachos en curso a mi cargo, |
+| **Cuando** | escribo una planta o una patente, |
+| **Entonces** | veo solo los despachos que coinciden y puedo seleccionar uno para continuar. |
+
+Otros casos que ya resuelve la aplicación:
+- Sin coincidencias, muestra «No hay despachos en curso en esta planta» y el botón «Buscar de nuevo».
+- Si se presiona «Seleccionar despacho» sin escribir nada: «Debes indicar una planta o patente y seleccionar un despacho».
+- Si se escribió algo pero no se eligió un despacho: «Para continuar debes seleccionar un despacho».
+
+### C4 · HU-02 · Consultar el estado del despacho encontrado
 
 La pantalla «Estado del despacho» se asocia a HU-02, como parte de encontrar y reconocer el despacho correcto.
 
@@ -99,4 +114,35 @@ La pantalla «Estado del despacho» se asocia a HU-02, como parte de encontrar y
 | **Cuando** | abro su estado, |
 | **Entonces** | veo su planta, patente, estado actual y el historial del despacho. |
 
-> Los criterios de aceptación de HU-02 (búsqueda), HU-05 y HU-06 se definen junto con el plan de pruebas del Avance 9 (`docs/pruebas.md`).
+### C5 · HU-05 · Ver el estado de los avisos
+
+| | |
+|---|---|
+| **Dado** | que confirmé el registro de un imprevisto, |
+| **Cuando** | se muestra la pantalla «Imprevisto registrado», |
+| **Entonces** | junto al folio veo a cada destinatario (jefe/a de operaciones y conductor/a) con «Pendiente» a la derecha, y la nota «El envío automático de correos aún no está disponible en esta fase. Avisa directamente al destinatario.». |
+
+### C6 · HU-06 · Corregir el tipo
+
+| | |
+|---|---|
+| **Dado** | que abro un imprevisto que está abierto o en proceso, |
+| **Cuando** | elijo un tipo distinto y presiono «Guardar tipo», |
+| **Entonces** | veo «Tipo de imprevisto actualizado.» y el imprevisto queda con el nuevo tipo. |
+
+Otros casos que ya resuelve la aplicación:
+- Sin elegir un tipo: «Selecciona el nuevo tipo de imprevisto.».
+- Si se elige el mismo tipo: «El imprevisto ya tiene ese tipo. Elige un tipo distinto para cambiarlo.».
+
+### C7 · HU-06 · Anular un imprevisto propio
+
+| | |
+|---|---|
+| **Dado** | que abro un imprevisto que yo registré y que sigue abierto, |
+| **Cuando** | escribo el motivo (de 10 a 300 caracteres) y confirmo la anulación, |
+| **Entonces** | veo «Imprevisto anulado. El registro se conserva con su motivo.» y el imprevisto queda en estado «Anulado», sin borrarse. |
+
+Otros casos que ya resuelve la aplicación:
+- Sin motivo: «Para continuar debe ingresar el motivo de la anulación.».
+- Con menos de 10 caracteres: «El motivo de la anulación debe tener al menos 10 caracteres.».
+- Si el imprevisto no es propio o ya no está abierto, no aparece la opción de anular, y el servidor también la rechaza.

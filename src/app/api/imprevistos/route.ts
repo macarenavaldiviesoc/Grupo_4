@@ -241,8 +241,10 @@ export async function POST(request: NextRequest) {
           id_imprevisto: idImprevisto,
           id_usuario_destinatario: d.id_usuario,
           canal: "correo",
-          estado_envio: "enviado",
-          intentos: 1,
+          // Avance 9 · Decisión A2: no hay envío real de correos, así que el
+          // aviso queda pendiente y sin intentos de envío.
+          estado_envio: "pendiente",
+          intentos: 0,
           leido: false,
         }))
       );
@@ -259,7 +261,7 @@ export async function POST(request: NextRequest) {
     const avisos: AvisoResultado[] = destinatarios.map((d) => ({
       rol: d.rol,
       nombre: nombres.get(d.id_usuario) ?? d.rol,
-      estado: "Enviado",
+      estado: "Pendiente",
     }));
 
     const response: ImprevistoCreadoResponse = {

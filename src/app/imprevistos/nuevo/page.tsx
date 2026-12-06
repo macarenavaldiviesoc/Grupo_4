@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import ImprevistosFlow from "@/components/ImprevistosFlow";
 import { perfilDePagina } from "@/lib/auth";
-import { puedeRegistrar } from "@/lib/permisos";
+import { puedeRegistrar, rutaCoordinadorEquivalente } from "@/lib/permisos";
 
 export const dynamic = "force-dynamic";
 
 export default async function NuevoImprevistoPage() {
   const perfil = await perfilDePagina();
+  // El Coordinador de Despacho registra desde su flujo (/coordinador/despachos).
+  const equivalente = rutaCoordinadorEquivalente(perfil, "/imprevistos/nuevo");
+  if (equivalente) redirect(equivalente);
   return (
     <AppShell perfil={perfil}>
       {perfil && puedeRegistrar(perfil) ? (

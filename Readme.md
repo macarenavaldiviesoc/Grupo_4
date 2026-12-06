@@ -19,6 +19,29 @@ Equipo 4
 
 ---
 
+## MVP DEL FLUJO PRINCIPAL (AVANCE 9)
+
+**Versión desplegada sobre la que se hacen las sesiones:** <https://grupo-4-sigma.vercel.app/>
+
+**Quién lo usa:** el **Coordinador de Despacho**. Al iniciar sesión entra a su flujo (`/coordinador`).
+
+**Historias de usuario que forman el flujo principal** (detalle en [docs/historias.md](docs/historias.md)):
+
+| HU | Historia | Cómo se cumple en esta versión |
+|---|---|---|
+| HU-01 | Registrar un imprevisto de un despacho en curso | Elegir el despacho, el tipo y la descripción, y confirmar. Se genera el folio |
+| HU-02 | Buscar el despacho afectado | Buscar por planta o patente. Incluye consultar el **estado del despacho** (planta, patente, estado actual e historial) |
+| HU-05 | Ver el estado de los avisos | En la pantalla de confirmación, junto al folio, cada destinatario aparece con estado **«Pendiente»** y la nota «El envío automático de correos aún no está disponible en esta fase. Avisa directamente al destinatario.» |
+| HU-06 | Corregir o anular un imprevisto mal registrado | Cambiar el tipo de un imprevisto abierto o en proceso, o anular con motivo uno propio que sigue abierto. La funcionalidad existe desde el Avance 8; la historia se agregó en el Avance 9 |
+
+**Fuera del alcance de esta versión:**
+- **HU-03 y HU-04** (el jefe de operaciones y el conductor reciben el aviso **por correo**): la aplicación no envía correos. Los avisos quedan registrados como «Pendiente».
+- **Área del Conductor/a** (`/conductor`) y **área del Supervisor/a de logística** (`/supervisor`): existen en el código, pero no forman parte del MVP ni se validan en esta ronda.
+- **Cierre de imprevistos por el Jefe/a de Operaciones** (pantallas `/imprevistos`): disponible para ese rol, pero fuera del flujo principal del MVP.
+- **Ver los avisos después de la confirmación:** el estado de los avisos se muestra solo al registrar; el detalle del imprevisto no los muestra.
+
+---
+
 ## 1. QUÉ ES LA SOLUCIÓN
 
 Es una aplicación para gestionar imprevistos en despachos de
@@ -136,7 +159,7 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 
 ## 5. EN QUÉ ESTADO ESTÁ
 
-**Etapa actual:** Avance 8, robustecimiento funcional, seguridad y permisos sobre la acción de la PoC (el imprevisto).
+**Etapa actual:** Avance 9, validación del MVP con usuarios y quien decide, análisis de resultados y mejoras priorizadas. El alcance del MVP está en la sección «MVP del flujo principal», al inicio de este documento.
 
 **Completado:**
 - **Avance 1:** definición del problema y del usuario.
@@ -149,6 +172,7 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 - **Correcciones según la retroalimentación** (ver sección 9).
 
 **En curso:**
+- **Avance 9:** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06). Pendiente: plan de pruebas (`docs/pruebas.md`), sesiones con 5 participantes, reunión con quien decide y análisis (`docs/validacion.md`).
 - **Avance 8:**
   - **Parte A, robustecimiento ([docs/robustecimiento.md](docs/robustecimiento.md)):** listado de imprevistos con su estado, cambio de tipo, cierre con resolución y anulación con motivo (borrado lógico). Validación en tres capas (formulario, servidor y base de datos), estados de carga, vacío, error y éxito, y pruebas de robustez.
   - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.

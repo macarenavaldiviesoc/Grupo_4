@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { destinoSeguro } from "@/lib/redireccion";
+import { puedeEntrarARuta, type Perfil } from "@/lib/permisos";
 
 function FormularioLogin() {
   const router = useRouter();
@@ -13,13 +14,12 @@ function FormularioLogin() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (enviando) return;
 
     if (!correo.trim() || !clave) {
-      setError("Ingresa tu correo y tu clave para continuar.");
+      setError("Ingresa tu usuario o correo y tu clave para continuar.");
       return;
     }
 
@@ -39,10 +39,31 @@ function FormularioLogin() {
         );
         return;
       }
-      router.replace(destinoSeguro(params.get("next"), window.location.origin));
+
+      // Obtiene el rol verificado en el servidor para redirigir al flujo del cargo.
+      const resPerfil = await fetch("/api/perfil", { cache: "no-store" });
+      if (resPerfil.ok) {
+        const data = (await resPerfil.json()) as {
+          perfil: Perfil;
+          inicio: string;
+        };
+        const rawNext = params.get("next");
+        const safeNext = rawNext
+          ? destinoSeguro(rawNext, window.location.origin)
+          : null;
+        const destino =
+          safeNext && puedeEntrarARuta(data.perfil, safeNext)
+            ? safeNext
+            : data.inicio;
+        router.replace(destino);
+        router.refresh();
+        return;
+      }
+
+      // Si no tiene rol activo, "/" muestra el estado denegado por defecto.
+      router.replace("/");
       router.refresh();
     } catch (err) {
-      // Distingue un problema de configuración del sistema de uno de red.
       const esConfiguracion =
         err instanceof Error && err.message.includes("Faltan variables de entorno");
       setError(
@@ -56,15 +77,21 @@ function FormularioLogin() {
   };
 
   return (
-    <form className="app-body" onSubmit={handleSubmit} noValidate aria-label="Inicio de sesión">
+    <form
+      className="role-body"
+      style={{ justifyContent: "center" }}
+      onSubmit={handleSubmit}
+      noValidate
+      aria-label="Inicio de sesión"
+    >
       <div>
-        <h1 className="screen-title">Inicio de sesión</h1>
-        <p className="screen-subtitle">Cuenta de Coordinador de Despacho o de Jefe/a de Operaciones</p>
+        <h1 className="figma-title">Inicio de sesión</h1>
+        <p className="figma-subtitle">Ingresa con tu cuenta del sistema</p>
       </div>
 
       <div className="field-group">
         <label htmlFor="correo" className="field-label">
-          Correo
+          Usuario
         </label>
         <input
           id="correo"
@@ -90,6 +117,7 @@ function FormularioLogin() {
           type="password"
           autoComplete="current-password"
           className="text-input"
+          placeholder="++++++++"
           value={clave}
           disabled={enviando}
           onChange={(e) => {
@@ -100,12 +128,16 @@ function FormularioLogin() {
       </div>
 
       {error && (
-        <div className="alert-box" role="alert">
+        <div className="figma-alert" role="alert">
           {error}
         </div>
       )}
 
-      <button type="submit" className="btn btn-primary btn-full" disabled={enviando}>
+      <button
+        type="submit"
+        className="figma-btn figma-btn-dark figma-btn-full"
+        disabled={enviando}
+      >
         {enviando ? "Ingresando…" : "Ingresar"}
       </button>
     </form>
@@ -115,12 +147,12 @@ function FormularioLogin() {
 export default function LoginPage() {
   return (
     <main className="page-shell">
-      <div className="app-card">
+      <div className="role-card">
         <header className="app-header">
           <div className="app-header-title">Despachos / Imprevistos</div>
           <div className="app-header-logo">Logo</div>
         </header>
-        <Suspense fallback={<p className="app-body loading-text">Cargando…</p>}>
+        <Suspense fallback={<p className="role-body loading-text">Cargando…</p>}>
           <FormularioLogin />
         </Suspense>
       </div>

@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  formatDespachoCodigo,
   formatFolio,
   getEstadoLabel,
   getTipoLabel,
+  type HistorialItem,
   type ImprevistoListado,
 } from "@/lib/imprevistos";
 import type { ImprevistoContexto } from "@/lib/permisos";
@@ -23,10 +25,12 @@ export const SELECT_IMPREVISTO = `
   despachos (
     id_despacho,
     origen,
+    destino,
+    fecha_programada,
     id_despachador,
     id_jefe_operaciones,
     plantas ( nombre_planta ),
-    vehiculos ( patente, id_conductor )
+    vehiculos ( patente, id_conductor, tipo_camion )
   )
 `;
 
@@ -53,6 +57,8 @@ export function firstOf<T>(value: T | T[] | null | undefined): T | null {
 interface DespachoAnidado {
   id_despacho: number;
   origen: string | null;
+  destino?: string | null;
+  fecha_programada?: string | null;
   id_despachador: number | null;
   id_jefe_operaciones: number | null;
   plantas: unknown;
@@ -66,13 +72,19 @@ export function datosDespacho(fila: FilaImprevisto) {
   );
   const vehiculo = firstOf(
     (despacho?.vehiculos ?? null) as
-      | { patente: string; id_conductor: number | null }
-      | { patente: string; id_conductor: number | null }[]
+      | { patente: string; id_conductor: number | null; tipo_camion?: string | null }
+      | { patente: string; id_conductor: number | null; tipo_camion?: string | null }[]
       | null
   );
   return {
     planta: planta?.nombre_planta ?? despacho?.origen ?? "Sin planta",
     patente: vehiculo?.patente ?? "Sin patente",
+    despacho_codigo: formatDespachoCodigo(
+      Number(despacho?.id_despacho ?? fila.id_despacho),
+      despacho?.fecha_programada
+    ),
+    despacho_detalle:
+      despacho?.destino || vehiculo?.tipo_camion || "Despacho en curso",
     id_despachador: despacho?.id_despachador != null ? Number(despacho.id_despachador) : null,
     id_jefe_operaciones:
       despacho?.id_jefe_operaciones != null ? Number(despacho.id_jefe_operaciones) : null,
@@ -116,6 +128,7 @@ export function aListado(
   const d = datosDespacho(fila);
   return {
     id_imprevisto: Number(fila.id_imprevisto),
+    id_despacho: Number(fila.id_despacho),
     folio: formatFolio(Number(fila.id_imprevisto), fila.fecha_registro),
     tipo: String(fila.tipo),
     tipo_label: getTipoLabel(String(fila.tipo)),
@@ -126,6 +139,38 @@ export function aListado(
     patente: d.patente,
     registrado_por: nombres.get(Number(fila.id_usuario_registra)) ?? "Usuario sin nombre",
   };
+}
+
+/** Lee los registros de historial de un imprevisto (trazabilidad). */
+export async function historialDeImprevisto(
+  supabase: SupabaseClient,
+  idImprevisto: number
+): Promise<HistorialItem[]> {
+  const { data, error } = await supabase
+    .from("historial")
+    .select("id_historial, id_usuario, accion, descripcion, fecha_accion")
+    .eq("id_imprevisto", idImprevisto)
+    .order("fecha_accion", { ascending: true });
+
+  if (error || !data) return [];
+
+  const nombres = await nombresDeUsuarios(
+    supabase,
+    data
+      .map((h) => (h.id_usuario != null ? Number(h.id_usuario) : NaN))
+      .filter((id) => Number.isFinite(id))
+  );
+
+  return data.map((h) => ({
+    id_historial: Number(h.id_historial),
+    accion: String(h.accion ?? ""),
+    descripcion: String(h.descripcion ?? ""),
+    fecha_accion: String(h.fecha_accion ?? ""),
+    usuario_nombre:
+      h.id_usuario != null
+        ? (nombres.get(Number(h.id_usuario)) ?? "Usuario del sistema")
+        : "Sistema",
+  }));
 }
 
 /** Registra una acción en HISTORIAL (trazabilidad). No interrumpe la operación si falla. */

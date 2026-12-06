@@ -56,7 +56,7 @@ export async function middleware(request: NextRequest) {
 
   if (user && pathname === "/login") {
     const destino = request.nextUrl.clone();
-    destino.pathname = "/imprevistos";
+    destino.pathname = "/";
     destino.search = "";
     return NextResponse.redirect(destino);
   }

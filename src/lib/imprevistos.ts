@@ -8,11 +8,32 @@ export type TipoImprevistoValue = (typeof TIPOS_IMPREVISTO)[number]["value"];
 
 export interface DespachoItem {
   id_despacho: number;
+  codigo: string;
   planta: string;
   patente: string;
   detalle: string;
   estado: string;
   fecha_programada: string;
+  origen?: string;
+  destino?: string;
+  fecha_real_entrega?: string | null;
+  imprevistos_count?: number;
+  coordinador_nombre?: string | null;
+  jefe_nombre?: string | null;
+}
+
+export interface HistorialItem {
+  id_historial: number;
+  accion: string;
+  descripcion: string;
+  fecha_accion: string;
+  usuario_nombre: string;
+}
+
+export interface DespachoDetalleResponse {
+  despacho: DespachoItem;
+  imprevistos: ImprevistoListado[];
+  puede_registrar: boolean;
 }
 
 export interface AvisoResultado {
@@ -54,6 +75,60 @@ export function getEstadoLabel(estado: string): string {
   return ESTADOS_IMPREVISTO.find((e) => e.value === estado)?.label ?? estado;
 }
 
+/** Chips de filtro de P5 · Estado de imprevistos (Figma) mapeados a los estados reales de BD. */
+export const FILTROS_P5 = [
+  { value: "", label: "Todos" },
+  { value: "abierto", label: "En espera" },
+  { value: "en_proceso", label: "En revisión" },
+  { value: "finalizado", label: "Finalizado" },
+] as const;
+
+/** Etiqueta visual del ciclo P5 (Figma): Creado -> En revisión -> Finalizado (y Anulado). */
+export function getEstadoP5Label(estado: string): string {
+  switch (estado) {
+    case "abierto":
+      return "Creado";
+    case "en_proceso":
+      return "En revisión";
+    case "resuelto":
+    case "cerrado":
+      return "Finalizado";
+    case "anulado":
+      return "Anulado";
+    default:
+      return getEstadoLabel(estado);
+  }
+}
+
+/** Etiqueta visual de estado de despacho según maqueta Figma. */
+export function getEstadoDespachoLabel(estado: string): string {
+  switch (estado) {
+    case "programado":
+      return "Programado";
+    case "en_curso":
+      return "En curso";
+    case "con_imprevisto":
+      return "En revisión";
+    case "completado":
+      return "Resuelto";
+    case "cancelado":
+      return "Cancelado";
+    default:
+      return estado;
+  }
+}
+
+export function formatDespachoCodigo(
+  idDespacho: number,
+  fechaProgramada?: string | null
+): string {
+  const year = fechaProgramada
+    ? new Date(fechaProgramada).getUTCFullYear()
+    : new Date().getUTCFullYear();
+  const safeYear = Number.isNaN(year) ? new Date().getUTCFullYear() : year;
+  return `DES-${safeYear}-${String(idDespacho).padStart(3, "0")}`;
+}
+
 /** Límites de las reglas de validación (docs/robustecimiento.md). */
 export const LIMITES = {
   descripcion: { min: 3, max: 500 },
@@ -63,6 +138,7 @@ export const LIMITES = {
 
 export interface ImprevistoListado {
   id_imprevisto: number;
+  id_despacho: number;
   folio: string;
   tipo: string;
   tipo_label: string;
@@ -75,13 +151,15 @@ export interface ImprevistoListado {
 }
 
 export interface ImprevistoDetalle extends ImprevistoListado {
-  id_despacho: number;
   descripcion: string;
   descripcion_resolucion: string | null;
   fecha_resolucion: string | null;
   motivo_anulacion: string | null;
   fecha_anulacion: string | null;
   acciones_permitidas: ("cambiar_tipo" | "cerrar" | "anular")[];
+  despacho_codigo?: string;
+  despacho_detalle?: string;
+  historial?: HistorialItem[];
 }
 
 const VALID_TIPO_MAP = new Map<string, string>(

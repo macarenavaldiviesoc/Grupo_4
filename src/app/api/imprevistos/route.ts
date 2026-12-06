@@ -34,7 +34,8 @@ export async function GET(request: NextRequest) {
   const { supabase, perfil } = sesion;
 
   const estado = (request.nextUrl.searchParams.get("estado") ?? "").trim();
-  if (estado && !ESTADOS_IMPREVISTO.some((e) => e.value === estado)) {
+  const esFinalizado = estado === "finalizado";
+  if (estado && !esFinalizado && !ESTADOS_IMPREVISTO.some((e) => e.value === estado)) {
     return errorJson(400, "El estado indicado para filtrar no existe.", "usuario");
   }
 
@@ -43,7 +44,11 @@ export async function GET(request: NextRequest) {
     .select(SELECT_IMPREVISTO)
     .order("id_imprevisto", { ascending: false })
     .limit(200);
-  if (estado) consulta = consulta.eq("estado", estado);
+  if (esFinalizado) {
+    consulta = consulta.in("estado", ["resuelto", "cerrado"]);
+  } else if (estado) {
+    consulta = consulta.eq("estado", estado);
+  }
 
   const { data, error } = await consulta;
   if (error) {

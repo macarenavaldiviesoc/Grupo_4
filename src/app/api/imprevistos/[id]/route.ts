@@ -12,6 +12,8 @@ import {
   SELECT_IMPREVISTO,
   aListado,
   contextoDe,
+  datosDespacho,
+  historialDeImprevisto,
   nombresDeUsuarios,
   registrarHistorial,
   type FilaImprevisto,
@@ -72,7 +74,11 @@ async function detalle(
   perfil: Perfil,
   fila: FilaImprevisto
 ): Promise<ImprevistoDetalle> {
-  const nombres = await nombresDeUsuarios(supabase, [Number(fila.id_usuario_registra)]);
+  const [nombres, historial] = await Promise.all([
+    nombresDeUsuarios(supabase, [Number(fila.id_usuario_registra)]),
+    historialDeImprevisto(supabase, Number(fila.id_imprevisto)),
+  ]);
+  const d = datosDespacho(fila);
   return {
     ...aListado(fila, nombres),
     id_despacho: Number(fila.id_despacho),
@@ -82,6 +88,9 @@ async function detalle(
     motivo_anulacion: fila.motivo_anulacion,
     fecha_anulacion: fila.fecha_anulacion,
     acciones_permitidas: accionesPermitidas(perfil, contextoDe(fila)),
+    despacho_codigo: d.despacho_codigo,
+    despacho_detalle: d.despacho_detalle,
+    historial,
   };
 }
 

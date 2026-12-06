@@ -7,6 +7,7 @@ import {
   LIMITES,
   TIPOS_IMPREVISTO,
   validarImprevistoInput,
+  NOTA_AVISOS_PENDIENTES,
   type DespachoItem,
   type ImprevistoCreadoResponse,
 } from "@/lib/imprevistos";
@@ -454,11 +455,7 @@ export default function ImprevistosFlow() {
                   </div>
                 ))}
               </div>
-              <p className="poc-note">
-                PoC (camino delgado): imprevisto y avisos guardados en Supabase.
-                El envío real de correos externos se integra en la siguiente
-                iteración.
-              </p>
+              <p className="poc-note">{NOTA_AVISOS_PENDIENTES}</p>
             </div>
 
             <div className="actions-row">

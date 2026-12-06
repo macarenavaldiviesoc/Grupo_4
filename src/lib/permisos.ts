@@ -25,7 +25,7 @@ export const NOMBRE_CARGO: Record<number, string> = {
 
 /** Etiquetas de rol para las pantallas de la maqueta Figma. */
 export const NOMBRE_CARGO_UI: Record<number, string> = {
-  [CARGO.COORDINADOR]: "Coordinador de despacho",
+  [CARGO.COORDINADOR]: "Coordinador de Despacho",
   [CARGO.CONDUCTOR]: "Conductor/a",
   [CARGO.JEFE_OPERACIONES]: "Jefe/a de Operaciones",
   [CARGO.SUPERVISOR]: "Supervisor de logística",
@@ -162,16 +162,33 @@ export function puedeEntrarARuta(perfil: Perfil, pathname: string): boolean {
   if (pathname.startsWith("/coordinador")) return perfil.id_cargo === CARGO.COORDINADOR;
   if (pathname.startsWith("/conductor")) return perfil.id_cargo === CARGO.CONDUCTOR;
   if (pathname.startsWith("/supervisor")) return perfil.id_cargo === CARGO.SUPERVISOR;
-  if (pathname.startsWith("/imprevistos/nuevo")) return puedeRegistrar(perfil);
+  // Avance 9 · Duda 5: el Coordinador de Despacho usa solo su flujo
+  // (/coordinador); las pantallas antiguas /imprevistos quedan para los demás.
+  if (pathname.startsWith("/imprevistos/nuevo")) {
+    return puedeRegistrar(perfil) && perfil.id_cargo !== CARGO.COORDINADOR;
+  }
   if (pathname.startsWith("/imprevistos")) {
     return (
       perfil.id_cargo === CARGO.JEFE_OPERACIONES ||
       perfil.id_cargo === CARGO.ADMINISTRADOR ||
-      perfil.id_cargo === CARGO.COORDINADOR ||
       perfil.id_cargo === CARGO.SUPERVISOR
     );
   }
   return pathname === "/";
+}
+
+/**
+ * Pantalla equivalente del flujo del Coordinador de Despacho para una ruta
+ * antigua de /imprevistos. Devuelve null si el perfil no es Coordinador.
+ */
+export function rutaCoordinadorEquivalente(
+  perfil: Perfil | null,
+  pathname: "/imprevistos" | "/imprevistos/nuevo" | `/imprevistos/${string}`
+): string | null {
+  if (!perfil || perfil.id_cargo !== CARGO.COORDINADOR) return null;
+  if (pathname === "/imprevistos") return "/coordinador/imprevistos";
+  if (pathname === "/imprevistos/nuevo") return "/coordinador/despachos";
+  return `/coordinador${pathname}`;
 }
 
 /** Consultar despachos: todos los roles conocidos (RLS filtra al Conductor a sus propios vehículos). */

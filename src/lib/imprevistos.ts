@@ -130,6 +130,13 @@ export function formatDespachoCodigo(
 }
 
 /** Límites de las reglas de validación (docs/robustecimiento.md). */
+/**
+ * Avance 9 · Decisión A2: la app no envía correos (HU-03 y HU-04 fuera del
+ * MVP), así que cada aviso queda «Pendiente» y se muestra esta nota.
+ */
+export const NOTA_AVISOS_PENDIENTES =
+  "El envío automático de correos aún no está disponible en esta fase. Avisa directamente al destinatario.";
+
 export const LIMITES = {
   descripcion: { min: 3, max: 500 },
   resolucion: { min: 10, max: 500 },

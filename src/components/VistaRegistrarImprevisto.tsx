@@ -7,7 +7,7 @@ import {
   LIMITES,
   TIPOS_IMPREVISTO,
   validarImprevistoInput,
-  type AvisoResultado,
+  NOTA_AVISOS_PENDIENTES,
   type DespachoItem,
   type ImprevistoCreadoResponse,
 } from "@/lib/imprevistos";
@@ -17,7 +17,11 @@ import { mensajeDeError } from "@/lib/mensajes";
  * HU-01 · Registrar imprevisto (P2 → P2 carga → P4 / P4b) del Coordinador de
  * Despacho. Mantiene los estados exactos de Figma (inicial, tipo seleccionado,
  * completo, validar campos, validar descripción, descripción con código, carga,
- * sin conexión, folio y avisos, envío fallido con Reintentar).
+ * sin conexión, folio y avisos).
+ *
+ * Avance 9 · Decisión A2: como la app no envía correos, cada aviso se muestra
+ * como «Pendiente», con una nota. No se muestra «Fallido» ni «Reintentar»,
+ * porque simulaban un envío que no ocurre.
  */
 export default function VistaRegistrarImprevisto({
   idDespacho,
@@ -48,7 +52,6 @@ export default function VistaRegistrarImprevisto({
   const [resultado, setResultado] = useState<ImprevistoCreadoResponse | null>(
     null
   );
-  const [reintentandoIdx, setReintentandoIdx] = useState<number | null>(null);
 
   const cargarDespacho = useCallback(async () => {
     setCargandoDespacho(true);
@@ -170,21 +173,6 @@ export default function VistaRegistrarImprevisto({
     }
   };
 
-  const handleReintentarAviso = (index: number) => {
-    if (!resultado || reintentandoIdx !== null) return;
-    setReintentandoIdx(index);
-    setTimeout(() => {
-      setResultado((prev) => {
-        if (!prev) return prev;
-        const avisos: AvisoResultado[] = prev.avisos.map((a, i) =>
-          i === index ? { ...a, estado: "Enviado" } : a
-        );
-        return { ...prev, avisos };
-      });
-      setReintentandoIdx(null);
-    }, 500);
-  };
-
   if (cargandoDespacho) {
     return (
       <section className="role-body">
@@ -233,9 +221,8 @@ export default function VistaRegistrarImprevisto({
     );
   }
 
-  // P4 / P4b · Folio y estado de avisos
+  // P4 · Folio y estado de avisos (HU-05)
   if (resultado) {
-    const hayFallido = resultado.avisos.some((a) => a.estado === "Fallido");
     return (
       <section className="role-body" aria-label="Imprevisto registrado">
         <div>
@@ -262,39 +249,17 @@ export default function VistaRegistrarImprevisto({
         <div className="field-group">
           <span className="field-label">Estado de avisos</span>
           <div className="notice-list">
-            {resultado.avisos.map((aviso, index) =>
-              aviso.estado === "Fallido" ? (
-                <div key={`${aviso.rol}-${index}`} className="figma-notice-failed-wrap">
-                  <div className="figma-notice-failed-row">
-                    <span className="notice-role">{aviso.rol}</span>
-                    <span className="figma-notice-failed-text">Fallido</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="figma-btn figma-btn-dark figma-btn-retry"
-                    disabled={reintentandoIdx === index}
-                    onClick={() => handleReintentarAviso(index)}
-                  >
-                    {reintentandoIdx === index ? "…" : "Reintentar"}
-                  </button>
+            {resultado.avisos.map((aviso, index) => (
+              <div key={`${aviso.rol}-${index}`} className="notice-row">
+                <div>
+                  <div className="notice-role">{aviso.rol}</div>
+                  <div className="notice-name">{aviso.nombre}</div>
                 </div>
-              ) : (
-                <div key={`${aviso.rol}-${index}`} className="notice-row">
-                  <div>
-                    <div className="notice-role">{aviso.rol}</div>
-                    <div className="notice-name">{aviso.nombre}</div>
-                  </div>
-                  <span className="notice-status">{aviso.estado}</span>
-                </div>
-              )
-            )}
+                <span className="notice-status">{aviso.estado}</span>
+              </div>
+            ))}
           </div>
-          {hayFallido && (
-            <p style={{ fontSize: "13px", color: "#1f1f1f" }}>
-              No pudimos avisar al conductor/a del despacho. Contáctalo
-              directamente o reintenta.
-            </p>
-          )}
+          <p className="poc-note">{NOTA_AVISOS_PENDIENTES}</p>
         </div>
 
         <div className="figma-spacer" />

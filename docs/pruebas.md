@@ -44,7 +44,7 @@ Ejecuta: **Macarena Valdivieso**.
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 |---|---|---|---|
 | **Flujo completo:** abrir el estado | En la pantalla de un despacho en curso propio, toca el recuadro del despacho para abrir su estado | Se ve el código del despacho (DES-AAAA-NNN), la planta y la patente, el «Estado actual» y el «Historial de estado» con «Despacho Creado», «Retiro de material» y «Entrega en destino» | ⏳ Pendiente de ejecutar |
-| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «En revisión» | ⏳ Pendiente de ejecutar |
+| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «Con imprevisto» | ⏳ Pendiente de ejecutar |
 | **Caso límite:** despacho que no existe | Escribe en la barra de direcciones `/coordinador/despachos/999999/estado` | Aparece «El despacho que buscas no existe o no tienes acceso a él.» con los botones «Reintentar» y «← Volver» | ⏳ Pendiente de ejecutar |
 
 ## C5 · HU-05 · Ver el estado de los avisos
@@ -54,7 +54,7 @@ Ejecuta: **Marcelo Lineros**.
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 |---|---|---|---|
 | **Flujo completo:** avisos en la confirmación | Registra un imprevisto en un despacho en curso propio y presiona «Confirmar» | En «Imprevisto registrado», junto al folio aparecen «Jefe/a de operaciones» y «Conductor/a», cada uno con su nombre y «Pendiente» a la derecha, y la nota «El envío automático de correos aún no está disponible en esta fase. Avisa directamente al destinatario.». No aparecen «Enviado», «Fallido» ni «Reintentar» | ⏳ Pendiente de ejecutar |
-| **Alternativo:** despacho sin conductor asignado | Registra un imprevisto en el despacho ficticio 1005, cuyo camión (patente SIN-COND-01) no tiene conductor asignado. *Antes de ejecutar esta fila, correr una vez [docs/sql/avance9-despacho-sin-conductor.sql](sql/avance9-despacho-sin-conductor.sql) en Supabase* | En «Imprevisto registrado» aparece solo «Jefe/a de operaciones» con «Pendiente»; no aparece «Conductor/a» | ⏳ Pendiente de ejecutar |
+| **Alternativo:** despacho sin conductor asignado | Registra un imprevisto en el despacho ficticio 1005, cuyo camión (patente SIN-COND-01) no tiene conductor asignado. *El despacho 1005 ya existe en la base publicada: se creó el 13-12-2026 con [docs/sql/avance9-despacho-sin-conductor.sql](sql/avance9-despacho-sin-conductor.sql). En una instancia nueva, correr ese script antes de ejecutar esta fila* | En «Imprevisto registrado» aparece solo «Jefe/a de operaciones» con «Pendiente»; no aparece «Conductor/a» | ⏳ Pendiente de ejecutar |
 | **Caso límite:** avisos guardados sin intentos | Después de la fila 1, en Supabase (Table Editor o SQL), revisa la tabla `notificaciones` filtrando por el `id_imprevisto` del folio registrado | Hay una fila por destinatario, con `estado_envio = 'pendiente'` e `intentos = 0`. Si no hay filas, el aviso no se guardó aunque la pantalla muestre «Pendiente» (la app no revisa el resultado de ese guardado) | ⏳ Pendiente de ejecutar |
 
 ## C6 · HU-06 · Corregir el tipo

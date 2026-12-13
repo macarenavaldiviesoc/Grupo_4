@@ -100,8 +100,8 @@ opina sobre si conviene adoptarla.
 |---|---|---|---|---|
 | P1 · Coordinador de Despacho (minería) | Usuario | 5 | A través de la coordinadora ya entrevistada  y personas con cargos similares | Ejecuta HU-01, HU-02 y HU-05 directamente en el prototipo; representa a quien usará la app a diario |
 | P2 · Conductor/a sin cobertura en ruta o con teléfono básico/antiguo | Usuario | 2 | Conductores de la empresa de transporte, contactados a través del jefe de flota | Es el perfil que docs/etica.md (B1) identifica como excluido. Hacen la **tarea 4** (leer el aviso en su teléfono) en sus condiciones reales, para observar si de verdad pueden leerlo y entenderlo (HU-04) en vez de solo asumirlo |
-| S1 · Jefe/a de Operaciones | Stakeholder | 1 | A través de la coordinadora ya entrevistada; conversación de 15 minutos, sin tareas (fecha por definir) | Según HU-03 recibe el aviso y decide si interviene. Se le pregunta cómo se entera hoy de un imprevisto y qué datos necesita en el aviso para actuar sin llamar |
-| S2 · Jefe de logística / supervisor de operaciones | Stakeholder | 1 | A través de la coordinadora ya entrevistada; conversación de 15 minutos, sin tareas (fecha por definir) | Según Readme.md ("Quién autoriza/decide") aprueba los cambios en el proceso de despacho. Se le pregunta qué condiciones exige hoy para cambiar la forma de avisar un imprevisto |
+| S1 · Jefe/a de Operaciones | Stakeholder | 1 | A través de la coordinadora ya entrevistada; conversación de 15 minutos, sin tareas, el 15 de octubre | Según HU-03 recibe el aviso y decide si interviene. Se le pregunta cómo se entera hoy de un imprevisto y qué datos necesita en el aviso para actuar sin llamar |
+| S2 · Jefe de logística / supervisor de operaciones | Stakeholder | 1 | A través de la coordinadora ya entrevistada; conversación de 15 minutos, sin tareas, el 15 de octubre | Según Readme.md ("Quién autoriza/decide") aprueba los cambios en el proceso de despacho. Se le pregunta qué condiciones exige hoy para cambiar la forma de avisar un imprevisto |
 
 
 ## 5. Plan de levantamiento

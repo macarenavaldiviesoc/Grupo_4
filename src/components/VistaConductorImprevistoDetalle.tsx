@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
 import { formatearFechaRelativa } from "@/lib/fechas";
-import { getEstadoP5Label, type ImprevistoDetalle } from "@/lib/imprevistos";
+import { getEstadoLabel, type ImprevistoDetalle } from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
 
 /**
@@ -133,7 +133,7 @@ export default function VistaConductorImprevistoDetalle({
           </div>
 
           <p className="imprevisto-meta">
-            Estado: {getEstadoP5Label(imp.estado)}
+            Estado: {getEstadoLabel(imp.estado)}
           </p>
 
           <ul className="figma-timeline" style={{ marginTop: "8px" }}>
@@ -144,7 +144,7 @@ export default function VistaConductorImprevistoDetalle({
               </div>
               <div>
                 <p className="figma-timeline-title">
-                  En espera{estaEnEspera ? " (actual)" : ""}
+                  Abierto{estaEnEspera ? " (actual)" : ""}
                 </p>
                 <p className="figma-timeline-meta">
                   {formatearFechaRelativa(imp.fecha_registro)} · Registrado por{" "}
@@ -168,7 +168,7 @@ export default function VistaConductorImprevistoDetalle({
                     !alcanzoRevision ? "figma-timeline-title-pending" : ""
                   }`}
                 >
-                  En revisión{estaEnRevision ? " (actual)" : ""}
+                  En proceso{estaEnRevision ? " (actual)" : ""}
                 </p>
                 <p className="figma-timeline-meta">
                   {alcanzoRevision

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatearFechaRelativa } from "@/lib/fechas";
 import {
+  claseEstado,
   getEstadoDespachoLabel,
   type DespachoDetalleResponse,
 } from "@/lib/imprevistos";
@@ -106,10 +107,8 @@ export default function VistaEstadoDespacho({
 
       <div className="figma-status-row">
         <span>Estado actual</span>
-        <span className="figma-pill figma-pill-en_revision">
-          {despacho.estado === "en_curso"
-            ? "En curso"
-            : getEstadoDespachoLabel(despacho.estado)}
+        <span className={claseEstado(despacho.estado)}>
+          {getEstadoDespachoLabel(despacho.estado)}
         </span>
       </div>
 
@@ -134,7 +133,7 @@ export default function VistaEstadoDespacho({
                 {formatearFechaRelativa(despacho.fecha_programada)} ·{" "}
                 {despacho.coordinador_nombre
                   ? `Registrado por ${despacho.coordinador_nombre}`
-                  : "Registrado por despachador/a"}
+                  : "Registrado por Coordinador/a de Despacho"}
               </p>
             </div>
           </li>

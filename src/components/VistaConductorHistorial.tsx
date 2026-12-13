@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
 import { formatearFechaRelativa } from "@/lib/fechas";
-import { getEstadoDespachoLabel, type DespachoItem } from "@/lib/imprevistos";
+import { claseEstado, getEstadoDespachoLabel, type DespachoItem } from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
 
 /**
@@ -134,7 +134,7 @@ export default function VistaConductorHistorial() {
                 >
                   <span className="imprevisto-top">
                     <span className="imprevisto-folio">{d.codigo}</span>
-                    <span className="figma-pill figma-pill-en_revision">
+                    <span className={claseEstado(d.estado)}>
                       {getEstadoDespachoLabel(d.estado)}
                     </span>
                   </span>

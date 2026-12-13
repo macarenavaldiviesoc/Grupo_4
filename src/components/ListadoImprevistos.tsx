@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ESTADOS_IMPREVISTO, type ImprevistoListado } from "@/lib/imprevistos";
+import {
+  FILTROS_ESTADO_IMPREVISTO,
+  claseEstado,
+  type ImprevistoListado,
+} from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
 
 function formatearFecha(fecha: string): string {
@@ -69,7 +73,7 @@ export default function ListadoImprevistos() {
           onChange={(e) => setEstado(e.target.value)}
         >
           <option value="">Todos los estados</option>
-          {ESTADOS_IMPREVISTO.map((e) => (
+          {FILTROS_ESTADO_IMPREVISTO.map((e) => (
             <option key={e.value} value={e.value}>
               {e.label}
             </option>
@@ -111,7 +115,7 @@ export default function ListadoImprevistos() {
                 <Link className="imprevisto-item" href={`/imprevistos/${item.id_imprevisto}`}>
                   <span className="imprevisto-top">
                     <span className="imprevisto-folio">{item.folio}</span>
-                    <span className={`estado-badge estado-${item.estado}`}>
+                    <span className={claseEstado(item.estado)}>
                       {item.estado_label}
                     </span>
                   </span>

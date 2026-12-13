@@ -8,32 +8,18 @@ import {
   LIMITES,
   TIPOS_IMPREVISTO,
   esTipoValido,
-  getEstadoP5Label,
+  claseEstado,
+  getEstadoLabel,
   validarTextoLibre,
   type ImprevistoDetalle,
 } from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
 
-function clasePillDetalle(estado: string): string {
-  switch (estado) {
-    case "abierto":
-      return "figma-pill figma-pill-creado";
-    case "en_proceso":
-      return "figma-pill figma-pill-en_revision";
-    case "resuelto":
-    case "cerrado":
-      return "figma-pill figma-pill-finalizado";
-    case "anulado":
-      return "figma-pill figma-pill-anulado";
-    default:
-      return "figma-pill";
-  }
-}
 
 /**
  * Pantalla compartida P5 · Detalle del imprevisto (Coordinador 2127:138 y
  * Supervisor 4002:3040). Muestra estado actual, tipo editable según permiso,
- * línea de tiempo real (En espera → En revisión → Finalizado), acceso al
+ * línea de tiempo real (Abierto → En proceso → Finalizado), acceso al
  * despacho y retorno al listado.
  */
 export default function VistaDetalleImprevistoP5({
@@ -254,8 +240,8 @@ export default function VistaDetalleImprevistoP5({
 
       <div className="figma-status-row">
         <span>Estado actual</span>
-        <span className={clasePillDetalle(imp.estado)}>
-          {getEstadoP5Label(imp.estado)}
+        <span className={claseEstado(imp.estado)}>
+          {getEstadoLabel(imp.estado)}
         </span>
       </div>
 
@@ -331,7 +317,7 @@ export default function VistaDetalleImprevistoP5({
             </div>
             <div>
               <p className="figma-timeline-title">
-                En espera{estaEnEspera ? " (actual)" : ""}
+                Abierto{estaEnEspera ? " (actual)" : ""}
               </p>
               <p className="figma-timeline-meta">
                 {formatearFechaRelativa(imp.fecha_registro)} · Registrado por{" "}
@@ -355,7 +341,7 @@ export default function VistaDetalleImprevistoP5({
                   !alcanzoRevision ? "figma-timeline-title-pending" : ""
                 }`}
               >
-                En revisión{estaEnRevision ? " (actual)" : ""}
+                En proceso{estaEnRevision ? " (actual)" : ""}
               </p>
               <p className="figma-timeline-meta">
                 {alcanzoRevision
@@ -405,7 +391,7 @@ export default function VistaDetalleImprevistoP5({
             <button
               type="button"
               className="figma-edit-link"
-              style={{ alignSelf: "flex-start", color: "#891212" }}
+              style={{ alignSelf: "flex-start" }}
               onClick={() => {
                 setMostrarAnular(true);
                 setErrorAccion(null);

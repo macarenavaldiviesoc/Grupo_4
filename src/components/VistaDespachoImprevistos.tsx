@@ -6,31 +6,11 @@ import { useRouter } from "next/navigation";
 import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
 import { formatearFechaRelativa } from "@/lib/fechas";
 import {
-  getEstadoP5Label,
+  claseEstado,
+  getEstadoLabel,
   type DespachoDetalleResponse,
 } from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
-
-function clasePillImprevisto(estado: string): string {
-  switch (estado) {
-    case "abierto":
-      return "figma-pill figma-pill-creado";
-    case "en_proceso":
-      return "figma-pill figma-pill-en_revision";
-    case "resuelto":
-    case "cerrado":
-      return "figma-pill figma-pill-resuelto";
-    case "anulado":
-      return "figma-pill figma-pill-anulado";
-    default:
-      return "figma-pill";
-  }
-}
-
-function textoEstadoEnDespacho(estado: string): string {
-  if (estado === "resuelto" || estado === "cerrado") return "Resuelto";
-  return getEstadoP5Label(estado);
-}
 
 /**
  * Pantalla compartida de un despacho y sus imprevistos asociados:
@@ -172,8 +152,8 @@ export default function VistaDespachoImprevistos({
                 >
                   <span className="imprevisto-top">
                     <span className="imprevisto-folio">{imp.folio}</span>
-                    <span className={clasePillImprevisto(imp.estado)}>
-                      {textoEstadoEnDespacho(imp.estado)}
+                    <span className={claseEstado(imp.estado)}>
+                      {getEstadoLabel(imp.estado)}
                     </span>
                   </span>
                   <span className="dispatch-meta">

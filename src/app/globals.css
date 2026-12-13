@@ -359,9 +359,10 @@ a.btn-primary {
 a.btn-secondary {
   color: var(--color-text);
 }
+/* Acción destructiva (Anular): gris como el resto de los botones; el color se reserva para los estados. */
 .btn-danger {
-  background-color: #891212;
-  border-color: #891212;
+  background-color: #3d3d3d;
+  border-color: #3d3d3d;
   color: #ffffff;
 }
 .btn-danger:disabled {
@@ -441,23 +442,6 @@ a.btn-secondary {
 .imprevisto-meta {
   font-size: 13px;
   color: var(--color-muted);
-}
-.estado-badge {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  white-space: nowrap;
-}
-.estado-anulado {
-  border-color: #891212;
-  color: #891212;
-  background-color: #fadbd8;
-}
-.estado-cerrado {
-  background-color: var(--color-selected-bg);
 }
 .success-box {
   border: 1px solid #1e6b34;
@@ -774,31 +758,47 @@ a.btn-secondary {
   color: #1f1f1f;
 }
 
-.figma-pill-creado {
-  background-color: #ffffff;
-  border-color: #333333;
-  color: #1f1f1f;
+/*
+ * Distintivos de estado: lo único con color en la interfaz (botones y
+ * controles van en grises). Una clase por valor de BD; ver claseEstado()
+ * en lib/imprevistos.ts. Mismo color = mismo significado en ambos objetos.
+ */
+
+/* Requiere atención: imprevisto abierto, despacho con imprevisto */
+.figma-pill-abierto,
+.figma-pill-con_imprevisto {
+  background-color: #fff4d6;
+  border-color: #b45309;
+  color: #7c2d12;
 }
 
-.figma-pill-en_revision {
-  background-color: #e0e0e0;
-  border-color: #777777;
-  color: #1f1f1f;
+/* En marcha: imprevisto en proceso, despacho en curso */
+.figma-pill-en_proceso,
+.figma-pill-en_curso {
+  background-color: #e0ecff;
+  border-color: #1d4ed8;
+  color: #1e3a8a;
 }
 
-.figma-pill-finalizado {
-  background-color: #3d3d3d;
-  border-color: #3d3d3d;
-  color: #ffffff;
+/* Aún no empieza: despacho programado */
+.figma-pill-programado {
+  background-color: #f1edff;
+  border-color: #6d28d9;
+  color: #4c1d95;
 }
 
-.figma-pill-resuelto {
-  background-color: #e0e0e0;
-  border-color: #777777;
-  color: #1f1f1f;
+/* Terminado: imprevisto finalizado (resuelto o cerrado), despacho completado */
+.figma-pill-resuelto,
+.figma-pill-cerrado,
+.figma-pill-completado {
+  background-color: #dcfce7;
+  border-color: #15803d;
+  color: #14532d;
 }
 
-.figma-pill-anulado {
+/* Dado de baja: imprevisto anulado, despacho cancelado */
+.figma-pill-anulado,
+.figma-pill-cancelado {
   background-color: #fadbd8;
   border-color: #891212;
   color: #891212;

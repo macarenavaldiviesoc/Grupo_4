@@ -26,21 +26,23 @@ auditoría más largas (por ejemplo, en el transporte de explosivos).
 
 ## Sesgo, accesibilidad y transparencia (B3)
 
-- Contraste texto/fondo, **medido** con la fórmula de contraste de WCAG 2.2 (mínimo AA: 4,5:1 para texto normal; AAA: 7:1; 3:1 para bordes y elementos que no son texto). Los colores se tomaron de las capturas exportadas desde Figma (23-11-2026): el mensaje de error de P1 ([alerta-p1.png](capturas/alerta-p1.png)) y P4b ([p4b-envio-fallido.png](capturas/p4b-envio-fallido.png)):
+- Contraste texto/fondo, **medido** con la fórmula de contraste de WCAG 2.2 (mínimo AA: 4,5:1 para texto normal; AAA: 7:1; 3:1 para bordes y elementos que no son texto). **Medición actualizada el 13-12-2026** con el diseño nuevo de Figma: los colores se tomaron de las capturas exportadas ese día, el mensaje de error de P1 ([alerta-p1.png](capturas/alerta-p1.png)), P4 ([p4-folio-y-avisos.png](capturas/p4-folio-y-avisos.png)) y P4b ([p4b-envio-fallido.png](capturas/p4b-envio-fallido.png)):
 
   | Combinación | Razón de contraste | Resultado |
   |---|---|---|
-  | Texto #212121 sobre fondo blanco #FFFFFF | 16,1 : 1 | Cumple AA y AAA |
-  | Texto blanco #FFFFFF sobre botón #404040 («Reintentar») | 10,4 : 1 | Cumple AA y AAA |
-  | Texto del mensaje de error #212121 sobre fondo rosado #FAC9C9 (P1) | 10,9 : 1 | Cumple AA y AAA |
-  | Texto de la fila del aviso #212121 sobre fondo rosado #FADBD8 (P4b) | 12,4 : 1 | Cumple AA y AAA |
-  | Texto rojo «Fallido» #891212 sobre fondo rosado #FADBD8 (P4b) | 7,5 : 1 | Cumple AA y AAA |
-  | Borde rojo #891212 de la fila fallida sobre fondo blanco (P4b) | 9,7 : 1 | Cumple (mínimo 3:1) |
+  | Texto #1C1F23 sobre fondo blanco #FFFFFF | 16,5 : 1 | Cumple AA y AAA |
+  | Texto blanco #FFFFFF sobre botón #1F3A4D («Seleccionar despacho», «Reintentar») | 11,9 : 1 | Cumple AA y AAA |
+  | Texto del mensaje de error #1C1F23 sobre fondo rosado #E8CECE (P1) | 11,2 : 1 | Cumple AA y AAA |
+  | Texto de la fila del aviso #1C1F23 sobre fondo rosado #F4E6E6 (P4b) | 13,6 : 1 | Cumple AA y AAA |
+  | Texto rojo del estado del aviso #9A2B2B sobre fondo rosado #F4E6E6 (P4b) | 6,3 : 1 | Cumple AA; no cumple AAA |
+  | Texto verde del estado del aviso #2F6B4F sobre fondo blanco (P4) | 6,3 : 1 | Cumple AA; no cumple AAA |
+  | Borde rojo #9A2B2B del campo con error y de la fila fallida sobre fondo blanco | 7,6 : 1 | Cumple (mínimo 3:1) |
+  | Borde #BC7272 del mensaje de error sobre fondo blanco (P1) | 3,6 : 1 | Cumple (mínimo 3:1) |
 
-  El rojo #E91818 indicado en Figma no se usa como color de texto: el fondo #FAC9C9 del mensaje de error corresponde a ese rojo con baja opacidad (≈ 23 %) sobre blanco. Si se usara #E91818 directamente como texto, daría 4,6:1 sobre blanco (cumple AA, al límite) y 3,5:1 sobre el fondo rosado (no cumple), por lo que no debe usarse para texto.
+  En la medición anterior (23-11-2026) el diseño usaba texto #212121, botones #404040 y rojo #891212 sobre #FADBD8 (7,5:1, cumplía AAA). Con el rojo nuevo el estado del aviso baja a 6,3:1: sigue cumpliendo AA, que es el mínimo que se fijó. **Pendiente en Figma:** la nota de accesibilidad ([nota-accesibilidad.png](capturas/nota-accesibilidad.png)) todavía dice #891212 sobre #FADBD8; hay que actualizarla con los colores de esta tabla.
 
-- Elementos interactivos ≥ 24×24 px: **cumple**. Según la medición registrada en Figma ([nota-accesibilidad.png](capturas/nota-accesibilidad.png)), los botones miden 44 px de alto; el más pequeño, «Reintentar», mide 96 × 44 px, y los de ancho completo, 372 × 44 px.
-- Estados expresados con texto, no solo color: cumple ("Enviado"/"Fallido" siempre llevan texto).
+- Elementos interactivos ≥ 24×24 px: **cumple**. Según la medición registrada en Figma ([nota-accesibilidad.png](capturas/nota-accesibilidad.png)), los botones miden 44 px de alto; el más pequeño, «Reintentar», mide 96 × 44 px, y los de ancho completo, 372 × 44 px. Se volvió a medir en las capturas del 13-12-2026 y las medidas no cambiaron.
+- Estados expresados con texto, no solo color: cumple (cada estado del aviso lleva texto además del color). En la app el aviso dice «Pendiente» (decisión A2); en Figma todavía dice «En camino» y «Con incidencia», y está pendiente cambiarlo (ver [prototipo.md](prototipo.md)).
 - Etiquetas visibles: cumple (cada campo tiene su etiqueta fija arriba).
 - Priorización: no aplica, P1 no ordena los despachos por ningún criterio.
 - Inteligencia artificial: no aplica, ninguna pantalla usa sugerencias de IA.

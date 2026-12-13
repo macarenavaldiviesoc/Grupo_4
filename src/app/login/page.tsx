@@ -148,9 +148,8 @@ export default function LoginPage() {
   return (
     <main className="page-shell">
       <div className="role-card">
-        <header className="app-header">
-          <div className="app-header-title">Despachos / Imprevistos</div>
-          <div className="app-header-logo">Logo</div>
+        <header className="role-header">
+          <span className="role-header-title">Despachos / Imprevistos</span>
         </header>
         <Suspense fallback={<p className="role-body loading-text">Cargando…</p>}>
           <FormularioLogin />

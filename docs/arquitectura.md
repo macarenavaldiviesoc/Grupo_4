@@ -70,17 +70,28 @@ En este camino delgado **no existe pantalla de login ni gestión de cuentas o pe
 
 > **Actualización (Avance 8):** el Coordinador de Despacho fijo de prueba se reemplazó por **inicio de sesión con Supabase Auth**. Cada acción queda a nombre de la persona que inició sesión y se verifica su rol en el servidor y en las políticas RLS. El servidor dejó de usar la clave secreta (`service_role`). Detalle en la sección 3 y en [permisos.md](permisos.md).
 
-### Por qué corresponde al supuesto más frágil de la solución
+### Qué supuesto de la operación pone a prueba
 
-El valor central de la aplicación (según la entrevista y las historias de usuario en `docs/historias.md`) es que un Coordinador de Despacho pueda registrar un imprevisto en pocos segundos, obtener un **folio trazable** y saber quiénes quedan avisados, reduciendo la dependencia de llamadas y radio que hoy derivan en retrasos y multas por sobreestadía.
+**Situación del despacho:** un camión llega a Planta Norte (patente JK-LP-82) a retirar residuos peligrosos y la carga todavía no está lista; se estima una espera de 2 horas. Hoy el coordinador avisa por teléfono o radio. Si el jefe de operaciones se entera tarde, el camión sale sin carga o queda esperando en planta, y la empresa paga sobreestadía (entrevista e historias en `docs/historias.md`).
 
-El supuesto más frágil es que **todo el circuito completo —desde el gesto de la persona en pantalla hasta la validación en backend, el guardado real en Supabase y la respuesta con folio visible en producción— funcione de manera simple, rápida y sin pérdida de datos**. Si este camino mínimo no funciona o resulta engorroso, agregar login, historial o integraciones externas sobre una base no probada solo añade complejidad sin validar la propuesta de valor.
+**Supuesto que se pone a prueba:** el Coordinador de Despacho **alcanza a registrar el imprevisto en la app antes de que el camión salga de planta**, eligiendo el despacho correcto, y el aviso para el jefe de operaciones queda guardado **con el folio correcto** de ese imprevisto. Si el registro toma más que una llamada, o si el aviso queda asociado a otro despacho o a otro folio, la app no reemplaza al teléfono y la propuesta de valor no se sostiene.
+
+**Lo sabremos cuando:**
+- **4 de 5 coordinadores** completan el registro, desde buscar el despacho hasta ver el folio, **en menos de 3 minutos** (tarea 2 de [prueba-usuarios.md](prueba-usuarios.md)). Ese es el tiempo con que se cuenta antes de que el camión deje la planta.
+- El despacho elegido coincide en planta y patente con el de la situación (C3 de [pruebas.md](pruebas.md)).
+- El folio que ve el coordinador en la confirmación es el mismo que queda en el aviso del jefe de operaciones en la tabla `notificaciones` (fila 3 de C5 en [pruebas.md](pruebas.md)).
+
+**Límite de esta versión (decisión A2):** la app todavía no envía el correo, así que el jefe de operaciones aún no recibe el aviso por sí solo. Lo que se comprueba es que el aviso quede guardado, con el folio correcto y como «Pendiente», listo para enviarse cuando se integre el correo (HU-03). Mientras tanto, la pantalla le pide al coordinador avisar directamente.
+
+**Por qué se construyó primero el circuito completo:** para medir ese tiempo y ese folio en condiciones reales, el registro tiene que pasar de verdad por la validación del backend, el guardado en Supabase y la respuesta publicada en Vercel. Agregar login, historial o integraciones sobre un circuito no probado solo habría sumado complejidad sin validar el supuesto.
+
+*(Avance 9: esta sección se reescribió a partir de la retroalimentación del Avance 7. Antes solo fundamentaba que el circuito técnico funcionara, sin decir qué supuesto de la operación se ponía a prueba).*
 
 ### Qué queda fuera por ahora (decisión explícita, no olvido)
 
 | Qué queda fuera | Razón / Cuándo entra |
 |---|---|
-| **Envío real de notificaciones por correo electrónico (HU-03 y HU-04)** | **Siguiente iteración.** En el camino delgado los avisos se guardan en Supabase y se muestran en P4 como registrados/simulados. Integrar el proveedor de correo externo y la detección real de fallos (P4b) se aborda una vez que el registro y folio punta a punta ya corren estables. |
+| **Envío real de notificaciones por correo electrónico (HU-03 y HU-04)** | **Siguiente iteración.** En el camino delgado los avisos se guardan en Supabase y, desde el Avance 9 (decisión A2), se muestran en P4 como «Pendiente», con una nota que pide avisar directamente. Integrar el proveedor de correo externo y la detección real de fallos (P4b) se aborda una vez que el registro y folio punta a punta ya corren estables. |
 | **Cuentas, claves, inicio de sesión y permisos por rol** | Se reemplaza temporalmente por un **Coordinador de Despacho fijo de prueba (seed)** en Supabase. La autenticación real se diseña cuando el camino base ya funciona desplegado. **Incorporado en el Avance 8.** |
 | **Editar, borrar o cerrar imprevistos, e historial consultable** | Llega al robustecer lo funcional, después de validar el alta de imprevistos con folio. **Incorporado en el Avance 8** (listado, cambio de tipo, cierre y anulación; ver [robustecimiento.md](robustecimiento.md)). |
 | **Mantenedor de despachos y datos reales de producción** | En la PoC se usan **2–3 despachos semilla (seed)** precargados en Supabase para evitar construir pantallas administrativas antes de probar el flujo principal. |

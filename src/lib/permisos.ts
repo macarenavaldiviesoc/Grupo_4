@@ -159,6 +159,8 @@ export function tieneAccesoARuta(
 /** Verifica si una ruta `next` corresponde a un área permitida para el cargo. */
 export function puedeEntrarARuta(perfil: Perfil, pathname: string): boolean {
   if (!esRolConocido(perfil)) return false;
+  // Pantallas de maqueta (sin datos reales): cualquier rol conocido.
+  if (pathname === "/maqueta" || pathname.startsWith("/maqueta/")) return true;
   if (pathname.startsWith("/coordinador")) return perfil.id_cargo === CARGO.COORDINADOR;
   if (pathname.startsWith("/conductor")) return perfil.id_cargo === CARGO.CONDUCTOR;
   if (pathname.startsWith("/supervisor")) return perfil.id_cargo === CARGO.SUPERVISOR;

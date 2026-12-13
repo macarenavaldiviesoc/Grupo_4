@@ -14,9 +14,13 @@ export default function AppShell({
   return (
     <main className="page-shell">
       <div className="app-card">
-        <header className="app-header">
-          <div className="app-header-title">Despachos / Imprevistos</div>
-          <div className="app-header-logo">Logo</div>
+        <header className="role-header">
+          <span className="role-header-title">Despachos / Imprevistos</span>
+          {perfil && (
+            <span className="role-header-badge">
+              {NOMBRE_CARGO[perfil.id_cargo] ?? "Sin rol"}
+            </span>
+          )}
         </header>
 
         {perfil ? (
@@ -31,6 +35,7 @@ export default function AppShell({
               <div className="app-nav-links">
                 <Link href="/imprevistos">Imprevistos</Link>
                 {puedeRegistrar(perfil) && <Link href="/imprevistos/nuevo">Registrar</Link>}
+                <Link href="/maqueta">Otras pantallas</Link>
                 <BotonCerrarSesion />
               </div>
             </nav>

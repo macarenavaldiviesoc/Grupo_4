@@ -117,6 +117,11 @@ export default function VistaConductorPrincipal() {
         </Link>
       </div>
 
+      <Link className="figma-link-box" href="/maqueta">
+        <span>Otras pantallas (maqueta)</span>
+        <span aria-hidden="true">›</span>
+      </Link>
+
       <div className="figma-spacer" />
 
       <BotonCerrarSesionFull />

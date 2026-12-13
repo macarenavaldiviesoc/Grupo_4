@@ -351,9 +351,7 @@ export default function VistaRegistrarImprevisto({
       {!formError && (
         <div className="recipients-section">
           <span className="field-label">
-            {submitting
-              ? "Enviando aviso por correo a:"
-              : "Se avisará por correo a:"}
+            Al confirmar, el aviso quedará pendiente para:
           </span>
           <ul className="recipients-list">
             <li>Jefe/a de operaciones</li>
@@ -397,7 +395,7 @@ export default function VistaRegistrarImprevisto({
           {submitting ? (
             <>
               <span className="figma-spinner" aria-hidden="true" />
-              Enviando avisos...
+              Registrando…
             </>
           ) : (
             "Confirmar"

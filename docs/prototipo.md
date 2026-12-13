@@ -1,6 +1,6 @@
 # Prototipo navegable · Gestión de imprevistos en despachos mineros
 
-Enlace: https://www.figma.com/file/LsDxkm3a9WNEiHiWuEvOw0?node-id=41:339&locale=en&type=design
+Enlace: https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2
 
 ## Sistema mínimo (A2)
 
@@ -21,7 +21,7 @@ flowchart TD
     P4["P4 · Folio y avisos (HU-01, 03-05)"]
     P4b["P4b · Envío fallido (HU-05)"]
     P1v["P1 vacío · No hay despachos en curso"]
-    P2c["P2 carga · Enviando avisos…"]
+    P2c["P2 carga · Registrando…"]
 
     P0 -- Ingresar --> P1
     P1 -- Búsqueda sin resultados --> P1v
@@ -73,6 +73,13 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
   persona si algo falla», punto 4) y el prototipo se ajusta para coincidir: desde
   P4 y P4b solo se sale con «Volver a despachos», que limpia el formulario y
   vuelve a P1.
+- **Textos de los avisos (Avance 9, decisión A2).** Como la app no envía
+  correos, en P2 «Se avisará por correo a:» pasó a ser «Al confirmar, el aviso
+  quedará pendiente para:», y P2 carga muestra «Registrando…» en vez de
+  «Enviando avisos…». En P4 cada aviso aparece como «Pendiente», con la nota «El
+  envío automático de correos aún no está disponible en esta fase. Avisa
+  directamente al destinatario.». P4b («Fallido» y «Reintentar») ya no aparece
+  en la app. **Pendiente en Figma:** ajustar P2, P2 carga y P4, y eliminar P4b.
 
 ## Registro de decisiones (A5)
 
@@ -82,7 +89,7 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
 | P1 · Buscar despacho | HU-02 | Se elige un despacho en curso antes de registrar | Lista de despachos de ejemplo | Búsqueda, selección, navegación a P2 |
 | P1 vacío | HU-02 (estado vacío) | Si la búsqueda no encuentra nada, se dice por qué y no queda una lista en blanco | Resultado de búsqueda vacío | Mensaje «No hay despachos en curso en esta planta», Buscar de nuevo |
 | P2 · Registrar imprevisto | HU-01 | Tipo y descripción obligatorios | Envío real de la notificación | Validación del tipo, Confirmar, Volver |
-| P2 carga | HU-01 (estado de carga) | Al confirmar, la persona ve que el envío está en curso | Tiempo de envío | Aviso «Enviando avisos…», botón Confirmar desactivado |
+| P2 carga | HU-01 (estado de carga) | Al confirmar, la persona ve que el registro está en curso | Tiempo de guardado | Aviso «Registrando…» (antes «Enviando avisos…»), botón Confirmar desactivado |
 | P3 · Falta un dato | HU-01 (alternativo) | Se indica el campo faltante sin perder los datos | — | Mensaje de error, descripción se conserva, Volver |
 | P3 · Descripción no válida | HU-01 (alternativo) | Se rechaza la descripción con HTML o símbolos no permitidos, sin perder lo escrito | — | Campo marcado en rojo, mensaje «La descripción solo puede contener texto, números y signos de puntuación básicos», Volver, Confirmar |
 | P4 · Folio y avisos | HU-01, 03-05 | Folio visible y estado de cada aviso | Folio y estado de envío | Volver a despachos |

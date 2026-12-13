@@ -370,7 +370,7 @@ export default function ImprevistosFlow() {
 
             {!formError && (
               <div className="recipients-section">
-                <span className="field-label">Se avisará por correo a:</span>
+                <span className="field-label">Al confirmar, el aviso quedará pendiente para:</span>
                 <ul className="recipients-list">
                   <li>Jefe/a de operaciones</li>
                   <li>Conductor/a del despacho</li>
@@ -408,7 +408,7 @@ export default function ImprevistosFlow() {
                 className="btn btn-primary"
                 disabled={submitting}
               >
-                {submitting ? "Enviando avisos…" : "Confirmar"}
+                {submitting ? "Registrando…" : "Confirmar"}
               </button>
             </div>
           </form>

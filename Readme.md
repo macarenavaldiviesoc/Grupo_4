@@ -13,7 +13,7 @@ Equipo 4
 | Video de demostración de la PoC (Avance 7) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
 | Robustecimiento: reglas de validación y pruebas | [docs/robustecimiento.md](docs/robustecimiento.md) |
 | Permisos: matriz, políticas RLS y pruebas de rotura | [docs/permisos.md](docs/permisos.md) |
-| Prototipo en Figma | [Entrega 4](https://www.figma.com/file/LsDxkm3a9WNEiHiWuEvOw0?node-id=41:339&locale=en&type=design) |
+| Prototipo en Figma | [Entrega 4](https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2) |
 | Arquitectura y camino delgado | [docs/arquitectura.md](docs/arquitectura.md) |
 | Bitácora de uso de IA | [docs/bitacora-ia/bitacora.md](docs/bitacora-ia/bitacora.md) |
 
@@ -130,9 +130,31 @@ Para correrla en un computador propio (solo desarrollo):
    `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (la clave
    pública de Supabase). Los valores se piden al equipo y **nunca** se
    suben a GitHub. La clave secreta (`service_role`) ya no se usa.
-5. Una sola vez, en Supabase → SQL Editor, ejecutar por pasos
-   [docs/sql/avance8-supabase.sql](docs/sql/avance8-supabase.sql), que
-   agrega las restricciones, los roles y las políticas RLS.
+5. **Base de datos.** El esquema completo está en
+   [src/supabase/esquema.sql](src/supabase/esquema.sql): las 10 tablas, sus
+   restricciones, las llaves foráneas y las funciones que usan las políticas
+   RLS.
+   - **Con la base del equipo** (ya creada): no hay que ejecutar nada; basta
+     con las variables del paso 4.
+   - **En una instancia propia de Supabase, desde cero:**
+     1. Crear un proyecto en <https://supabase.com/dashboard>, y copiar su URL
+        y su clave `anon` en `src/.env.local` (paso 4).
+     2. En **SQL Editor**, ejecutar completo
+        [src/supabase/esquema.sql](src/supabase/esquema.sql).
+     3. Ejecutar [src/supabase/datos-prueba.sql](src/supabase/datos-prueba.sql)
+        (datos ficticios: 5 cargos, 3 usuarios y 3 despachos en curso).
+     4. En [docs/sql/avance8-supabase.sql](docs/sql/avance8-supabase.sql),
+        ejecutar **solo los pasos 5 y 6**, de a uno: RLS y políticas, y el
+        despacho de las pruebas de rotura. Los pasos 1 a 4 ya están incluidos
+        en los dos archivos anteriores. Si se ejecutan de nuevo, el paso 2
+        falla porque las restricciones ya existen.
+     5. En **Authentication → Users → Add user** (con «Auto Confirm User»),
+        crear las cuentas de prueba. Después, ejecutar el paso 7 de
+        avance8-supabase.sql para vincular sus correos a los usuarios
+        ficticios 101 (Coordinador) y 103 (Jefe), y el paso 8 para verificar.
+     6. Para el plan de pruebas (fila 2 de C5), ejecutar
+        [docs/sql/avance9-despacho-sin-conductor.sql](docs/sql/avance9-despacho-sin-conductor.sql),
+        que crea el despacho ficticio 1005 sin conductor asignado.
 
 ---
 
@@ -172,7 +194,7 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 - **Correcciones según la retroalimentación** (ver sección 9).
 
 **En curso:**
-- **Avance 9:** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06). Pendiente: plan de pruebas (`docs/pruebas.md`), sesiones con 5 participantes, reunión con quien decide y análisis (`docs/validacion.md`).
+- **Avance 9:** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06); plan de pruebas con 21 filas ([docs/pruebas.md](docs/pruebas.md)); esquema de la base de datos ([src/supabase/esquema.sql](src/supabase/esquema.sql)); y correcciones de los Avances 6 y 7: SUS, perfiles, roles con nombre y grabación con audio en [docs/prueba-usuarios.md](docs/prueba-usuarios.md), y fundamentación del camino delgado en [docs/arquitectura.md](docs/arquitectura.md). Pendiente: sesiones con participantes, reunión con quien decide y análisis (`docs/validacion.md`).
 - **Avance 8:**
   - **Parte A, robustecimiento ([docs/robustecimiento.md](docs/robustecimiento.md)):** listado de imprevistos con su estado, cambio de tipo, cierre con resolución y anulación con motivo (borrado lógico). Validación en tres capas (formulario, servidor y base de datos), estados de carga, vacío, error y éxito, y pruebas de robustez.
   - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.
@@ -231,7 +253,7 @@ camión en espera en el acceso al polvorín de una faena minera):
 - [docs/prototipo.md](docs/prototipo.md) — enlace al prototipo navegable y su mapa de navegación.
 - [docs/etica.md](docs/etica.md) — análisis ético del prototipo.
 - Enlace a prototipo en figma: 
-      https://www.figma.com/file/LsDxkm3a9WNEiHiWuEvOw0?node-id=41:339&locale=en&type=design 
+      https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2 
 
 ---
 
@@ -259,6 +281,13 @@ camión en espera en el acceso al polvorín de una faena minera):
 | Avance 5: P4b (envío fallido) no existe en el prototipo y falta la captura del «después» | P4b creada en Figma con «Fallido» y «Reintentar»; su captura quedó como «después» | [docs/etica.md](docs/etica.md) (Integración), [docs/prototipo.md](docs/prototipo.md) |
 | Avance 5: los botones del prototipo no avanzaban al hacer clic | Botones conectados: el recorrido avanza al hacer clic. Falta probar el enlace en una ventana de incógnito | [docs/prototipo.md](docs/prototipo.md), prototipo en Figma |
 | Recomendación: incluir en la prueba a un conductor que haya quedado sin señal en ruta | Ya estaba en el perfil P2; se eliminó la línea de «Fuera de alcance» que lo contradecía | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| Avance 6: el SUS se reemplazó por una pregunta por tarea | SUS completo al cierre de cada sesión, con umbral ≥ 70; la pregunta por tarea queda como complemento | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| Avance 6: stakeholders con 0 personas; el conductor sin cobertura no tenía contacto ni tarea | S1 y S2, una persona cada uno, vía la coordinadora; 2 conductores contactados por el jefe de flota, con la tarea 4 (leer el aviso en su teléfono) | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| Avance 6: la hipótesis no tenía métrica | «Lo sabremos cuando» exige que 4 de 5 coordinadores completen el registro en menos de 3 minutos | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| Avance 6: roles genéricos (Integrante 1, 2 y 3) y grabación sin audio | Responsable con nombre para cada rol en cada sesión; grabación de pantalla y voz, con consentimiento | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| Avance 7: faltaba el esquema SQL de las tablas | Esquema exportado de Supabase, más datos de prueba ficticios y los pasos para levantar el proyecto desde cero | [src/supabase/esquema.sql](src/supabase/esquema.sql), sección 3 de este archivo |
+| Avance 7: el camino delgado no decía qué supuesto de la operación se prueba | Se reescribió con la situación del camión en planta y el folio correcto en el aviso al jefe de operaciones | [docs/arquitectura.md](docs/arquitectura.md) |
+| Avance 7: al Uso 12 le faltaba la verificación pedida al agente; el Uso 16 tenía la respuesta de otra arquitectura | Se agregó la verificación al Uso 12; se corrigió el contexto del Uso 16 y se dejó constancia de dónde está la validación real | [docs/bitacora-ia/bitacora.md](docs/bitacora-ia/bitacora.md) |
 
 ---
 

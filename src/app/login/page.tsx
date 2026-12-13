@@ -13,6 +13,8 @@ function FormularioLogin() {
   const [clave, setClave] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Ayudas del pie: la app no recupera claves ni cambia de rol sin cuenta.
+  const [ayuda, setAyuda] = useState<"clave" | "rol" | null>(null);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -84,9 +86,9 @@ function FormularioLogin() {
       noValidate
       aria-label="Inicio de sesión"
     >
-      <div>
+      <div className="login-encabezado">
         <h1 className="figma-title">Inicio de sesión</h1>
-        <p className="figma-subtitle">Ingresa con tu cuenta del sistema</p>
+        <p className="figma-subtitle">Cuenta de despachador</p>
       </div>
 
       <div className="field-group">
@@ -133,13 +135,45 @@ function FormularioLogin() {
         </div>
       )}
 
-      <button
-        type="submit"
-        className="figma-btn figma-btn-dark figma-btn-full"
-        disabled={enviando}
-      >
-        {enviando ? "Ingresando…" : "Ingresar"}
-      </button>
+      <div className="login-acciones">
+        <button
+          type="button"
+          className="login-enlace"
+          aria-expanded={ayuda === "clave"}
+          onClick={() => setAyuda(ayuda === "clave" ? null : "clave")}
+        >
+          Recuperar contraseña
+        </button>
+        {ayuda === "clave" && (
+          <p className="login-ayuda" role="status">
+            Para recuperar tu clave, pide a Soporte que la restablezca.
+          </p>
+        )}
+
+        <button
+          type="submit"
+          className="figma-btn figma-btn-dark figma-btn-full"
+          disabled={enviando}
+        >
+          {enviando ? "Ingresando…" : "Ingresar"}
+        </button>
+
+        <button
+          type="button"
+          className="login-enlace login-enlace-subrayado"
+          aria-expanded={ayuda === "rol"}
+          onClick={() => setAyuda(ayuda === "rol" ? null : "rol")}
+        >
+          Probar con otro rol (prototipo)
+        </button>
+        {ayuda === "rol" && (
+          <p className="login-ayuda" role="status">
+            Cada rol entra con su propia cuenta. Pide al equipo una cuenta de
+            prueba (@ejemplo.test) del rol que quieras probar. Con sesión
+            iniciada, «Otras pantallas (maqueta)» muestra las de todos los roles.
+          </p>
+        )}
+      </div>
     </form>
   );
 }

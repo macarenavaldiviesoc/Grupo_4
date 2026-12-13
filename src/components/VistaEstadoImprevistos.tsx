@@ -6,28 +6,14 @@ import { useRouter } from "next/navigation";
 import { formatearFechaRelativa } from "@/lib/fechas";
 import {
   FILTROS_P5,
-  getEstadoP5Label,
+  claseEstado,
+  getEstadoLabel,
   type ImprevistoListado,
 } from "@/lib/imprevistos";
 import { mensajeDeError } from "@/lib/mensajes";
 
 const POR_PAGINA = 6; // Notas · P5: Se muestran hasta 6 imprevistos en la lista a la vez
 
-function clasePillP5(estado: string): string {
-  switch (estado) {
-    case "abierto":
-      return "figma-pill figma-pill-creado";
-    case "en_proceso":
-      return "figma-pill figma-pill-en_revision";
-    case "resuelto":
-    case "cerrado":
-      return "figma-pill figma-pill-finalizado";
-    case "anulado":
-      return "figma-pill figma-pill-anulado";
-    default:
-      return "figma-pill";
-  }
-}
 
 /**
  * Sección compartida P5 · Estado de imprevistos | Seguimiento.
@@ -235,8 +221,8 @@ export default function VistaEstadoImprevistos({
                 >
                   <span className="imprevisto-top">
                     <span className="imprevisto-folio">{item.folio}</span>
-                    <span className={clasePillP5(item.estado)}>
-                      {getEstadoP5Label(item.estado)}
+                    <span className={claseEstado(item.estado)}>
+                      {getEstadoLabel(item.estado)}
                     </span>
                   </span>
                   <span className="dispatch-meta">

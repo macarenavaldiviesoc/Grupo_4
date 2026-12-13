@@ -44,7 +44,7 @@ Ejecuta: **Macarena Valdivieso**.
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 |---|---|---|---|
 | **Flujo completo:** abrir el estado | En la pantalla de un despacho en curso propio, toca el recuadro del despacho para abrir su estado | Se ve el código del despacho (DES-AAAA-NNN), la planta y la patente, el «Estado actual» y el «Historial de estado» con «Despacho Creado», «Retiro de material» y «Entrega en destino» | ⏳ Pendiente de ejecutar |
-| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «En revisión» | ⏳ Pendiente de ejecutar |
+| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «Con imprevisto» | ⏳ Pendiente de ejecutar |
 | **Caso límite:** despacho que no existe | Escribe en la barra de direcciones `/coordinador/despachos/999999/estado` | Aparece «El despacho que buscas no existe o no tienes acceso a él.» con los botones «Reintentar» y «← Volver» | ⏳ Pendiente de ejecutar |
 
 ## C5 · HU-05 · Ver el estado de los avisos

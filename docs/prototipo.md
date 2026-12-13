@@ -4,10 +4,15 @@ Enlace: https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?no
 
 ## Sistema mínimo (A2)
 
-Texto: 20 px (títulos) y 14 px (contenido), color #212121 · Acción: gris oscuro
-#404040, botones de 44 px de alto · Alerta: fondo rosado #FAC9C9 (mensaje de
-error) o #FADBD8 (fila de aviso fallido), estado «Fallido» y borde en rojo
-#891212 · Espaciado: 8 px
+Texto: 20 px (títulos) y 14 px (contenido), color #1C1F23 · Acción: azul
+oscuro #1F3A4D, botones de 44 px de alto con esquinas redondeadas · Éxito:
+verde #2F6B4F (folio y estado del aviso) · Alerta: fondo rosado #E8CECE
+(mensaje de error) o #F4E6E6 (fila de aviso fallido), texto y borde en rojo
+#9A2B2B · Espaciado: 8 px
+
+*Colores actualizados el 13-12-2026 con el diseño nuevo de Figma (antes: texto
+#212121, botones #404040 y rojo #891212). Los contrastes medidos están en
+[etica.md](etica.md), sección B3.*
 
 ## Mapa de navegación (A3)
 
@@ -80,6 +85,16 @@ del Avance 4) 2) sin conexión / envío fallido (P2 → P2 carga → P4b)
   envío automático de correos aún no está disponible en esta fase. Avisa
   directamente al destinatario.». P4b («Fallido» y «Reintentar») ya no aparece
   en la app. **Pendiente en Figma:** ajustar P2, P2 carga y P4, y eliminar P4b.
+- **Capturas actualizadas (13-12-2026).** Las capturas de
+  [docs/capturas/](capturas/) se exportaron de nuevo desde la versión final de
+  Figma (mismo archivo y nodo), con el diseño nuevo: P0 (p. 1 del PDF), P1
+  (p. 33), mensaje de error de P1 (p. 30), P1 vacío (p. 35), P2 carga (p. 44),
+  P3 descripción no válida (p. 42), P4 (p. 46) y P4b (p. 47). Muestran Figma tal
+  como está hoy, así que P2 carga todavía dice «Enviando avisos…», P4 muestra
+  los avisos como «En camino» y P4b como «Con incidencia», textos que no
+  coinciden con la app. Cuando se corrija Figma hay que exportarlas otra vez.
+  La nota de accesibilidad ([nota-accesibilidad.png](capturas/nota-accesibilidad.png))
+  no se cambió porque su contenido en Figma sigue siendo el del 23-11-2026.
 
 ## Registro de decisiones (A5)
 

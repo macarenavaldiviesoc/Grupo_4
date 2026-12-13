@@ -1,0 +1,542 @@
+diff --git a/docs/pruebas.md b/docs/pruebas.md
+index 5badd4a..03fee60 100644
+--- a/docs/pruebas.md
++++ b/docs/pruebas.md
+@@ -44,7 +44,7 @@ Ejecuta: **Macarena Valdivieso**.
+ | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
+ |---|---|---|---|
+ | **Flujo completo:** abrir el estado | En la pantalla de un despacho en curso propio, toca el recuadro del despacho para abrir su estado | Se ve el código del despacho (DES-AAAA-NNN), la planta y la patente, el «Estado actual» y el «Historial de estado» con «Despacho Creado», «Retiro de material» y «Entrega en destino» | ⏳ Pendiente de ejecutar |
+-| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «En revisión» | ⏳ Pendiente de ejecutar |
++| **Alternativo:** despacho con imprevisto | Registra un imprevisto en un despacho en curso y después abre el estado de ese despacho | El «Estado actual» cambia de «En curso» a «Con imprevisto» | ⏳ Pendiente de ejecutar |
+ | **Caso límite:** despacho que no existe | Escribe en la barra de direcciones `/coordinador/despachos/999999/estado` | Aparece «El despacho que buscas no existe o no tienes acceso a él.» con los botones «Reintentar» y «← Volver» | ⏳ Pendiente de ejecutar |
+ 
+ ## C5 · HU-05 · Ver el estado de los avisos
+diff --git a/src/app/globals.css b/src/app/globals.css
+index aa0dba4..ab38a65 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -359,9 +359,10 @@ a.btn-primary {
+ a.btn-secondary {
+   color: var(--color-text);
+ }
++/* Acción destructiva (Anular): gris como el resto de los botones; el color se reserva para los estados. */
+ .btn-danger {
+-  background-color: #891212;
+-  border-color: #891212;
++  background-color: #3d3d3d;
++  border-color: #3d3d3d;
+   color: #ffffff;
+ }
+ .btn-danger:disabled {
+@@ -442,23 +443,6 @@ a.btn-secondary {
+   font-size: 13px;
+   color: var(--color-muted);
+ }
+-.estado-badge {
+-  font-size: 12px;
+-  font-weight: 700;
+-  padding: 2px 8px;
+-  border: 1px solid var(--color-border-strong);
+-  color: var(--color-text);
+-  background-color: var(--color-surface);
+-  white-space: nowrap;
+-}
+-.estado-anulado {
+-  border-color: #891212;
+-  color: #891212;
+-  background-color: #fadbd8;
+-}
+-.estado-cerrado {
+-  background-color: var(--color-selected-bg);
+-}
+ .success-box {
+   border: 1px solid #1e6b34;
+   background-color: #e3f2e6;
+@@ -774,31 +758,47 @@ a.btn-secondary {
+   color: #1f1f1f;
+ }
+ 
+-.figma-pill-creado {
+-  background-color: #ffffff;
+-  border-color: #333333;
+-  color: #1f1f1f;
++/*
++ * Distintivos de estado: lo único con color en la interfaz (botones y
++ * controles van en grises). Una clase por valor de BD; ver claseEstado()
++ * en lib/imprevistos.ts. Mismo color = mismo significado en ambos objetos.
++ */
++
++/* Requiere atención: imprevisto abierto, despacho con imprevisto */
++.figma-pill-abierto,
++.figma-pill-con_imprevisto {
++  background-color: #fff4d6;
++  border-color: #b45309;
++  color: #7c2d12;
+ }
+ 
+-.figma-pill-en_revision {
+-  background-color: #e0e0e0;
+-  border-color: #777777;
+-  color: #1f1f1f;
++/* En marcha: imprevisto en proceso, despacho en curso */
++.figma-pill-en_proceso,
++.figma-pill-en_curso {
++  background-color: #e0ecff;
++  border-color: #1d4ed8;
++  color: #1e3a8a;
+ }
+ 
+-.figma-pill-finalizado {
+-  background-color: #3d3d3d;
+-  border-color: #3d3d3d;
+-  color: #ffffff;
++/* Aún no empieza: despacho programado */
++.figma-pill-programado {
++  background-color: #f1edff;
++  border-color: #6d28d9;
++  color: #4c1d95;
+ }
+ 
+-.figma-pill-resuelto {
+-  background-color: #e0e0e0;
+-  border-color: #777777;
+-  color: #1f1f1f;
++/* Terminado: imprevisto finalizado (resuelto o cerrado), despacho completado */
++.figma-pill-resuelto,
++.figma-pill-cerrado,
++.figma-pill-completado {
++  background-color: #dcfce7;
++  border-color: #15803d;
++  color: #14532d;
+ }
+ 
+-.figma-pill-anulado {
++/* Dado de baja: imprevisto anulado, despacho cancelado */
++.figma-pill-anulado,
++.figma-pill-cancelado {
+   background-color: #fadbd8;
+   border-color: #891212;
+   color: #891212;
+diff --git a/src/components/DetalleImprevisto.tsx b/src/components/DetalleImprevisto.tsx
+index b5918fe..a947724 100644
+--- a/src/components/DetalleImprevisto.tsx
++++ b/src/components/DetalleImprevisto.tsx
+@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
+ import {
+   LIMITES,
+   TIPOS_IMPREVISTO,
++  claseEstado,
+   esTipoValido,
+   validarTextoLibre,
+   type ImprevistoDetalle,
+@@ -218,7 +219,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
+ 
+       <div className="imprevisto-top">
+         <span className="summary-type">{imp.tipo_label}</span>
+-        <span className={`estado-badge estado-${imp.estado}`}>{imp.estado_label}</span>
++        <span className={claseEstado(imp.estado)}>{imp.estado_label}</span>
+       </div>
+ 
+       <div className="summary-block">
+@@ -232,7 +233,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
+         <div className="summary-block">
+           <span className="field-label">Resolución</span>
+           <p>{imp.descripcion_resolucion}</p>
+-          <p className="imprevisto-meta">Cerrado el {formatearFecha(imp.fecha_resolucion)}</p>
++          <p className="imprevisto-meta">Finalizado el {formatearFecha(imp.fecha_resolucion)}</p>
+         </div>
+       )}
+ 
+diff --git a/src/components/ListadoImprevistos.tsx b/src/components/ListadoImprevistos.tsx
+index 8f3552b..0ee0b37 100644
+--- a/src/components/ListadoImprevistos.tsx
++++ b/src/components/ListadoImprevistos.tsx
+@@ -3,7 +3,11 @@
+ import Link from "next/link";
+ import { useCallback, useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+-import { ESTADOS_IMPREVISTO, type ImprevistoListado } from "@/lib/imprevistos";
++import {
++  FILTROS_ESTADO_IMPREVISTO,
++  claseEstado,
++  type ImprevistoListado,
++} from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+ function formatearFecha(fecha: string): string {
+@@ -69,7 +73,7 @@ export default function ListadoImprevistos() {
+           onChange={(e) => setEstado(e.target.value)}
+         >
+           <option value="">Todos los estados</option>
+-          {ESTADOS_IMPREVISTO.map((e) => (
++          {FILTROS_ESTADO_IMPREVISTO.map((e) => (
+             <option key={e.value} value={e.value}>
+               {e.label}
+             </option>
+@@ -111,7 +115,7 @@ export default function ListadoImprevistos() {
+                 <Link className="imprevisto-item" href={`/imprevistos/${item.id_imprevisto}`}>
+                   <span className="imprevisto-top">
+                     <span className="imprevisto-folio">{item.folio}</span>
+-                    <span className={`estado-badge estado-${item.estado}`}>
++                    <span className={claseEstado(item.estado)}>
+                       {item.estado_label}
+                     </span>
+                   </span>
+diff --git a/src/components/VistaConductorHistorial.tsx b/src/components/VistaConductorHistorial.tsx
+index dae6519..6c1d852 100644
+--- a/src/components/VistaConductorHistorial.tsx
++++ b/src/components/VistaConductorHistorial.tsx
+@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
+ import { useRouter } from "next/navigation";
+ import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
+ import { formatearFechaRelativa } from "@/lib/fechas";
+-import { getEstadoDespachoLabel, type DespachoItem } from "@/lib/imprevistos";
++import { claseEstado, getEstadoDespachoLabel, type DespachoItem } from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+ /**
+@@ -134,7 +134,7 @@ export default function VistaConductorHistorial() {
+                 >
+                   <span className="imprevisto-top">
+                     <span className="imprevisto-folio">{d.codigo}</span>
+-                    <span className="figma-pill figma-pill-en_revision">
++                    <span className={claseEstado(d.estado)}>
+                       {getEstadoDespachoLabel(d.estado)}
+                     </span>
+                   </span>
+diff --git a/src/components/VistaConductorImprevistoDetalle.tsx b/src/components/VistaConductorImprevistoDetalle.tsx
+index 72b119d..72cc090 100644
+--- a/src/components/VistaConductorImprevistoDetalle.tsx
++++ b/src/components/VistaConductorImprevistoDetalle.tsx
+@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+ import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
+ import { formatearFechaRelativa } from "@/lib/fechas";
+-import { getEstadoP5Label, type ImprevistoDetalle } from "@/lib/imprevistos";
++import { getEstadoLabel, type ImprevistoDetalle } from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+ /**
+@@ -133,7 +133,7 @@ export default function VistaConductorImprevistoDetalle({
+           </div>
+ 
+           <p className="imprevisto-meta">
+-            Estado: {getEstadoP5Label(imp.estado)}
++            Estado: {getEstadoLabel(imp.estado)}
+           </p>
+ 
+           <ul className="figma-timeline" style={{ marginTop: "8px" }}>
+@@ -144,7 +144,7 @@ export default function VistaConductorImprevistoDetalle({
+               </div>
+               <div>
+                 <p className="figma-timeline-title">
+-                  En espera{estaEnEspera ? " (actual)" : ""}
++                  Abierto{estaEnEspera ? " (actual)" : ""}
+                 </p>
+                 <p className="figma-timeline-meta">
+                   {formatearFechaRelativa(imp.fecha_registro)} · Registrado por{" "}
+@@ -168,7 +168,7 @@ export default function VistaConductorImprevistoDetalle({
+                     !alcanzoRevision ? "figma-timeline-title-pending" : ""
+                   }`}
+                 >
+-                  En revisión{estaEnRevision ? " (actual)" : ""}
++                  En proceso{estaEnRevision ? " (actual)" : ""}
+                 </p>
+                 <p className="figma-timeline-meta">
+                   {alcanzoRevision
+diff --git a/src/components/VistaDespachoImprevistos.tsx b/src/components/VistaDespachoImprevistos.tsx
+index 844c8e0..d843792 100644
+--- a/src/components/VistaDespachoImprevistos.tsx
++++ b/src/components/VistaDespachoImprevistos.tsx
+@@ -6,32 +6,12 @@ import { useRouter } from "next/navigation";
+ import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
+ import { formatearFechaRelativa } from "@/lib/fechas";
+ import {
+-  getEstadoP5Label,
++  claseEstado,
++  getEstadoLabel,
+   type DespachoDetalleResponse,
+ } from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+-function clasePillImprevisto(estado: string): string {
+-  switch (estado) {
+-    case "abierto":
+-      return "figma-pill figma-pill-creado";
+-    case "en_proceso":
+-      return "figma-pill figma-pill-en_revision";
+-    case "resuelto":
+-    case "cerrado":
+-      return "figma-pill figma-pill-resuelto";
+-    case "anulado":
+-      return "figma-pill figma-pill-anulado";
+-    default:
+-      return "figma-pill";
+-  }
+-}
+-
+-function textoEstadoEnDespacho(estado: string): string {
+-  if (estado === "resuelto" || estado === "cerrado") return "Resuelto";
+-  return getEstadoP5Label(estado);
+-}
+-
+ /**
+  * Pantalla compartida de un despacho y sus imprevistos asociados:
+  * - Coordinador (4002:2302): incluye botón «Registrar nuevo Imprevisto» si tiene permiso.
+@@ -172,8 +152,8 @@ export default function VistaDespachoImprevistos({
+                 >
+                   <span className="imprevisto-top">
+                     <span className="imprevisto-folio">{imp.folio}</span>
+-                    <span className={clasePillImprevisto(imp.estado)}>
+-                      {textoEstadoEnDespacho(imp.estado)}
++                    <span className={claseEstado(imp.estado)}>
++                      {getEstadoLabel(imp.estado)}
+                     </span>
+                   </span>
+                   <span className="dispatch-meta">
+diff --git a/src/components/VistaDetalleImprevistoP5.tsx b/src/components/VistaDetalleImprevistoP5.tsx
+index bdfda75..d9db50d 100644
+--- a/src/components/VistaDetalleImprevistoP5.tsx
++++ b/src/components/VistaDetalleImprevistoP5.tsx
+@@ -8,32 +8,18 @@ import {
+   LIMITES,
+   TIPOS_IMPREVISTO,
+   esTipoValido,
+-  getEstadoP5Label,
++  claseEstado,
++  getEstadoLabel,
+   validarTextoLibre,
+   type ImprevistoDetalle,
+ } from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+-function clasePillDetalle(estado: string): string {
+-  switch (estado) {
+-    case "abierto":
+-      return "figma-pill figma-pill-creado";
+-    case "en_proceso":
+-      return "figma-pill figma-pill-en_revision";
+-    case "resuelto":
+-    case "cerrado":
+-      return "figma-pill figma-pill-finalizado";
+-    case "anulado":
+-      return "figma-pill figma-pill-anulado";
+-    default:
+-      return "figma-pill";
+-  }
+-}
+ 
+ /**
+  * Pantalla compartida P5 · Detalle del imprevisto (Coordinador 2127:138 y
+  * Supervisor 4002:3040). Muestra estado actual, tipo editable según permiso,
+- * línea de tiempo real (En espera → En revisión → Finalizado), acceso al
++ * línea de tiempo real (Abierto → En proceso → Finalizado), acceso al
+  * despacho y retorno al listado.
+  */
+ export default function VistaDetalleImprevistoP5({
+@@ -254,8 +240,8 @@ export default function VistaDetalleImprevistoP5({
+ 
+       <div className="figma-status-row">
+         <span>Estado actual</span>
+-        <span className={clasePillDetalle(imp.estado)}>
+-          {getEstadoP5Label(imp.estado)}
++        <span className={claseEstado(imp.estado)}>
++          {getEstadoLabel(imp.estado)}
+         </span>
+       </div>
+ 
+@@ -331,7 +317,7 @@ export default function VistaDetalleImprevistoP5({
+             </div>
+             <div>
+               <p className="figma-timeline-title">
+-                En espera{estaEnEspera ? " (actual)" : ""}
++                Abierto{estaEnEspera ? " (actual)" : ""}
+               </p>
+               <p className="figma-timeline-meta">
+                 {formatearFechaRelativa(imp.fecha_registro)} · Registrado por{" "}
+@@ -355,7 +341,7 @@ export default function VistaDetalleImprevistoP5({
+                   !alcanzoRevision ? "figma-timeline-title-pending" : ""
+                 }`}
+               >
+-                En revisión{estaEnRevision ? " (actual)" : ""}
++                En proceso{estaEnRevision ? " (actual)" : ""}
+               </p>
+               <p className="figma-timeline-meta">
+                 {alcanzoRevision
+diff --git a/src/components/VistaEstadoDespacho.tsx b/src/components/VistaEstadoDespacho.tsx
+index ccb579b..70f0247 100644
+--- a/src/components/VistaEstadoDespacho.tsx
++++ b/src/components/VistaEstadoDespacho.tsx
+@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+ import { formatearFechaRelativa } from "@/lib/fechas";
+ import {
++  claseEstado,
+   getEstadoDespachoLabel,
+   type DespachoDetalleResponse,
+ } from "@/lib/imprevistos";
+@@ -106,10 +107,8 @@ export default function VistaEstadoDespacho({
+ 
+       <div className="figma-status-row">
+         <span>Estado actual</span>
+-        <span className="figma-pill figma-pill-en_revision">
+-          {despacho.estado === "en_curso"
+-            ? "En curso"
+-            : getEstadoDespachoLabel(despacho.estado)}
++        <span className={claseEstado(despacho.estado)}>
++          {getEstadoDespachoLabel(despacho.estado)}
+         </span>
+       </div>
+ 
+diff --git a/src/components/VistaEstadoImprevistos.tsx b/src/components/VistaEstadoImprevistos.tsx
+index 7f2a159..74e201f 100644
+--- a/src/components/VistaEstadoImprevistos.tsx
++++ b/src/components/VistaEstadoImprevistos.tsx
+@@ -6,28 +6,14 @@ import { useRouter } from "next/navigation";
+ import { formatearFechaRelativa } from "@/lib/fechas";
+ import {
+   FILTROS_P5,
+-  getEstadoP5Label,
++  claseEstado,
++  getEstadoLabel,
+   type ImprevistoListado,
+ } from "@/lib/imprevistos";
+ import { mensajeDeError } from "@/lib/mensajes";
+ 
+ const POR_PAGINA = 6; // Notas · P5: Se muestran hasta 6 imprevistos en la lista a la vez
+ 
+-function clasePillP5(estado: string): string {
+-  switch (estado) {
+-    case "abierto":
+-      return "figma-pill figma-pill-creado";
+-    case "en_proceso":
+-      return "figma-pill figma-pill-en_revision";
+-    case "resuelto":
+-    case "cerrado":
+-      return "figma-pill figma-pill-finalizado";
+-    case "anulado":
+-      return "figma-pill figma-pill-anulado";
+-    default:
+-      return "figma-pill";
+-  }
+-}
+ 
+ /**
+  * Sección compartida P5 · Estado de imprevistos | Seguimiento.
+@@ -235,8 +221,8 @@ export default function VistaEstadoImprevistos({
+                 >
+                   <span className="imprevisto-top">
+                     <span className="imprevisto-folio">{item.folio}</span>
+-                    <span className={clasePillP5(item.estado)}>
+-                      {getEstadoP5Label(item.estado)}
++                    <span className={claseEstado(item.estado)}>
++                      {getEstadoLabel(item.estado)}
+                     </span>
+                   </span>
+                   <span className="dispatch-meta">
+diff --git a/src/lib/imprevistos.ts b/src/lib/imprevistos.ts
+index ac273b4..1c00b6c 100644
+--- a/src/lib/imprevistos.ts
++++ b/src/lib/imprevistos.ts
+@@ -62,12 +62,18 @@ export interface ValidationErrorDetail {
+   message: string;
+ }
+ 
+-/** Estados del imprevisto. «anulado» es la baja lógica: el registro no se borra. */
++/**
++ * Estados del imprevisto: una sola fuente para los nombres que ve el usuario en
++ * todas las pantallas (Coordinador, Supervisor y Conductor). Los nombres siguen
++ * las historias (HU-06, C6 y C7): «Abierto», «En proceso», «Finalizado», «Anulado».
++ * «resuelto» y «cerrado» son dos valores de BD que se muestran como «Finalizado».
++ * «anulado» es la baja lógica: el registro no se borra.
++ */
+ export const ESTADOS_IMPREVISTO = [
+   { value: "abierto", label: "Abierto" },
+   { value: "en_proceso", label: "En proceso" },
+-  { value: "resuelto", label: "Resuelto" },
+-  { value: "cerrado", label: "Cerrado" },
++  { value: "resuelto", label: "Finalizado" },
++  { value: "cerrado", label: "Finalizado" },
+   { value: "anulado", label: "Anulado" },
+ ] as const;
+ 
+@@ -75,47 +81,45 @@ export function getEstadoLabel(estado: string): string {
+   return ESTADOS_IMPREVISTO.find((e) => e.value === estado)?.label ?? estado;
+ }
+ 
+-/** Chips de filtro de P5 · Estado de imprevistos (Figma) mapeados a los estados reales de BD. */
++/** Chips de filtro de P5 · Estado de imprevistos, con los mismos nombres de estado. */
+ export const FILTROS_P5 = [
+   { value: "", label: "Todos" },
+-  { value: "abierto", label: "En espera" },
+-  { value: "en_proceso", label: "En revisión" },
++  { value: "abierto", label: "Abierto" },
++  { value: "en_proceso", label: "En proceso" },
+   { value: "finalizado", label: "Finalizado" },
+ ] as const;
+ 
+-/** Etiqueta visual del ciclo P5 (Figma): Creado -> En revisión -> Finalizado (y Anulado). */
+-export function getEstadoP5Label(estado: string): string {
+-  switch (estado) {
+-    case "abierto":
+-      return "Creado";
+-    case "en_proceso":
+-      return "En revisión";
+-    case "resuelto":
+-    case "cerrado":
+-      return "Finalizado";
+-    case "anulado":
+-      return "Anulado";
+-    default:
+-      return getEstadoLabel(estado);
+-  }
+-}
++/**
++ * Opciones del filtro por estado del listado general: los mismos nombres, sin
++ * repetir «Finalizado» (la API traduce «finalizado» a resuelto + cerrado).
++ */
++export const FILTROS_ESTADO_IMPREVISTO = [
++  { value: "abierto", label: "Abierto" },
++  { value: "en_proceso", label: "En proceso" },
++  { value: "finalizado", label: "Finalizado" },
++  { value: "anulado", label: "Anulado" },
++] as const;
++
++/** Estados del despacho. «con_imprevisto» ya no comparte nombre con los del imprevisto. */
++export const ESTADOS_DESPACHO = [
++  { value: "programado", label: "Programado" },
++  { value: "en_curso", label: "En curso" },
++  { value: "con_imprevisto", label: "Con imprevisto" },
++  { value: "completado", label: "Completado" },
++  { value: "cancelado", label: "Cancelado" },
++] as const;
+ 
+-/** Etiqueta visual de estado de despacho según maqueta Figma. */
+ export function getEstadoDespachoLabel(estado: string): string {
+-  switch (estado) {
+-    case "programado":
+-      return "Programado";
+-    case "en_curso":
+-      return "En curso";
+-    case "con_imprevisto":
+-      return "En revisión";
+-    case "completado":
+-      return "Resuelto";
+-    case "cancelado":
+-      return "Cancelado";
+-    default:
+-      return estado;
+-  }
++  return ESTADOS_DESPACHO.find((e) => e.value === estado)?.label ?? estado;
++}
++
++/**
++ * Clase del distintivo de estado (imprevisto o despacho). Es el único elemento
++ * con color en la interfaz; botones y demás controles van en grises.
++ * Los valores de ambos estados no se repiten, así que basta con el valor de BD.
++ */
++export function claseEstado(estado: string): string {
++  return `figma-pill figma-pill-${estado}`;
+ }
+ 
+ export function formatDespachoCodigo(

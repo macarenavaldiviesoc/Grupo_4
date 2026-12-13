@@ -62,12 +62,18 @@ export interface ValidationErrorDetail {
   message: string;
 }
 
-/** Estados del imprevisto. «anulado» es la baja lógica: el registro no se borra. */
+/**
+ * Estados del imprevisto: una sola fuente para los nombres que ve el usuario en
+ * todas las pantallas (Coordinador, Supervisor y Conductor). Los nombres siguen
+ * las historias (HU-06, C6 y C7): «Abierto», «En proceso», «Finalizado», «Anulado».
+ * «resuelto» y «cerrado» son dos valores de BD que se muestran como «Finalizado».
+ * «anulado» es la baja lógica: el registro no se borra.
+ */
 export const ESTADOS_IMPREVISTO = [
   { value: "abierto", label: "Abierto" },
   { value: "en_proceso", label: "En proceso" },
-  { value: "resuelto", label: "Resuelto" },
-  { value: "cerrado", label: "Cerrado" },
+  { value: "resuelto", label: "Finalizado" },
+  { value: "cerrado", label: "Finalizado" },
   { value: "anulado", label: "Anulado" },
 ] as const;
 
@@ -75,47 +81,45 @@ export function getEstadoLabel(estado: string): string {
   return ESTADOS_IMPREVISTO.find((e) => e.value === estado)?.label ?? estado;
 }
 
-/** Chips de filtro de P5 · Estado de imprevistos (Figma) mapeados a los estados reales de BD. */
+/** Chips de filtro de P5 · Estado de imprevistos, con los mismos nombres de estado. */
 export const FILTROS_P5 = [
   { value: "", label: "Todos" },
-  { value: "abierto", label: "En espera" },
-  { value: "en_proceso", label: "En revisión" },
+  { value: "abierto", label: "Abierto" },
+  { value: "en_proceso", label: "En proceso" },
   { value: "finalizado", label: "Finalizado" },
 ] as const;
 
-/** Etiqueta visual del ciclo P5 (Figma): Creado -> En revisión -> Finalizado (y Anulado). */
-export function getEstadoP5Label(estado: string): string {
-  switch (estado) {
-    case "abierto":
-      return "Creado";
-    case "en_proceso":
-      return "En revisión";
-    case "resuelto":
-    case "cerrado":
-      return "Finalizado";
-    case "anulado":
-      return "Anulado";
-    default:
-      return getEstadoLabel(estado);
-  }
+/**
+ * Opciones del filtro por estado del listado general: los mismos nombres, sin
+ * repetir «Finalizado» (la API traduce «finalizado» a resuelto + cerrado).
+ */
+export const FILTROS_ESTADO_IMPREVISTO = [
+  { value: "abierto", label: "Abierto" },
+  { value: "en_proceso", label: "En proceso" },
+  { value: "finalizado", label: "Finalizado" },
+  { value: "anulado", label: "Anulado" },
+] as const;
+
+/** Estados del despacho. «con_imprevisto» ya no comparte nombre con los del imprevisto. */
+export const ESTADOS_DESPACHO = [
+  { value: "programado", label: "Programado" },
+  { value: "en_curso", label: "En curso" },
+  { value: "con_imprevisto", label: "Con imprevisto" },
+  { value: "completado", label: "Completado" },
+  { value: "cancelado", label: "Cancelado" },
+] as const;
+
+export function getEstadoDespachoLabel(estado: string): string {
+  return ESTADOS_DESPACHO.find((e) => e.value === estado)?.label ?? estado;
 }
 
-/** Etiqueta visual de estado de despacho según maqueta Figma. */
-export function getEstadoDespachoLabel(estado: string): string {
-  switch (estado) {
-    case "programado":
-      return "Programado";
-    case "en_curso":
-      return "En curso";
-    case "con_imprevisto":
-      return "En revisión";
-    case "completado":
-      return "Resuelto";
-    case "cancelado":
-      return "Cancelado";
-    default:
-      return estado;
-  }
+/**
+ * Clase del distintivo de estado (imprevisto o despacho). Es el único elemento
+ * con color en la interfaz; botones y demás controles van en grises.
+ * Los valores de ambos estados no se repiten, así que basta con el valor de BD.
+ */
+export function claseEstado(estado: string): string {
+  return `figma-pill figma-pill-${estado}`;
 }
 
 export function formatDespachoCodigo(

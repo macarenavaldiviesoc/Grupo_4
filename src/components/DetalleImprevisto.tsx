@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   LIMITES,
   TIPOS_IMPREVISTO,
+  claseEstado,
   esTipoValido,
   validarTextoLibre,
   type ImprevistoDetalle,
@@ -99,7 +100,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
         accion === "cambiar_tipo"
           ? "Tipo de imprevisto actualizado."
           : accion === "cerrar"
-            ? "Imprevisto cerrado."
+            ? "Imprevisto finalizado."
             : "Imprevisto anulado. El registro se conserva con su motivo."
       );
     } catch {
@@ -218,7 +219,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
 
       <div className="imprevisto-top">
         <span className="summary-type">{imp.tipo_label}</span>
-        <span className={`estado-badge estado-${imp.estado}`}>{imp.estado_label}</span>
+        <span className={claseEstado(imp.estado)}>{imp.estado_label}</span>
       </div>
 
       <div className="summary-block">
@@ -232,7 +233,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
         <div className="summary-block">
           <span className="field-label">Resolución</span>
           <p>{imp.descripcion_resolucion}</p>
-          <p className="imprevisto-meta">Cerrado el {formatearFecha(imp.fecha_resolucion)}</p>
+          <p className="imprevisto-meta">Finalizado el {formatearFecha(imp.fecha_resolucion)}</p>
         </div>
       )}
 
@@ -295,7 +296,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
       {puede("cerrar") && (
         <div className="action-block">
           <label htmlFor="resolucion" className="field-label">
-            Cerrar imprevisto · descripción de la resolución *
+            Finalizar imprevisto · descripción de la resolución *
           </label>
           <textarea
             id="resolucion"
@@ -319,7 +320,7 @@ export default function DetalleImprevisto({ id }: { id: string }) {
             disabled={enCurso !== null}
             onClick={enviarCierre}
           >
-            {enCurso === "cerrar" ? "Cerrando…" : "Cerrar imprevisto"}
+            {enCurso === "cerrar" ? "Finalizando…" : "Finalizar imprevisto"}
           </button>
         </div>
       )}

@@ -66,7 +66,7 @@ El formulario y el servidor usan las **mismas funciones** (`validarImprevistoInp
 | Listado (`/imprevistos`) | «Cargando imprevistos…» | «Todavía no hay imprevistos registrados que puedas ver.» o, con filtro, «No hay imprevistos con ese estado…», con botón «Registrar imprevisto» si el rol puede | Mensaje y botón «Reintentar» | Lista con folio, tipo, despacho y **estado** |
 | P1 · Buscar despacho | «Cargando despachos en curso…» | «No hay despachos en curso en esta planta» y «Buscar de nuevo» | Mensaje y botón «Reintentar» | Lista de despachos propios |
 | P2 · Registrar | «Registrando…», botones desactivados | — | Mensaje bajo el formulario y campo marcado en rojo; **lo escrito se conserva** | P4 con folio y estado de avisos |
-| Detalle (`/imprevistos/[id]`) | «Cargando imprevisto…» | «Imprevisto no encontrado» con «Volver al listado» | Mensaje junto a la acción que falló; **lo escrito se conserva** | Mensaje en verde («Imprevisto cerrado», etc.) y estado actualizado |
+| Detalle (`/imprevistos/[id]`) | «Cargando imprevisto…» | «Imprevisto no encontrado» con «Volver al listado» | Mensaje junto a la acción que falló; **lo escrito se conserva** | Mensaje en verde («Imprevisto finalizado», etc.) y estado actualizado |
 
 **Los mensajes distinguen el origen del problema:**
 - **De los datos ingresados:** dicen qué campo corregir (tabla de la sección 2).

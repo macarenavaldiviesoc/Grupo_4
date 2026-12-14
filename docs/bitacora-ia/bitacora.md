@@ -3341,3 +3341,772 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
     - grabar el video.
 
 ---
+
+## Uso 19
+* **Objetivo:** Responder la retroalimentación de los Avances 6 y 7 y preparar el Avance 9: dejar el plan de pruebas C1 a C7 en `docs/pruebas.md`, subir el esquema SQL y enlazarlo desde el README, corregir los textos de los avisos según la decisión A2, escribir la verificación pedida al agente en los encargos de la bitácora y crear el dato de prueba que faltaba para C5.
+* **Contexto:** Al empezar, `dev` estaba al día con `origin/dev` y el último commit era `6eb21be` («Revisión de criterios»), con los criterios C1 a C7 en `docs/historias.md`. El plan de pruebas lo redactó el equipo y se le entregó al agente como archivo. La retroalimentación del Avance 7 pidió subir el esquema de la base de datos, escribir en cada encargo la verificación pedida al agente y reescribir el camino delgado a partir de una situación concreta del despacho. El agente no tenía acceso a Supabase ni a Figma: el esquema lo exportó el equipo con consultas de solo lectura, y el prototipo se entregó como PDF. La sesión se hizo entre el 12-12-2026 a las 18:16 y el 13-12-2026 a las 09:11.
+* **Intención:** Cerrar cada punto de las dos retroalimentaciones con evidencia en el repositorio, sin inventar datos, y que la app, el prototipo y los documentos digan lo mismo sobre los avisos (A2) antes de las sesiones con usuarios.
+* **Restricciones:** Responder en español; trabajar en la rama `dev`; el agente no hace commits: deja los cambios listos y el equipo revisa y hace el commit. Datos de prueba solo ficticios (`@ejemplo.test`). No pegar en el chat la URL del proyecto, la `anon key` ni la contraseña de la base. El agente no tiene acceso a Supabase ni a Figma: el SQL lo ejecuta el equipo. No inventar información: si falta un dato o hay una duda, preguntar antes de continuar.
+* **Verificación solicitada al agente antes de iniciar:** el prompt 1 («Revisar lo último que está en el proyecto») le pidió revisar el estado del repositorio antes de cambiar nada; el agente comparó los criterios C1 a C7 con el código y detectó que `docs/pruebas.md` no existía. En el prompt 4 se le pidió comparar el Figma con la app antes de proponer textos nuevos, y en el prompt 9 («revisar si falta algo»), revisar las dos retroalimentaciones punto por punto antes de cerrar. Lo que faltó pedir: que el esquema se probara en una instancia nueva de Supabase, y no solo en PostgreSQL local.
+* **Instrucción y respuesta (en orden):**
+
+*(Las respuestas del agente son textuales. Los prompts 2, 4, 5, 7, 9, 10, 11 y 12 se redactaron de nuevo, sin cambiar lo que se pidió, porque el original era una respuesta muy corta que solo se entendía dentro de la conversación o una indicación ajena al encargo. Se omitieron un comando interno del editor y un primer envío del esquema que se interrumpió y se volvió a pegar en el prompt 8).*
+
+**1. Prompt** (12-12 18:16):
+
+> Revisar lo último que está en el proyecto
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Revisé lo más reciente del proyecto. La rama `dev` está al día con `origin/dev`, y los dos últimos commits ya están en `main` a través del PR #24.
+>
+> **Último commit: `6eb21be` "Revisión de criterios"** (solo cambia [docs/historias.md](../../docs/historias.md))
+> - Los criterios de aceptación ahora están numerados del **C1 al C7**.
+> - Se agregaron los criterios del MVP que faltaban: C3 (HU-02, búsqueda de despacho), C5 (HU-05, avisos en estado «Pendiente»), C6 (HU-06, corregir el tipo) y C7 (HU-06, anular un imprevisto).
+> - Se borró la nota que decía que estos criterios quedaban para el plan de pruebas.
+>
+> **Comparé los criterios con el código** y coinciden:
+> - Todos los textos entre «» están tal cual en la aplicación. Los mensajes de C7 sobre el motivo no aparecen escritos literalmente, sino que se arman en `validarTextoLibre` ([imprevistos.ts:203-207](../../src/lib/imprevistos.ts#L203-L207)) y dan exactamente el texto del criterio.
+> - El motivo de anulación pide entre 10 y 300 caracteres ([imprevistos.ts:143](../../src/lib/imprevistos.ts#L143)), igual que en C7.
+> - Que el Coordinador solo pueda anular imprevistos propios y abiertos se controla en el servidor con `puedeAnular` ([permisos.ts:115](../../src/lib/permisos.ts#L115)).
+> - El chequeo de tipos de TypeScript (`tsc --noEmit`) pasa sin errores.
+>
+> **Pendiente:**
+> 1. **El archivo `docs/pruebas.md` no existe.** La sección 4 de historias.md enlaza a él («Cada criterio se prueba en docs/pruebas.md…»), así que hoy ese enlace no lleva a nada. El [Readme.md:175](../../Readme.md#L175) ya lo registra como pendiente, junto con `docs/validacion.md`.
+> 2. **Hay un detalle en C7:** dice que el imprevisto tiene que estar «abierto», y eso vale para el Coordinador. El Administrador, en cambio, también puede anular imprevistos «en proceso». Como la historia está escrita desde el Coordinador está bien, pero conviene tenerlo en cuenta al escribir las pruebas.
+>
+> ¿Quieres que arme `docs/pruebas.md` con las tres filas por criterio (flujo completo, camino alternativo o de error, y caso límite) para C1 a C7?
+
+</details>
+
+**2. Prompt** (12-12 18:18):
+
+> Te adjunto el plan de pruebas que redactó el equipo. Déjalo en `docs/pruebas.md` sin cambiar su contenido; el commit lo hago yo.
+>
+> *[Se adjuntaron el archivo `pruebas.md` con el plan de pruebas C1 a C7 redactado por el equipo y una foto de un mensaje del chat del grupo.]*
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Dejé el plan en [docs/pruebas.md](../../docs/pruebas.md) tal como me lo mandaste, sin cambios, y no toqué nada de `docs/bitacora-ia/`. Todavía no hay commit: queda para que lo hagas tú.
+>
+> **Comparé cada texto entre «» del plan con el código actual**, y todos coinciden:
+> - Hay tres mensajes que no aparecen escritos tal cual porque el código los arma con datos al momento: el aviso de motivo demasiado corto, el aviso de registro duplicado y el enlace «Ver IMP-…». Igual dan exactamente el texto del plan.
+> - «La carga no está lista, se estima una espera de 2 horas» no es un mensaje de la app. Es lo que la persona escribe como ejemplo en la descripción, así que está bien que no esté en el código.
+> - El caso límite de C1 habla de «antes de 2 minutos», y el código usa esa misma ventana para detectar registros repetidos ([route.ts:25](../../src/app/api/imprevistos/route.ts#L25)).
+>
+> Además borré `src/tsconfig.tsbuildinfo`, un archivo que generó mi chequeo de tipos anterior y que no correspondía subir.
+>
+> Sobre los dos puntos que traía tu mensaje:
+> 1. **La fila 2 de C5 no se puede ejecutar todavía:** necesita un despacho sin conductor asignado, y ese dato no existe en los datos de prueba. Hay que crearlo o cambiar esa fila por otro caso.
+> 2. **Hay textos que contradicen la decisión A2:** antes de confirmar, la pantalla de registro dice «Se avisará por correo a:». Mientras guarda dice «Enviando aviso por correo a:», y el botón muestra «Enviando avisos…». No lo cambié, porque decides tú si se propone un texto nuevo.
+>
+> Para subirlo:
+> ```
+> git add docs/pruebas.md
+> git commit -m "Avance 9: plan de pruebas C1-C7 (21 filas)"
+> ```
+
+</details>
+
+**3. Prompt** (12-12 18:19):
+
+> tengo un nuevo figma https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2&t=yzjwMBFbOwjSbVtE-1
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Es el mismo archivo de Figma que ya está enlazado en el proyecto (`LsDxkm3a9WNEiHiWuEvOw0`). Lo único que cambia es el nodo al que abre: el enlace nuevo apunta a `95-2`, y el que está hoy en [Readme.md:16](../../Readme.md#L16), [Readme.md:234](../../Readme.md#L234) y [docs/prototipo.md:3](../../docs/prototipo.md#L3) apunta a `41:339`.
+>
+> No puedo abrir Figma desde aquí: no tengo cómo conectarme y el archivo pide iniciar sesión. Por eso no puedo ver qué tiene el nodo `95-2`.
+>
+> ¿Qué quieres que haga con este enlace?
+> - **Actualizar el enlace:** cambio los tres lugares para que abran en el nodo `95-2`, sin tocar la bitácora. Tú haces el commit.
+> - **Comparar el diseño con la app:** mándame capturas de las pantallas de ese nodo y las reviso contra el código actual. Por ejemplo, veo si ya muestran «Pendiente» en vez de «Enviado» y si cambiaron los textos de «correo», según la decisión A2.
+
+</details>
+
+**4. Prompt** (12-12 18:19):
+
+> Haz las dos cosas: actualiza el enlace de Figma en los lugares donde aparece y compara el diseño con la app.
+>
+> *[A continuación se adjuntó el PDF «Entrega-4 (copia).pdf», exportado de Figma, de 67 páginas.]*
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Comparé las 67 páginas del PDF con el código de la app y me concentré en las pantallas del MVP (HU-01, HU-02, HU-05 y HU-06). No cambié nada.
+>
+> ## Coincide con la app
+> - **Buscar despacho (HU-02):** coinciden «PASO 1 DE 3», «Encuentra el retiro afectado», los dos mensajes de error y la pantalla sin resultados («No hay despachos en curso en esta planta», con su texto de ayuda y «Buscar de nuevo»). Son las páginas 8 a 14.
+> - **Registrar imprevisto (HU-01):** coinciden los campos, las indicaciones dentro de cada campo, los mensajes de error, «Solo texto y puntuación básica. Sin HTML ni código.» y los botones «← Volver» y «Confirmar». Son las páginas 16 a 21.
+> - **Estado de imprevistos y detalle:** coinciden los filtros (Todos, En espera, En revisión y Finalizado), «No encontramos imprevistos», «Limpiar búsqueda», «Historial de estado» y «Volver al listado». Son las páginas 51 y 62 a 66.
+>
+> ## No coincide
+> **1. Los avisos contradicen la decisión A2 en Figma, y también en la app.**
+>
+> | Pantalla | Figma | App |
+> |---|---|---|
+> | Registrar, antes de confirmar (pp. 16, 18, 20) | «Se avisará por correo a:» | Igual: contradice A2 |
+> | Registrar, mientras guarda (pp. 22–23) | «Enviando aviso por correo a:» y «Enviando avisos…» | Igual: contradice A2 |
+> | Imprevisto registrado (p. 25) | «Enviado» | «Pendiente» y la nota (C5) |
+> | Imprevisto registrado (p. 26) | «Fallido», «Reintentar» y «No pudimos avisar al conductor/a…» | No existe; A2 lo eliminó |
+> | Nota P4 (p. 36) | «ver folio y resultado del correo» | La app no envía correos |
+>
+> Las páginas 25 y 26 son las más delicadas: muestran exactamente lo que la fila 1 de C5 dice que **no** debe aparecer.
+>
+> **2. Hay pantallas en Figma que no existen en la app:**
+> - «Ya hay un caso abierto» (p. 15). La app hace otra cosa: detecta el mismo registro repetido dentro de 2 minutos y muestra «Este imprevisto ya fue registrado hace un momento…».
+> - «Guardado como borrador» y «Simular sin conexión» (pp. 20 y 24).
+>
+> **3. Los tipos de imprevisto no coinciden.** Figma muestra Carga no lista, Retraso en ruta, Documentación y Falla de vehículo (pp. 43 y 59). La app tiene Carga no lista, Retraso y Camión en espera ([imprevistos.ts:1-5](../../src/lib/imprevistos.ts#L1-L5)).
+>
+> **4. Los nombres de los estados no son consistentes.** La nota P5 (p. 67) dice «Creado → En revisión → Finalizado», y la página 62 muestra la etiqueta «Creado». Sin embargo, el filtro de esa misma pantalla dice «En espera», igual que la app.
+>
+> **5. Faltan pantallas en Figma para HU-06 y C4:**
+> - La página 65 tiene el enlace «Editar» junto al tipo, pero no hay pantalla para elegir el tipo nuevo (C6) ni para «Anular imprevisto» (C7).
+> - Tampoco hay pantalla de «Estado del despacho» (C4).
+>
+> **6. Figma se contradice sobre el Conductor.** La tabla de permisos (p. 57) dice que el Conductor puede registrar y editar el tipo de sus propios imprevistos, y la página 43 le da «Reportar imprevisto». En cambio, la nota P6 (p. 46) dice que el Conductor «no registra ni busca despachos». Esto se relaciona con el conflicto del Conductor que el grupo todavía tiene que decidir.
+>
+> Las pantallas de reposiciones, guías, facturas, Soporte y Supervisor (pp. 27–33, 37–61) quedan fuera del MVP. No las comparé en detalle porque la app no las tiene.
+>
+> ## Recomendación
+> Lo urgente es el punto 1. Habría que cambiar las páginas 25 y 26 de Figma por una sola pantalla con «Pendiente» y la nota, y en Figma y en la app usar un mismo texto nuevo en lugar de «correo» y «Enviando avisos…». Los puntos 3 y 4 conviene resolverlos antes de las sesiones con usuarios, para que el prototipo y la app no muestren datos distintos.
+>
+> ¿Quieres que proponga los textos nuevos para el punto 1, que sirvan igual para Figma y para la app?
+
+</details>
+
+**5. Prompt** (12-12 18:23):
+
+> Sí, propón los textos nuevos de los avisos para el punto 1, iguales para Figma y para la app.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Aquí está la propuesta. La armé a partir de lo que la app ya dice después de confirmar: «Pendiente» y la nota de C5. Esa nota no la toco, porque ya está aprobada en C5 y en el plan de pruebas.
+>
+> ## Textos propuestos (iguales en Figma y en la app)
+>
+> | # | Dónde | Texto actual | Texto propuesto |
+> |---|---|---|---|
+> | 1 | Registrar imprevisto, antes de confirmar (Figma pp. 16, 18, 20) | «Se avisará por correo a:» | **«Al confirmar, el aviso quedará pendiente para:»** |
+> | 2 | Registrar imprevisto, mientras guarda: título de la lista (pp. 22–23) | «Enviando aviso por correo a:» | **Sin cambio de texto:** se mantiene el de la fila 1 |
+> | 3 | Registrar imprevisto, mientras guarda: botón (pp. 22–23) | «Enviando avisos…» | **«Registrando…»** |
+> | 4 | Imprevisto registrado (p. 25) | «Enviado» en cada destinatario | **«Pendiente»**, junto al nombre, y debajo la nota: «El envío automático de correos aún no está disponible en esta fase. Avisa directamente al destinatario.» |
+> | 5 | Imprevisto registrado con falla (p. 26) | «Fallido», «Reintentar» y «No pudimos avisar al conductor/a…» | **Eliminar la pantalla.** Se cubre con la p. 25 corregida |
+> | 6 | Nota P4 (p. 36) | «P4 · Folio y avisos \| HU-01, 03–05 · ver folio y resultado del correo al jefe y al conductor» | **«P4 · Folio y avisos \| HU-01, HU-05 · Historia: ver el folio y los avisos pendientes para el jefe/a de operaciones y el conductor/a.»** |
+> | 7 | Guardado como borrador (p. 24) | «Los avisos aún no se han enviado», «Pendiente de envío» y «Reintentar envío» | **Sacarla del flujo del MVP**, porque la app no la tiene. Si se quiere conservar, marcarla como «Siguiente iteración» |
+>
+> **Por qué estos textos:**
+> - La fila 1 adelanta la misma palabra que la persona verá después de confirmar, «pendiente», así que no hay sorpresa al llegar a la confirmación.
+> - En las filas 2 y 3, lo que de verdad ocurre al presionar «Confirmar» es guardar el imprevisto, no enviar nada. Por eso el botón dice «Registrando…» y no hace falta un segundo título.
+> - La fila 6 deja fuera HU-03 y HU-04, igual que [historias.md:66](../../docs/historias.md#L66) y [Readme.md:38](../../Readme.md#L38).
+>
+> ## Qué habría que cambiar
+> **En la app:** dos líneas de [VistaRegistrarImprevisto.tsx:353-357](../../src/components/VistaRegistrarImprevisto.tsx#L353-L357) y el botón en [VistaRegistrarImprevisto.tsx:400](../../src/components/VistaRegistrarImprevisto.tsx#L400). También el flujo antiguo en [ImprevistosFlow.tsx:373](../../src/components/ImprevistosFlow.tsx#L373) y [ImprevistosFlow.tsx:411](../../src/components/ImprevistosFlow.tsx#L411), si esa ruta (`/imprevistos/nuevo`) sigue en uso.
+>
+> **En la documentación**, donde se cita «Enviando avisos…»: [prototipo.md:24](../../docs/prototipo.md#L24), [prototipo.md:52](../../docs/prototipo.md#L52), [prototipo.md:85](../../docs/prototipo.md#L85), [robustecimiento.md:68](../../docs/robustecimiento.md#L68) y [robustecimiento.md:88](../../docs/robustecimiento.md#L88).
+>
+> **En Figma:** las páginas 16, 18, 20, 22, 23, 24, 25, 26 y 36. Esas las tiene que editar el grupo, porque yo no tengo acceso a Figma.
+>
+> **El plan de pruebas no cambia.** C1 y C5 solo citan la pantalla de confirmación, que ya muestra «Pendiente».
+>
+> ¿Quieres que aplique estos textos en la app y en la documentación, sin tocar la bitácora, para que después tú hagas el commit?
+
+</details>
+
+**6. Prompt** (12-12 18:24):
+
+> Avance 6, les informo que su nota en el Avance 7 es 6,0.
+>
+> La acción funciona de punta a punta. El servidor revisa el tipo de imprevisto, el despacho y la descripción, y su bitácora registra la prueba correspondiente: un envío directo sin tipo que devuelve el código 400 sin guardar datos. Actualmente, la dirección solicita iniciar sesión debido a las modificaciones agregadas posteriormente, por lo que mi prueba de dato vacío no llegó a dicha validación y procedí a revisarla directamente en el código. Se constata el uso de Next.js, tecnología que se encuentra fuera del stack del curso; se deja constancia de ello, aunque no afectará la calificación.
+>
+> Asimismo, se verificó la corrección de los puntos solicitados en el Avance 5: P4b con el estado «Fallido», la captura posterior, el vacío de P1, la carga de P2 y el plazo de conservación.
+>
+> Respecto al camino delgado, este presenta una fundamentación técnica basada en el funcionamiento de todo el circuito completo, pero se omite especificar qué supuesto de la operación se pone a prueba. Como sugerencia, podría orientarse a evidenciar que el coordinador registre el imprevisto antes de que el camión salga de planta y que el jefe de operaciones reciba la notificación con el folio correcto.
+>
+> En cuanto al archivo README, se observa la ausencia del esquema de la base de datos. Al no disponer del SQL de las tablas en el repositorio, no resulta posible levantar el proyecto desde cero en una instancia propia de Supabase. Les solicito incorporar dicho esquema en un archivo dedicado (por ejemplo, src/supabase/esquema.sql) y enlazarlo correspondientemente desde las instrucciones.
+>
+> En la bitácora se aprecian correcciones efectivas identificadas por ustedes: la duplicación de registros al emplear la opción «Volver» y el estado «Enviado» que se desplegaba sin realizarse el despacho. No obstante, al encargo del Uso 12 le resta incluir la cuarta parte relativa a la verificación solicitada al agente antes de iniciar. Por su parte, en el Uso 16 se mantuvo una respuesta correspondiente a otra arquitectura («tu HTML se conecta directo a Supabase»), incorporando restricciones que no figuran en el repositorio.
+>
+> Prioridades para el Avance 9:
+>
+>   - Subir el esquema SQL y enlazarlo formalmente desde el README.
+>   - Escribir en cada encargo la verificación requerida al agente.
+>   - Reescribir la fundamentación del camino delgado vinculándola a una situación concreta del despacho.
+>
+> Atentamente,
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Resolví las prioridades de las dos retroalimentaciones, salvo el esquema SQL, que espera la exportación. También apliqué los textos nuevos de los avisos. No hice commit. La app compila sin errores (`tsc --noEmit`), pero no revisé el cambio de texto en el navegador.
+>
+> ## Retroalimentación del Avance 7
+> - **Camino delgado** ([arquitectura.md](../../docs/arquitectura.md)): reescribí la sección con una situación concreta. El camión llega a Planta Norte y la carga no está lista. El supuesto que se prueba es que el coordinador registra el imprevisto antes de que el camión salga de planta, y que el aviso para el jefe de operaciones queda con el folio correcto. Incluí cómo se medirá (4 de 5 en menos de 3 minutos, C3 y la fila 3 de C5) y el límite de A2: el jefe todavía no recibe el correo.
+> - **Bitácora, Uso 12:** agregué la cuarta parte del encargo, la verificación pedida al agente. Sale de lo que ya pedían los prompts 2 y 3, así que no inventé nada.
+> - **Bitácora, Uso 16:**
+>   - Corregí el contexto: la app pasa por el backend de Next.js, no conecta el HTML directo a Supabase.
+>   - Anoté que el prompt no pidió revisar la arquitectura.
+>   - Dejé constancia de que el script `chk_*` no está en el repositorio y de dónde está de verdad la validación.
+>   - Reemplacé los dos marcadores que estaban sin completar.
+>   - **Falta un dato que solo tiene Marcelo:** si ese script llegó a ejecutarse en Supabase.
+> - No registré este trabajo como un uso nuevo en la bitácora.
+>
+> ## Retroalimentación del Avance 6 ([prueba-usuarios.md](../../docs/prueba-usuarios.md))
+> - **SUS:** se aplica completo al cierre de cada sesión, con los 10 ítems, el cálculo del puntaje y el umbral **≥ 70** para los coordinadores. La pregunta por tarea quedó como complemento.
+> - **Hipótesis:** «Lo sabremos cuando 4 de 5 coordinadores completen el registro en menos de 3 minutos».
+> - **Conductor:** son 2 conductores de la empresa de transporte, contactados a través del jefe de flota. Hacen una tarea 4 nueva: leer el aviso en su teléfono, con la pantalla «Nuevo aviso» de Figma. Las sesiones pasan de 10 a 7.
+> - **Stakeholders:** S1 y S2, una persona cada uno, contactados a través de la coordinadora, en una conversación de 15 minutos. **La fecha queda por definir.**
+> - **Roles:** como respondiste «todo el equipo», armé una **rotación con nombre por sesión** entre los cuatro integrantes. **Es una propuesta mía:** revísenla y ajústenla si no les sirve.
+> - **Grabación:** ahora es de pantalla y voz, pidiendo consentimiento antes.
+> - **Tarea 3:** la ajusté a A2. El éxito ahora es que la persona diga que el aviso quedó «Pendiente».
+>
+> ## Textos de los avisos
+> Apliqué la propuesta en [VistaRegistrarImprevisto.tsx](../../src/components/VistaRegistrarImprevisto.tsx), [ImprevistosFlow.tsx](../../src/components/ImprevistosFlow.tsx), [prototipo.md](../../docs/prototipo.md) y [robustecimiento.md](../../docs/robustecimiento.md). En prototipo.md quedó anotado lo que falta cambiar en Figma.
+>
+> ## Lo que falta: el esquema SQL
+> Necesito que lo exporten desde Supabase. La forma más simple, sin instalar nada:
+> 1. Supabase → **Table Editor** → elegir una tabla → botón **Definition**, que muestra su `CREATE TABLE`.
+> 2. Copiar la definición de cada una de las 8 tablas que usa la app: `cargos`, `usuarios`, `plantas`, `vehiculos`, `despachos`, `imprevistos`, `notificaciones` e `historial`. Si existen `clientes` y `empresas_transporte`, también.
+> 3. Pegarlas aquí en el chat.
+>
+> Con eso armo `src/supabase/esquema.sql`, compruebo que las columnas calcen con el código y lo enlazo desde el paso 5 del README, antes de `avance8-supabase.sql`.
+>
+> Cuando esté todo, el commit queda así:
+> ```
+> git add Readme.md docs/ src/components/
+> git commit -m "Avance 9: correcciones de los Avances 6 y 7, plan de pruebas y textos de avisos (A2)"
+> ```
+
+</details>
+
+**7. Prompt** (12-12 18:37):
+
+> Dame las instrucciones para exportar el esquema de la base desde Supabase.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Hay dos formas. Te recomiendo la **opción A**: con una sola consulta sale el esquema completo, listo para copiar.
+>
+> ## Opción A: una consulta en el SQL Editor (recomendada)
+>
+> 1. Entra a <https://supabase.com/dashboard> y abre el proyecto del grupo.
+> 2. En el menú de la izquierda, entra a **SQL Editor** y luego **+ New query**.
+> 3. Pega esta consulta y presiona **Run**:
+>
+> ```sql
+> -- Solo LEE la estructura de las tablas: no modifica nada ni muestra datos
+> with cols as (
+>   select a.attrelid,
+>          string_agg(
+>            format('  %I %s%s%s%s',
+>              a.attname,
+>              format_type(a.atttypid, a.atttypmod),
+>              case a.attidentity when 'a' then ' generated always as identity'
+>                                 when 'd' then ' generated by default as identity' else '' end,
+>              case when ad.adbin is not null and a.attidentity = ''
+>                   then ' default ' || pg_get_expr(ad.adbin, ad.adrelid) else '' end,
+>              case when a.attnotnull then ' not null' else '' end),
+>            E',\n' order by a.attnum) as txt
+>   from pg_attribute a
+>   left join pg_attrdef ad on ad.adrelid = a.attrelid and ad.adnum = a.attnum
+>   where a.attnum > 0 and not a.attisdropped
+>   group by a.attrelid
+> ),
+> cons as (
+>   select conrelid,
+>          string_agg(format('  constraint %I %s', conname, pg_get_constraintdef(oid)),
+>                     E',\n' order by contype desc, conname) as txt
+>   from pg_constraint where contype in ('p', 'u', 'c')
+>   group by conrelid
+> ),
+> fks as (
+>   select string_agg(format('alter table public.%I add constraint %I %s;',
+>                            conrelid::regclass::text, conname, pg_get_constraintdef(oid)),
+>                     E'\n' order by conrelid::regclass::text, conname) as txt
+>   from pg_constraint
+>   where contype = 'f' and connamespace = 'public'::regnamespace
+> )
+> select
+>   string_agg(format(E'create table public.%I (\n%s%s\n);',
+>                     c.relname, cols.txt, coalesce(E',\n' || cons.txt, '')),
+>              E'\n\n' order by c.relname)
+>   || E'\n\n-- Llaves foráneas\n' || (select txt from fks) as esquema
+> from pg_class c
+> join pg_namespace n on n.oid = c.relnamespace
+> join cols on cols.attrelid = c.oid
+> left join cons on cons.conrelid = c.oid
+> where n.nspname = 'public' and c.relkind = 'r';
+> ```
+>
+> 4. Abajo aparece **una fila con una sola celda** llamada `esquema`. Haz clic en la celda y copia todo su contenido. Si se ve cortado, usa el botón de copiar o descargar el resultado (**Copy** / **Export → CSV**).
+> 5. Pega aquí ese texto.
+>
+> **Una segunda consulta, para no dejar nada fuera.** Muestra si la base tiene funciones o triggers propios, por ejemplo algo que genere el folio. Abre otra **+ New query**, pega esto, presiona **Run** y pégame también el resultado:
+>
+> ```sql
+> -- Solo LEE: lista funciones y triggers del esquema public
+> select 'funcion' as tipo, p.proname as nombre, pg_get_functiondef(p.oid) as definicion
+> from pg_proc p where p.pronamespace = 'public'::regnamespace
+> union all
+> select 'trigger', t.tgname, pg_get_triggerdef(t.oid)
+> from pg_trigger t
+> join pg_class c on c.oid = t.tgrelid
+> where c.relnamespace = 'public'::regnamespace and not t.tgisinternal;
+> ```
+>
+> Si esta segunda consulta no devuelve filas, dímelo y listo.
+>
+> ## Opción B: tabla por tabla (sin consultas)
+> 1. Menú izquierdo → **Table Editor**.
+> 2. Elige una tabla, por ejemplo `imprevistos`.
+> 3. Abajo, junto a **Data**, cambia a **Definition**. Ahí aparece su `CREATE TABLE`.
+> 4. Cópialo y repite con cada tabla: `cargos`, `usuarios`, `plantas`, `vehiculos`, `despachos`, `imprevistos`, `notificaciones` e `historial`. Si existen `clientes` y `empresas_transporte`, también.
+>
+> ## Antes de pegarlo aquí
+> - Las consultas solo leen la estructura: no muestran registros, correos ni claves.
+> - **No pegues** la URL del proyecto, la `anon key` ni la contraseña de la base, aunque las veas en otra pantalla de Supabase.
+>
+> Cuando me pases el resultado, armo `src/supabase/esquema.sql` y lo dejo listo para correr en una instancia nueva de Supabase. Para eso tengo que resolver dos cosas:
+> - **El orden de creación:** el esquema real ya incluye las restricciones que agrega `avance8-supabase.sql`. Si en una instancia nueva se corren los dos archivos tal cual, se repetirían.
+> - **Las secuencias:** si alguna columna usa `nextval`, hay que crear su secuencia antes de la tabla.
+>
+> Después lo enlazo desde el paso 5 del README y compruebo que las columnas calcen con el código.
+
+</details>
+
+**8. Prompt** (13-12 05:30):
+
+> *[Se pegó el esquema exportado de Supabase con las consultas de solo lectura: el `create table` de las 10 tablas del esquema public, sus restricciones, las llaves foráneas y las 6 funciones de las políticas RLS. Es el contenido que quedó en `src/supabase/esquema.sql`.]*
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Dejé listo el esquema SQL que pidió el profesor, enlazado desde el README. **No lo probé en una instancia nueva de Supabase**, así que conviene que alguien del grupo lo corra una vez antes de entregar.
+>
+> **[src/supabase/esquema.sql](../../src/supabase/esquema.sql)**
+> - Es lo que exportaste: las 10 tablas con sus restricciones, las llaves foráneas y las 6 funciones que usan las políticas de seguridad (RLS).
+> - Le hice dos ajustes pequeños: anoté `public.` en las referencias de las llaves foráneas y agregué los permisos de las funciones, copiados del paso 4 de `avance8-supabase.sql`.
+> - Las columnas que usa el código existen todas en el esquema, y los tipos y estados coinciden con sus restricciones.
+>
+> **[src/supabase/datos-prueba.sql](../../src/supabase/datos-prueba.sql)** es un archivo nuevo.
+> - Hacía falta porque `avance8-supabase.sql` supone que ya existen los cargos 1 a 3 y los despachos 1001 a 1003. Sin estos datos, una instancia nueva fallaba.
+> - Todos los datos son ficticios: 5 cargos, un coordinador, un conductor y un jefe con correos `@ejemplo.test`, y los despachos 1001 a 1003 con las patentes de Figma.
+> - Se puede ejecutar más de una vez sin duplicar filas.
+>
+> **El README, paso 5 de la sección 3** ([Readme.md](../../Readme.md)), ahora tiene los pasos para levantar el proyecto desde cero, en este orden:
+> 1. `esquema.sql`
+> 2. `datos-prueba.sql`
+> 3. Los pasos 5 y 6 de `avance8-supabase.sql`
+> 4. Crear las cuentas de prueba
+> 5. Los pasos 7 y 8
+>
+> Aclaré que los pasos 1 a 4 de `avance8-supabase.sql` no se vuelven a ejecutar: el paso 2 fallaría porque las restricciones ya existen.
+>
+> **La bitácora del Uso 16 cambió.** La exportación muestra que las restricciones `chk_*` sí están en la base publicada: el script se ejecutó, aunque nunca se había subido al repositorio. Corregí la nota y ahora remite a `esquema.sql`. Con esto ya no hace falta que Marcelo confirme si se ejecutó.
+>
+> Para subir todo en un solo commit:
+> ```
+> git add Readme.md docs/ src/components/ src/supabase/
+> git commit -m "Avance 9: esquema SQL, correcciones de los Avances 6 y 7, plan de pruebas y textos de avisos (A2)"
+> ```
+
+</details>
+
+**9. Prompt** (13-12 05:33):
+
+> Revisa si falta algo de las dos retroalimentaciones antes de entregar.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Revisé las dos retroalimentaciones del profesor punto por punto, los enlaces entre documentos y los textos que pudieron quedar desactualizados. Todas las correcciones pedidas están hechas en el repositorio, menos una: la verificación pedida al agente en el resto de los encargos de la bitácora. Hay que aclarar a qué encargos se refiere el profesor.
+>
+> ## Lo que corregí en esta revisión
+> - **Dos frases desactualizadas sobre los avisos:** [robustecimiento.md](../../docs/robustecimiento.md) todavía decía que el problema del estado «Enviado» estaba pendiente, y [arquitectura.md](../../docs/arquitectura.md) decía que los avisos se mostraban como «registrados/simulados». Ahora ambas dicen «Pendiente», según A2.
+> - **README, estado del Avance 9:** todavía daba el plan de pruebas por pendiente. Ahora lista lo hecho y lo que falta.
+> - **README, sección 9 de retroalimentación:** sumé 7 filas con las correcciones de los Avances 6 y 7.
+> - **Enlaces:** ningún enlace entre documentos quedó roto.
+>
+> ## Lo que falta
+>
+> **Antes de entregar:**
+> 1. **La verificación pedida al agente en la bitácora.** El profesor pidió «escribir en cada encargo la verificación requerida al agente». Hoy solo la tienen los Usos 12, 16 y 18. ¿La agrego a los Usos 13, 14, 15 y 17, los encargos posteriores al Avance 7? La escribiría solo a partir de lo que esos prompts realmente pidieron. Los Usos 1 a 11 son de antes de que existiera esa exigencia.
+> 2. **Probar el esquema en una instancia nueva de Supabase.** Lo armé, pero no lo ejecuté.
+> 3. **Revisar la rotación de roles** de [prueba-usuarios.md](../../docs/prueba-usuarios.md). Es una propuesta mía.
+>
+> **Decisiones o datos del grupo:**
+> 4. Las fechas de las conversaciones con S1 y S2.
+> 5. La fila 2 de C5 en [pruebas.md](../../docs/pruebas.md) necesita un despacho sin conductor, que no existe en la base publicada. Hay que crearlo o cambiar esa fila por otro caso.
+> 6. El registro de fallas de [pruebas.md](../../docs/pruebas.md) espera los 6 campos de la ficha vista en clase.
+> 7. El conflicto del Conductor: sumar 2 conductores (opción 1) o dejarlo como limitación conocida (opción 2). La tarea 4 nueva ya va en la línea de la opción 1.
+>
+> **Fuera del repositorio:**
+> 8. **Figma:** cambiar los textos de los avisos (pp. 16–26 y 36), unificar los tipos y los nombres de los estados, y agregar las pantallas de HU-06 y de «Estado del despacho» (C4).
+> 9. **Vercel:** los textos nuevos de la app recién se verán publicados cuando `dev` se fusione con `main`.
+> 10. **`docs/validacion.md`:** se escribe después de las sesiones.
+>
+> Para subir todo en un solo commit:
+> ```
+> git add Readme.md docs/ src/components/ src/supabase/
+> git commit -m "Avance 9: esquema SQL, correcciones de los Avances 6 y 7, plan de pruebas y textos de avisos (A2)"
+> ```
+>
+> ¿Agrego la verificación pedida al agente en los Usos 13, 14, 15 y 17?
+
+</details>
+
+**10. Prompt** (13-12 05:45):
+
+> Sí a los puntos 1, 2, 4, 5 y 6 de tu lista: agrega la verificación pedida al agente en los Usos 13, 14, 15 y 17, prueba el esquema en una base nueva, anota la fecha de las conversaciones con S1 y S2, crea el despacho de prueba sin conductor para la fila 2 de C5 y completa el registro de fallas.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Terminé los puntos 1, 2, 5 y 6. El punto 4 queda pendiente porque la fecha que me diste ya pasó. Todavía no hay commit.
+>
+> **1. Verificación pedida al agente en la bitácora.** La agregué en los Usos 13, 14, 15 y 17, a partir de lo que pidió cada prompt. En el Uso 13 el primer prompt no pidió ninguna verificación, así que lo dejé dicho tal cual y anoté qué debió pedirse, igual que en el Uso 16. Con esto, todos los encargos desde el Uso 12 tienen ese campo.
+>
+> **2. El esquema SQL funciona en una base nueva.** No pude probarlo en una instancia nueva de Supabase. Lo probé en mi equipo con PostgreSQL vacío, simulando lo propio de Supabase (inicio de sesión y roles), y todo funcionó:
+> - Se crearon sin errores `esquema.sql`, luego `datos-prueba.sql` (ejecutado dos veces, sin duplicar filas) y después los pasos 5 y 6 de `avance8-supabase.sql`.
+> - Quedó RLS activado en 8 tablas, con 13 políticas.
+> - Un registro igual al que hace la app guardó el imprevisto, los 2 avisos «Pendiente» y el historial.
+> - La base rechazó una descripción solo con espacios, una descripción con código, un tipo inventado y una anulación sin motivo.
+>
+> Igual conviene correrlo una vez en un proyecto de Supabase real antes de entregar.
+>
+> **5. Despacho sin conductor.** Escribí [docs/sql/avance9-despacho-sin-conductor.sql](../../docs/sql/avance9-despacho-sin-conductor.sql). Crea el despacho ficticio 1005 con un camión sin conductor, a cargo del mismo coordinador del 1001. Lo probé de la misma forma y no duplica filas si se ejecuta dos veces. La fila 2 de C5 ya lo nombra, y el README lo incluye como paso 6. **Hay que ejecutarlo una vez en la base publicada** antes de que Marcelo corra C5.
+>
+> **6. Registro de fallas.** El registro de fallas de [pruebas.md](../../docs/pruebas.md) ya tiene los 6 campos de la ficha, tal como los escribiste. Le agregué una columna «Criterio y fila», para saber qué prueba detectó cada falla, y una regla: una falla se cierra solo cuando otra persona vuelve a correr esa fila y cumple.
+>
+> **Además ajusté el guion de las sesiones ([pauta-validacion.md](../../docs/pauta-validacion.md)),** que había quedado desalineado:
+> - Ahora se graba la voz, con consentimiento.
+> - Se agregaron la tarea 4 para los conductores y la aplicación del SUS al cierre.
+> - Ya no habla de «Integrante 1».
+>
+> **4. Fechas con S1 y S2.** Escribiste «15 de octubre», pero esa fecha ya pasó. ¿Es el 15 de diciembre, y las dos conversaciones son ese mismo día?
+>
+> Para subir todo en un solo commit:
+> ```
+> git add Readme.md docs/ src/components/ src/supabase/
+> git commit -m "Avance 9: esquema SQL, correcciones de los Avances 6 y 7, plan de pruebas y textos de avisos (A2)"
+> ```
+
+</details>
+
+**11. Prompt** (13-12 09:06):
+
+> No veo el commit en GitHub. Revisa si quedó hecho y subido a `origin/dev`.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> El commit sí existe y también está subido a GitHub. Es `4a038fa` («Avance 9: esquema SQL, correcciones de los Avances 6 y 7, plan de pruebas y textos de avisos»), está en la rama `dev` y GitHub (`origin/dev`) tiene exactamente esa misma versión. Incluye los 13 archivos, con el esquema SQL, el plan de pruebas y el script del despacho sin conductor.
+>
+> Lo más probable es que estés mirando la rama **`main`**, y ahí todavía no está: `main` llega hasta el PR #24, que es el commit anterior («Revisión de criterios»).
+>
+> **Para verlo en GitHub:**
+> - Cambia el selector de rama, arriba a la izquierda donde dice `main`, a **`dev`**.
+> - O entra a la pestaña **Commits** con la rama `dev` elegida.
+>
+> **Para que llegue a `main`,** como en las entregas anteriores, hay que abrir un Pull Request de `dev` a `main` y fusionarlo (sería el #25). Eso también publica en Vercel los textos nuevos de los avisos.
+>
+> ¿Lo vas a fusionar tú desde GitHub, o quieres que te deje el título y la descripción del Pull Request?
+
+</details>
+
+**12. Prompt** (13-12 09:07):
+
+> Ya fusioné el Pull Request. Revisa otra vez el estado de `dev` y `main`.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> El commit ya está en `main`: lo fusionaste con el **Pull Request #25** (`c849af8`), que incluye el commit `4a038fa` con los 13 archivos.
+>
+> - **`dev`** y **`main`** en GitHub tienen el mismo contenido. `main` solo suma el commit de la fusión, como en las entregas anteriores.
+> - **Tu copia local** está al día con `dev`, y no hay cambios sin subir.
+>
+> **Falta revisar fuera del repositorio:**
+> 1. **Vercel:** al fusionar a `main` debería publicarse solo. Para confirmarlo, entra a <https://grupo-4-sigma.vercel.app/> con la cuenta de Coordinador y registra un imprevisto. Antes de confirmar debe decir «Al confirmar, el aviso quedará pendiente para:», y el botón debe mostrar «Registrando…». No lo puedo comprobar desde aquí porque la app pide iniciar sesión.
+> 2. **Supabase:** ejecutar una vez [docs/sql/avance9-despacho-sin-conductor.sql](../../docs/sql/avance9-despacho-sin-conductor.sql) en la base publicada antes de que Marcelo corra la fila 2 de C5.
+> 3. **Fechas con S1 y S2:** escribiste «15 de octubre», que ya pasó. ¿Es el 15 de diciembre?
+
+</details>
+
+**13. Prompt** (13-12 09:09):
+
+> No pude ejecutar nada todavía: el archivo docs/sql/avance9-despacho-sin-conductor.sql no está aquí. Esta sesión no tiene una copia de tu proyecto, y como no hay una cuenta de GitHub conectada, tampoco puedo abrir el repositorio desde aquí.
+>
+> Hay dos formas de seguir:
+>
+> Pegar el contenido del archivo aquí, o adjuntarlo. Lo reviso y lo ejecuto en el SQL Editor que tienes abierto (proyecto "Equipo 4 - Base001").
+> Conectar GitHub en la configuración de claude.ai y decirme el nombre del repositorio. Así puedo leer el archivo directamente.
+>
+> Antes de ejecutarlo voy a leer el script completo. Si encuentro algo que borre datos o no se pueda deshacer, como DROP, DELETE o TRUNCATE, te lo voy a mostrar antes de correrlo, porque es tu base publicada.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Ese mensaje es de la otra sesión, la que tiene abierto el SQL Editor de Supabase: no tiene acceso al repositorio. Pégale el contenido del archivo. Es exactamente el que quedó en `main`:
+>
+> ```sql
+> -- =====================================================================
+> -- Avance 9 · Despacho de prueba sin conductor asignado (fila 2 de C5 en
+> -- docs/pruebas.md). Datos FICTICIOS.
+> --
+> -- Crea un camión sin conductor (patente SIN-COND-01) y el despacho 1005,
+> -- en curso, del mismo Coordinador de Despacho y Jefe/a de Operaciones que el
+> -- despacho 1001. Así la cuenta de prueba del Coordinador lo ve en «Buscar
+> -- despacho» y, al registrar un imprevisto, solo se avisa al Jefe/a.
+> --
+> -- Ejecutar una vez en Supabase → SQL Editor (base publicada o instancia
+> -- nueva, después de src/supabase/datos-prueba.sql). Se puede repetir: no
+> -- duplica filas.
+> -- =====================================================================
+>
+> insert into public.vehiculos (patente, tipo_camion, capacidad_kg, id_empresa, estado, id_conductor)
+> select 'SIN-COND-01', 'Camión de prueba sin conductor (ficticio)', 20000, v.id_empresa, 'disponible', null
+> from public.despachos d
+> join public.vehiculos v on v.id_vehiculo = d.id_vehiculo
+> where d.id_despacho = 1001
+> on conflict (patente) do nothing;
+>
+> insert into public.despachos (id_despacho, id_planta, id_cliente, id_vehiculo, id_despachador,
+>                               id_jefe_operaciones, origen, destino, fecha_programada, estado)
+> select 1005, d.id_planta, d.id_cliente,
+>        (select id_vehiculo from public.vehiculos where patente = 'SIN-COND-01'),
+>        d.id_despachador, d.id_jefe_operaciones, d.origen,
+>        'Despacho de prueba sin conductor (ficticio)', now(), 'en_curso'
+> from public.despachos d
+> where d.id_despacho = 1001
+> on conflict (id_despacho) do nothing;
+>
+> -- Verificación (solo lectura): debe mostrar el despacho 1005 con id_conductor vacío
+> select d.id_despacho, d.estado, v.patente, v.id_conductor
+> from public.despachos d
+> join public.vehiculos v on v.id_vehiculo = d.id_vehiculo
+> where d.id_despacho = 1005;
+> ```
+>
+> **Qué hace:** solo agrega filas, no borra ni modifica nada. Crea un camión ficticio (`SIN-COND-01`) y el despacho 1005, copiando la planta, el coordinador y el jefe del despacho 1001. No tiene `DROP`, `DELETE`, `TRUNCATE` ni `UPDATE`, y si se ejecuta dos veces no duplica filas.
+>
+> **El resultado esperado** es una fila con `1005 | en_curso | SIN-COND-01 | null`.
+>
+> **Hay dos casos en que puede fallar o no hacer nada:**
+> - **Si el despacho 1001 no existe en la base publicada,** no se crea nada y la verificación sale vacía. En ese caso, mándame qué despachos hay (`select id_despacho from despachos order by 1;`) y ajusto el script.
+> - **Si ya existe un despacho con id 1005,** el script no lo modifica, y la verificación mostrará ese despacho con su conductor. Habría que usar otro número.
+>
+> Cuando la otra sesión lo ejecute, pásame el resultado de la verificación y te confirmo si la fila 2 de C5 ya se puede probar.
+
+</details>
+
+**14. Prompt** (13-12 09:11):
+
+> Ejecuté el script en la base publicada (Equipo 4 - Base001, rama main, producción) y funcionó sin errores. La consulta de verificación devolvió una fila: el despacho 1005, en estado en_curso, con el camión SIN-COND-01 e id_conductor en NULL, como se esperaba.
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> El despacho 1005 ya está creado en la base publicada, así que la fila 2 de C5 se puede probar. Marcelo tiene que entrar con la cuenta de Coordinador, buscar el despacho 1005 o la patente SIN-COND-01 y registrar un imprevisto. Lo esperado es que en «Imprevisto registrado» aparezca solo «Jefe/a de operaciones» con «Pendiente», sin «Conductor/a».
+>
+> **Ojo antes de probar:** el despacho 1005 está en estado «En curso», pero en cuanto se registre el imprevisto pasará a «En revisión». Si después hay que repetir la prueba, todavía va a aparecer en la búsqueda, porque la app muestra los despachos en curso y los que están en revisión.
+>
+> Cambié la nota de esa fila en [pruebas.md](../../docs/pruebas.md): ahora dice que el despacho ya se creó el 13-12-2026 y que el script solo hace falta en una instancia nueva. Es el único cambio pendiente. Para subirlo:
+> ```
+> git add docs/pruebas.md
+> git commit -m "Avance 9: despacho 1005 creado en la base publicada"
+> ```
+>
+> Sigue pendiente la fecha de las conversaciones con S1 y S2: escribiste «15 de octubre», que ya pasó. ¿Es el 15 de diciembre?
+
+</details>
+
+**15. Prompt** (13-12 09:11):
+
+> está bien el 15 de octubre
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Anoté el 15 de octubre en las dos filas de stakeholders de [prueba-usuarios.md](../../docs/prueba-usuarios.md), S1 y S2, en lugar de «fecha por definir». No le agregué año ni otro detalle.
+>
+> Con esto hay dos archivos con cambios sin subir: este y la nota del despacho 1005 en `pruebas.md`. Para subirlos juntos:
+> ```
+> git add docs/prueba-usuarios.md docs/pruebas.md
+> git commit -m "Avance 9: fecha con stakeholders y despacho 1005 creado en la base publicada"
+> ```
+>
+> Para que lleguen a `main`, después hay que fusionar `dev` con un Pull Request, igual que el #25.
+
+</details>
+
+* **Qué se aceptó o corrigió:**
+  - **Se aceptó el plan de pruebas del equipo sin cambios.** El agente señaló que la fila 2 de C5 no se podía ejecutar, porque no existía un despacho sin conductor. Se resolvió con el script `docs/sql/avance9-despacho-sin-conductor.sql`, que el equipo ejecutó en la base publicada.
+  - **Se aceptaron los textos nuevos de los avisos** que propuso el agente («Al confirmar, el aviso quedará pendiente para:» y «Registrando…»). Se aplicaron en la app y en los documentos; los cambios en Figma quedaron anotados como pendientes en `docs/prototipo.md`.
+  - **Se corrigió el Uso 16 con evidencia:** la exportación del esquema mostró que las restricciones `chk_*` sí estaban en la base publicada, aunque el script no se había subido al repositorio.
+  - **Se corrigió al agente sobre la fecha con los stakeholders:** el agente supuso que «15 de octubre» era un error porque la fecha ya había pasado, y lo preguntó dos veces. El equipo confirmó que la fecha era correcta.
+  - **La rotación de roles por sesión** en `docs/prueba-usuarios.md` fue una propuesta del agente, y así lo advirtió. El equipo la mantuvo.
+
+* **Cómo se verificó:**
+  - Los textos entre «» del plan de pruebas se compararon con el código: todos coinciden.
+  - `tsc --noEmit` sin errores después de cambiar los textos de los avisos.
+  - El esquema se probó en PostgreSQL local vacío, simulando el inicio de sesión y los roles de Supabase: se crearon `esquema.sql`, `datos-prueba.sql` (dos veces, sin duplicar filas) y los pasos 5 y 6 de `avance8-supabase.sql`; quedó RLS activo en 8 tablas con 13 políticas; un registro igual al de la app guardó el imprevisto, los 2 avisos «Pendiente» y el historial; y la base rechazó una descripción vacía, una con código, un tipo inventado y una anulación sin motivo.
+  - El equipo ejecutó el script del despacho 1005 en la base publicada; la consulta de verificación devolvió `1005 | en_curso | SIN-COND-01 | null`.
+  - El commit `4a038fa` llegó a `main` con el Pull Request #25 (`c849af8`).
+  - **Pendiente:** correr el esquema en un proyecto nuevo de Supabase, y ejecutar las 21 filas de `docs/pruebas.md`.
+
+---
+
+## Uso 20
+* **Objetivo:** Unificar los nombres de los estados del despacho y del imprevisto en el prototipo de Figma (pp. 16–26 y 36) y agregar las pantallas de HU-06 y de «Estado del despacho» (C4), con un plugin de Figma que se descarga e importa para no gastar llamadas, y llevar el mismo cambio de nombres y colores a la app.
+* **Contexto:** En el prototipo y en la app un mismo estado aparecía con nombres distintos según la pantalla («Creado», «En espera», «En revisión», «Resuelto», «Cerrado»), y «En revisión» se usaba a la vez para un despacho y para un imprevisto. La sesión se hizo el 13-12-2026 en la aplicación de escritorio de Claude, sin abrir la carpeta del proyecto. La conexión de Figma por MCP llegó al límite de llamadas del plan Starter en la primera lectura, así que el agente no pudo ver el archivo de Figma.
+* **Intención:** Que cada estado tenga un solo nombre y un color en todas las pantallas, igual en Figma y en la app, y que el color quede solo para el estado y no para los botones de navegación.
+* **Restricciones:** Hacerlo como plugin local para no gastar llamadas de Figma. El agente no modifica el repositorio: entrega los cambios para que el equipo los aplique y haga el commit desde VS Code en la rama `dev` (prompt 6). No inventar información: si falta un dato o hay una duda, preguntar antes de continuar.
+* **Verificación solicitada al agente antes de iniciar:** el primer prompt no le pidió revisar antes los nombres reales de los estados ni el texto de HU-06. Como no podía leer Figma, el agente supuso ambos: estados «Pendiente, En preparación, En camino, Entregado, Con incidencia y Cancelado», y una HU-06 «Mis despachos». Lo dijo en su respuesta, pero no se detuvo a preguntar. Lo que debió pedirse: «Antes de crear el plugin, revisa en `docs/historias.md` qué dice HU-06 y en `src/lib/imprevistos.ts` qué estados usa la app; si no puedes verlos, pregúntame antes de suponer».
+* **Instrucción y respuesta (en orden, textuales):**
+
+*(Los enlaces a archivos locales de la sesión se reemplazaron por el nombre del archivo).*
+
+**1. Prompt** (13-12 05:37):
+
+> (pp. 16–26 y 36), unificar los tipos y los nombres de los estados, y agregar las pantallas de HU-06 y de «Estado del despacho» (C4) en figma
+>
+> https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2&t=yzjwMBFbOwjSbVtE-1
+>
+> hacerlo como plugin que se descarga y se sube para no gastar tokens
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Te dejé el plugin listo para importar: `plugin-estados-despacho.zip`. No lo he probado dentro de Figma. Además, no pude abrir tu archivo: la primera llamada a Figma ya devolvió el error del límite de uso del plan Starter. Por eso el plugin no depende de que yo vea el diseño, y todo lo que hace se puede ajustar desde su propia ventana.
+>
+> **Cómo instalarlo (en Figma de escritorio)**
+> 1. Descomprime el zip.
+> 2. Ve a **Plugins → Development → Import plugin from manifest…** y elige `manifest.json`.
+> 3. Ábrelo desde **Plugins → Development → Estados del despacho**.
+>
+> **Cómo usarlo**
+> 1. **Auditar estados:** selecciona las pantallas de pp. 16–26 y 36, o no selecciones nada para revisar toda la página. Te muestra tres listas:
+>    - lo que va a cambiar (por ejemplo «En ruta → En camino») y en qué pantallas está;
+>    - lo que ya está bien;
+>    - los textos que parecen estados pero que no reconoce.
+> 2. Si algo aparece como no reconocido, agrégalo como alias en el JSON de **Configuración** y vuelve a auditar.
+> 3. **Unificar:** cambia los textos al nombre oficial y pinta cada etiqueta de estado según su tipo (neutral, info, warning, success o error). También renombra las capas y las variantes de componentes. Si dos variantes quedarían con el mismo nombre, no las toca y te avisa. Se deshace todo con Ctrl+Z.
+> 4. **Crear HU-06 + C4:** si antes seleccionas una pantalla tuya, las nuevas copian su tamaño, fondo y tipografía. Se crea una sección a la derecha con:
+>    - la pantalla HU-06;
+>    - una pantalla de «Estado del despacho» por cada estado, con la línea de tiempo de seguimiento, el detalle y los botones.
+>
+> **Lo que supuse y debes revisar en la Configuración**
+> - **Estados oficiales:** usé Pendiente, En preparación, En camino, Entregado, Con incidencia y Cancelado, cada uno con sus alias. Si en tu documento los nombres oficiales son otros, cámbialos en el JSON antes de pulsar «Unificar».
+> - **HU-06:** no sé qué dice tu historia de usuario, así que puse un supuesto: «Mis despachos», una lista de despachos con su estado. Reemplaza el título, la historia y los elementos en `hu06` por lo que diga tu HU-06.
+>
+> La configuración se guarda entre usos. Si me pegas el texto de la HU-06 y los nombres de estado que aparecen en esas páginas, actualizo los valores por defecto del plugin.
+
+</details>
+
+**2. Prompt** (13-12 09:20):
+
+> conectarse a figma
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Ya estás conectada a Figma. La conexión funciona: el problema es que tu cuenta llegó al **límite de llamadas MCP del plan Starter**. Eso fue lo que bloqueó mi primera lectura del archivo.
+>
+> Hay una segunda conexión, la de Figma del plugin «design», que todavía no está autorizada. Yo no puedo iniciar ese inicio de sesión. Para autorizarla, escribe `/mcp` en el cuadro de mensajes y conecta **figma** (plugin:design). Lo más probable es que use tu misma cuenta de Figma y tenga el mismo límite, así que quizás no te dé más llamadas.
+>
+> Tienes tres opciones:
+> - **Esperar** a que se renueve el límite (Figma lo reinicia periódicamente).
+> - **Pasar a un plan pagado** de Figma, que tiene más llamadas por MCP.
+> - **Usar el plugin que te dejé** (`plugin-estados-despacho.zip`). Corre dentro de Figma y no gasta ninguna llamada. Es el camino que tiene más sentido mientras tengas el límite.
+>
+> Cuando tengas llamadas disponibles otra vez, avísame. Puedo revisar las pantallas reales (pp. 16–26 y 36) y ajustar el plugin a los nombres de estado que usas.
+
+</details>
+
+**3. Prompt** (13-12 09:21):
+
+> opción 3, necesito que los botones de continuar y avanzar, retroceder tenga tonos grises, sólo dejar con colores el estado del despacho. Además, que contactar a soporte esté arriba a la derecha como ícono pequeño y no como botón
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Te dejé el plugin actualizado: `plugin-estados-despacho.zip`. Revisé que el código no tenga errores de sintaxis, pero no lo he probado dentro de Figma.
+>
+> **Pantallas nuevas (botón «3 · Crear HU-06 + C4»)**
+> - **Botones en grises:** el principal (por ejemplo «Volver» o «Ver detalle») es gris oscuro con texto blanco. Los secundarios son gris claro con borde gris.
+> - **El color queda solo para el estado del despacho:** lo lleva la etiqueta del estado. En la línea de tiempo solo el paso actual tiene color; los pasos ya hechos van en gris oscuro y los que faltan en gris claro.
+> - **Contactar soporte:** ya no es un botón. Ahora es un ícono redondo pequeño («?») arriba a la derecha, en el encabezado. Por ahora sale en C4 y en HU-06; si no lo quieres en HU-06, cambia `hu06.soporteIcono` a `false`.
+>
+> **Pantallas que ya tienes (botón «2 · Unificar»)**
+> - Los botones cuyo texto sea Continuar, Avanzar, Siguiente, Retroceder, Volver, Atrás, Anterior o Ver detalle pasan a gris. Si el botón tenía relleno queda como principal (gris oscuro); si no, queda como secundario (gris claro).
+> - Los botones «Contactar soporte» se eliminan y en su lugar aparece el ícono arriba a la derecha de esa pantalla. Si el botón está dentro de un componente, solo se puede ocultar, no eliminar.
+> - Solo cambia textos que estén dentro de un botón. Un título o un texto suelto que diga «Volver» o «Soporte» no se toca.
+> - Si un botón tuyo tiene otro texto, agrégalo en la Configuración, en `botones.etiquetas`; para soporte, en `soporte.etiquetas`. Los tonos de gris también se pueden cambiar ahí.
+>
+> **Para usar esta versión:** borra el plugin anterior en Figma con **Plugins → Development → Manage plugins in development** e importa de nuevo el `manifest.json` desde el zip nuevo. La configuración que tenías guardada se reemplaza sola por la nueva. Todo se deshace con Ctrl+Z.
+
+</details>
+
+**4. Prompt** (13-12 09:25):
+
+> cambiarle el nombre
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> ¿Qué nombre le quieres poner al plugin? Hoy aparece en Figma como «Estados del despacho · Unificar + HU-06 + C4».
+>
+> Algunas ideas, por si te sirven:
+> - «Despacho · Estados y pantallas»
+> - «Unificar estados del despacho»
+> - «Entrega 4 · Estados»
+>
+> Si en realidad querías cambiar el nombre de otra cosa (el zip, las pantallas que crea o la sección «HU-06 y C4 · Estado del despacho (generado)»), dime cuál y el nombre nuevo.
+
+</details>
+
+**5. Prompt** (13-12 09:27):
+
+> Figma no pasa los cambios a la app por sí solo: alguien tiene que hacerlos en los componentes de src/
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Sí, estoy en **dev**: el repositorio está en esa rama, sin cambios y al día con `origin/dev`. Todavía no he editado nada. Espero tu próximo mensaje para saber si hago los cambios directo en dev o en una rama nueva creada desde dev.
+
+</details>
+
+**6. Prompt** (13-12 09:30):
+
+> no modifquees nada porque tengo que hacerlo desde el vs code, mandame tdo para subirlo ahí
+
+<details><summary><b>Respuesta del agente (textual)</b></summary>
+
+> Te mandé todo en un zip para que lo subas desde VS Code: `estados-unificados-vscode.zip`. Tu repositorio no lo modifiqué; trabajé sobre una copia de `dev`. Con estos cambios el proyecto compila sin errores. También probé que el parche entra sin conflictos en tu `dev` actual, pero sin aplicarlo. No alcancé a ver las pantallas funcionando en el navegador.
+>
+> **Cómo aplicarlo** (las instrucciones también vienen en `LEEME.md`, dentro del zip):
+> - **Con el parche:** copia `estados-unificados.patch` a la carpeta raíz del repositorio y en la terminal de VS Code ejecuta:
+>   ```powershell
+>   git apply --ignore-whitespace estados-unificados.patch
+>   ```
+> - **O a mano:** copia la carpeta `archivos/` sobre el repositorio y acepta reemplazar.
+>
+> **Qué cambia (11 archivos):**
+> - **Un solo nombre por estado en todas las pantallas:**
+>   - Imprevistos: Abierto, En proceso, Finalizado y Anulado. Antes, el mismo estado salía como «Creado», «En espera», «En revisión», «Resuelto» o «Cerrado», según la pantalla.
+>   - Despachos: Programado, En curso, Con imprevisto, Completado y Cancelado. El despacho con imprevisto ya no se llama «En revisión», que era el mismo nombre que usaba un estado de imprevisto.
+> - **Color solo en los estados:** cada estado tiene su color: ámbar si requiere atención, azul si está en marcha, violeta si está programado, verde si terminó y rojo si se anuló o canceló. El botón «Anular», que era rojo, pasa a gris como los demás botones.
+> - **Estado del despacho (C4):** antes todos los estados se veían con el mismo gris; ahora cada uno muestra su color.
+> - **Código más simple:** los nombres salen de un solo lugar (`lib/imprevistos.ts`), y se eliminaron tres funciones repetidas en los componentes.
+> - **`docs/pruebas.md`:** en la prueba C4, el resultado esperado ahora dice «Con imprevisto» en vez de «En revisión».
+>
+> **Ojo con esto:**
+> - **Contactar soporte:** la app no tiene ese botón. Solo aparecía en la maqueta que inventó el plugin, así que no había nada que mover.
+> - **El plugin de Figma no coincide con la app:** ahí puse una HU-06 inventada («Mis despachos») y estados que no son los reales. En tu proyecto, la HU-06 es «Corregir o anular un imprevisto mal registrado».
+> - **Siguen en rojo** los mensajes de error y el aviso «Fallido», porque no son botones.
+> - **Cambios tuyos sin commit en `dev`:** las capturas de `docs/capturas`, `etica.md` y `prototipo.md`. No chocan con los archivos de este parche.
+
+</details>
+
+
+* **Qué se aceptó o corrigió:**
+  - **Se aceptó para la app** la unificación de estados: imprevisto Abierto, En proceso, Finalizado y Anulado; despacho Programado, En curso, Con imprevisto, Completado y Cancelado, con un color por estado y los nombres en un solo lugar (`src/lib/imprevistos.ts`). Se aplicó en el commit `015303f`.
+  - **No se aceptaron los supuestos del plugin:** los estados «Pendiente, En preparación, En camino, Entregado, Con incidencia» y la HU-06 «Mis despachos» no corresponden al proyecto. La HU-06 real es «Corregir o anular un imprevisto mal registrado» (`docs/historias.md`). El mismo agente lo advirtió al final de la sesión (respuesta 6).
+  - **«Contactar soporte» no se movió:** la app no tiene ese botón; solo existía en las pantallas que generaba el plugin.
+  - **Se corrigió un error del equipo al subir los cambios:** el commit `015303f` incluyó por error la carpeta `cambios-para-vscode/` y los zips `estados-unificados-vscode.zip` y `plugin-estados-despacho.zip`. Se quitaron del repositorio en el commit `4b70b5a`.
+  - **Los botones grises no se mantuvieron:** el diseño final de Figma usa azul #1F3A4D para las acciones (`docs/prototipo.md`, sistema mínimo), y la app se ajustó a ese diseño.
+
+* **Cómo se verificó:**
+  - El agente revisó la sintaxis del plugin, pero **no lo probó dentro de Figma**, porque no tenía acceso al archivo por el límite del plan.
+  - El agente compiló el proyecto con el parche aplicado sobre una copia de `dev` y comprobó que el parche entra sin conflictos en el `dev` del equipo. No vio las pantallas en el navegador.
+  - El equipo aplicó el parche desde VS Code y lo subió en el commit `015303f`; la prueba C4 de `docs/pruebas.md` quedó con el estado esperado «Con imprevisto».
+  - **Pendiente:** ejecutar la prueba C4 en la app publicada (sigue «⏳ Pendiente de ejecutar» en `docs/pruebas.md`).
+
+---

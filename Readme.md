@@ -35,7 +35,7 @@ Equipo 4
 | HU-06 | Corregir o anular un imprevisto mal registrado | Cambiar el tipo de un imprevisto abierto o en proceso, o anular con motivo uno propio que sigue abierto. La funcionalidad existe desde el Avance 8; la historia se agregó en el Avance 9 |
 
 **Fuera del alcance de esta versión:**
-- **HU-03 y HU-04** (el jefe de operaciones y el conductor reciben el aviso **por correo**): la aplicación no envía correos. Los avisos quedan registrados como «Pendiente».
+- **HU-03 y HU-04** (el jefe de operaciones y el conductor reciben el aviso **por correo**): la aplicación no envía correos. Los avisos quedan registrados como «Pendiente». Aun así, en la prueba con usuarios 2 conductores (P2) hacen la tarea 4 con el **prototipo de Figma** («Nuevo aviso»), no con la app: son el perfil que `docs/etica.md` (B1) identifica como excluido, y la prueba sirve para saber si podrán leer el aviso en sus condiciones reales antes de construir HU-04 (ver `docs/prueba-usuarios.md`).
 - **Área del Conductor/a** (`/conductor`) y **área del Supervisor/a de logística** (`/supervisor`): existen en el código, pero no forman parte del MVP ni se validan en esta ronda.
 - **Cierre de imprevistos por el Jefe/a de Operaciones** (pantallas `/imprevistos`): disponible para ese rol, pero fuera del flujo principal del MVP.
 - **Ver los avisos después de la confirmación:** el estado de los avisos se muestra solo al registrar; el detalle del imprevisto no los muestra.

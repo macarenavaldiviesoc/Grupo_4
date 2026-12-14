@@ -152,7 +152,7 @@ siguen observando en las sesiones que faltan):
 | A6 | El conductor ve funciones de coordinador (programar despachos, «Programa reposición») y demasiadas opciones | 1 de 5 (Participante5) | «¿dónde programaría yo un despacho?… Me vienen a mí»; «hay como harta opción» (Participante5) | Entorpece (el resumen la califica «Alta») |
 | A7 | Las pantallas vacías no explican qué va a pasar («Sin despachos en curso») | 1 de 5 (Participante5) | Explora sin saber qué esperar | Entorpece (el resumen la califica «Media») |
 | A8 | Sin «Registrar nuevo Imprevisto» ni explicación en un despacho de otro coordinador | 1 de 5 (Participante1) | Falla 1 de [pruebas.md](pruebas.md), Participante_1.MOV min 1:37–1:56 | — |
-| A9 | Código del despacho con cuatro dígitos | 2 de 5 (Participante1 y Participante3) | Falla 2 de [pruebas.md](pruebas.md) | Es estético |
+| A9 | Código del despacho con cuatro dígitos | 2 de 5 (Participante1 y Participante3) | Falla 2 de [pruebas.md](pruebas.md) | Estético |
 
 **Revisión técnica de A5 y A6.** Las APIs reales de la app filtran por
 conductor: `/api/despachos` y `/api/despachos/[id]` solo devuelven los
@@ -216,6 +216,7 @@ Las dos filas de abajo son correcciones ya hechas en el código. Falta que el eq
 
 ## 8. Reunión con cliente (contraste con criterios de aceptación y solicitudes de cambio)
 
+- **Fecha:** 13-12-2026.
 - **Contraparte (rol):** Ingeniera de proyectos (Coordinadora de despachos).
 - **Objetivo:** Contrastar la aplicación implementada con los criterios de aceptación acordados en [historias.md](historias.md) y registrar la clasificación y respuesta del equipo frente a cada solicitud de cambio.
 

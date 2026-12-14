@@ -3196,6 +3196,8 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 * **Contexto:** La PoC del Avance 7 solo permitía crear un imprevisto, sin inicio de sesión, y el servidor usaba la clave secreta `service_role`, que se salta las políticas RLS. Como especificación se entregaron al agente las instrucciones del Avance 8 y la **matriz de roles y permisos** de `docs/permisos.md`, definida por el equipo con los arquetipos de la clase 6.2. También se usaron las reglas de validación ya presentes en `src/lib/imprevistos.ts`. La sesión se realizó el 29-11-2026, con plazo de entrega el 30-11-2026.
 * **Intención:** Que la acción resista condiciones de uso real y que cada regla de la matriz se cumpla en el servidor y en la base de datos, no solo en la interfaz, sin ampliar el alcance más allá del imprevisto y sus tablas asociadas.
 * **Restricciones:** Responder en español; trabajar en la rama `dev`; el agente no hace commits: deja los cambios listos y el equipo revisa y hace un único commit. Ninguna credencial ni correo real en el repositorio, y la clave secreta nunca en el navegador. La baja debe ser lógica, sin borrar filas. El agente no tiene acceso a Supabase: el SQL lo ejecuta el equipo. No inventar información: si falta un dato o hay una duda, preguntar antes de continuar.
+* **Verificación solicitada al agente antes de iniciar:** el prompt 1 («Por favor realizar», con el PDF de instrucciones del Avance 8) no pidió una verificación previa. La revisión se pidió después de implementar, en el prompt 2 («Por favor revisar todo y ver qué falta, considerar la bitácora»). Lo que debió pedirse desde el inicio: «Antes de escribir código, revisa `docs/permisos.md`, `src/lib/permisos.ts` y el esquema de la base, dime qué cambiarías y cómo vas a comprobar cada regla de la matriz (casos de prueba por rol, respuestas 401 y 403, y qué queda pendiente porque requiere Supabase)».
+  *(Avance 9: campo agregado a partir de la retroalimentación del Avance 7).*
 * **Instrucción y respuesta (en orden, textuales):**
 
 **1. Prompt** (29-11 20:07):
@@ -3954,17 +3956,17 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 * **Intención:** Que cada estado tenga un solo nombre y un color en todas las pantallas, igual en Figma y en la app, y que el color quede solo para el estado y no para los botones de navegación.
 * **Restricciones:** Hacerlo como plugin local para no gastar llamadas de Figma. El agente no modifica el repositorio: entrega los cambios para que el equipo los aplique y haga el commit desde VS Code en la rama `dev` (prompt 6). No inventar información: si falta un dato o hay una duda, preguntar antes de continuar.
 * **Verificación solicitada al agente antes de iniciar:** el primer prompt no le pidió revisar antes los nombres reales de los estados ni el texto de HU-06. Como no podía leer Figma, el agente supuso ambos: estados «Pendiente, En preparación, En camino, Entregado, Con incidencia y Cancelado», y una HU-06 «Mis despachos». Lo dijo en su respuesta, pero no se detuvo a preguntar. Lo que debió pedirse: «Antes de crear el plugin, revisa en `docs/historias.md` qué dice HU-06 y en `src/lib/imprevistos.ts` qué estados usa la app; si no puedes verlos, pregúntame antes de suponer».
-* **Instrucción y respuesta (en orden, textuales):**
+* **Instrucción y respuesta (en orden):**
 
-*(Los enlaces a archivos locales de la sesión se reemplazaron por el nombre del archivo).*
+*(Las respuestas del agente son textuales; los enlaces a archivos locales de la sesión se reemplazaron por el nombre del archivo. Los prompts se redactaron de nuevo, sin cambiar lo que se pidió, porque el original estaba incompleto (prompt 1), tenía errores de tipeo o era una respuesta muy corta que solo se entendía dentro de la conversación).*
 
 **1. Prompt** (13-12 05:37):
 
-> (pp. 16–26 y 36), unificar los tipos y los nombres de los estados, y agregar las pantallas de HU-06 y de «Estado del despacho» (C4) en figma
+> En Figma, cambia los textos de los avisos (pp. 16–26 y 36), unifica los tipos y los nombres de los estados, y agrega las pantallas de HU-06 y de «Estado del despacho» (C4).
 >
 > https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2&t=yzjwMBFbOwjSbVtE-1
 >
-> hacerlo como plugin que se descarga y se sube para no gastar tokens
+> Hazlo como un plugin que se descarga e importa en Figma, para no gastar tokens.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 
@@ -3996,7 +3998,7 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 
 **2. Prompt** (13-12 09:20):
 
-> conectarse a figma
+> Conéctate a Figma para revisar el archivo.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 
@@ -4015,7 +4017,7 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 
 **3. Prompt** (13-12 09:21):
 
-> opción 3, necesito que los botones de continuar y avanzar, retroceder tenga tonos grises, sólo dejar con colores el estado del despacho. Además, que contactar a soporte esté arriba a la derecha como ícono pequeño y no como botón
+> Sigamos con la opción 3, el plugin. Además, los botones de continuar, avanzar y retroceder deben tener tonos grises, y solo el estado del despacho debe llevar color. «Contactar a soporte» debe quedar arriba a la derecha como un ícono pequeño, no como botón.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 
@@ -4038,7 +4040,7 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 
 **4. Prompt** (13-12 09:25):
 
-> cambiarle el nombre
+> Cámbiale el nombre al plugin.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 
@@ -4055,7 +4057,7 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 
 **5. Prompt** (13-12 09:27):
 
-> Figma no pasa los cambios a la app por sí solo: alguien tiene que hacerlos en los componentes de src/
+> Figma no pasa los cambios a la app por sí solo: alguien tiene que hacerlos en los componentes de `src/`. Revisa el repositorio antes de hacerlos.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 
@@ -4065,7 +4067,7 @@ Verificación: Supabase debe rechazarlo inmediatamente con un error similar a:ER
 
 **6. Prompt** (13-12 09:30):
 
-> no modifquees nada porque tengo que hacerlo desde el vs code, mandame tdo para subirlo ahí
+> No modifiques nada del repositorio, porque los cambios los subo yo desde VS Code. Mándame todo listo para aplicarlo ahí.
 
 <details><summary><b>Respuesta del agente (textual)</b></summary>
 

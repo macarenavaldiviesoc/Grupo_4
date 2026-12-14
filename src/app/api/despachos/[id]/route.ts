@@ -129,6 +129,9 @@ export async function GET(_request: NextRequest, { params }: Contexto) {
   const idDespachador = row.id_despachador != null ? Number(row.id_despachador) : null;
   const idJefe = row.id_jefe_operaciones != null ? Number(row.id_jefe_operaciones) : null;
 
+  const estadoAdmiteRegistro = ["en_curso", "con_imprevisto"].includes(String(row.estado));
+  const esSuDespacho = puedeCrearEnDespacho(perfil, { id_despachador: idDespachador });
+
   const respuesta: DespachoDetalleResponse = {
     despacho: {
       id_despacho: idDespacho,
@@ -146,9 +149,12 @@ export async function GET(_request: NextRequest, { params }: Contexto) {
       jefe_nombre: idJefe != null ? (nombres.get(idJefe) ?? null) : null,
     },
     imprevistos,
-    puede_registrar:
-      ["en_curso", "con_imprevisto"].includes(String(row.estado)) &&
-      puedeCrearEnDespacho(perfil, { id_despachador: idDespachador }),
+    puede_registrar: estadoAdmiteRegistro && esSuDespacho,
+    motivo_sin_registro: !esSuDespacho
+      ? "despacho_ajeno"
+      : !estadoAdmiteRegistro
+        ? "estado"
+        : null,
   };
 
   return NextResponse.json(respuesta, { status: 200 });

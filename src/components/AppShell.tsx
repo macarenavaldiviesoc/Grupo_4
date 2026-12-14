@@ -35,7 +35,6 @@ export default function AppShell({
               <div className="app-nav-links">
                 <Link href="/imprevistos">Imprevistos</Link>
                 {puedeRegistrar(perfil) && <Link href="/imprevistos/nuevo">Registrar</Link>}
-                <Link href="/maqueta">Otras pantallas</Link>
                 <BotonCerrarSesion />
               </div>
             </nav>

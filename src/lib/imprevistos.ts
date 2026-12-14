@@ -34,6 +34,12 @@ export interface DespachoDetalleResponse {
   despacho: DespachoItem;
   imprevistos: ImprevistoListado[];
   puede_registrar: boolean;
+  /**
+   * Por qué no se puede registrar, para explicarlo en pantalla (falla 1 de
+   * docs/pruebas.md): el despacho está a cargo de otro coordinador, o su
+   * estado ya no admite imprevistos. null si se puede registrar.
+   */
+  motivo_sin_registro: "despacho_ajeno" | "estado" | null;
 }
 
 export interface AvisoResultado {

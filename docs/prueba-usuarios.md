@@ -40,7 +40,9 @@ similar de logística.
 La tarea 4 usa la pantalla «Nuevo aviso» del prototipo en Figma. En la app el
 envío de avisos todavía no existe (decisión A2), así que lo que se prueba es si
 el/la conductor/a puede leer y entender el aviso en su teléfono y en sus
-condiciones reales.
+condiciones reales. HU-04 sigue fuera del MVP de la app (ver el README): esta
+tarea no valida la app, sino si vale la pena construir el aviso para este
+perfil y cómo, antes de hacerlo.
 
 **Eficacia y eficiencia:** los umbrales de cada tarea (arriba) combinan
 ambas métricas — porcentaje que completa sin ayuda, tiempo, número de

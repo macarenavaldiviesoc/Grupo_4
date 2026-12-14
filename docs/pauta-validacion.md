@@ -6,7 +6,9 @@ y resguarda la evidencia en cada sesión está en la tabla de responsables de
 comillas se lee textual. Versión para imprimir — 2 planas.
 
 **Qué tareas se usan:** con coordinadores (P1), las tareas 1, 2 y 3; con
-conductores (P2), solo la tarea 4.
+conductores (P2), solo la tarea 4. La tarea 4 se hace con la pantalla
+«Nuevo aviso» del prototipo de Figma, porque HU-04 está fuera del MVP y la app no envía avisos (ver
+[prueba-usuarios.md](prueba-usuarios.md), sección 2).
 
 **Regla para todo el guion:** no explicar, no guiar ni defender el diseño.
 Si la persona pregunta algo del tipo "¿aquí?" o "¿qué hago?", responder
@@ -67,7 +69,7 @@ planilla.)*
 > "Ya registraste el imprevisto. Necesitas saber si el jefe y el conductor
 > ya fueron avisados, para decidir si los llamas tú mismo/a."
 
-**Tarea 4 · Leer el aviso en el teléfono (HU-04, solo conductores P2) — 1 min**
+**Tarea 4 · Leer el aviso en el teléfono (HU-04, solo conductores P2, prototipo de Figma) — 1 min**
 > "Estás detenido/a en la ruta y te llega un aviso sobre el despacho que
 > llevas."
 

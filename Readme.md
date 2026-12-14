@@ -35,7 +35,7 @@ Equipo 4
 | HU-06 | Corregir o anular un imprevisto mal registrado | Cambiar el tipo de un imprevisto abierto o en proceso, o anular con motivo uno propio que sigue abierto. La funcionalidad existe desde el Avance 8; la historia se agregó en el Avance 9 |
 
 **Fuera del alcance de esta versión:**
-- **HU-03 y HU-04** (el jefe de operaciones y el conductor reciben el aviso **por correo**): la aplicación no envía correos. Los avisos quedan registrados como «Pendiente».
+- **HU-03 y HU-04** (el jefe de operaciones y el conductor reciben el aviso **por correo**): la aplicación no envía correos. Los avisos quedan registrados como «Pendiente». Aun así, en la prueba con usuarios 2 conductores (P2) hacen la tarea 4 con el **prototipo de Figma** («Nuevo aviso»), no con la app: son el perfil que `docs/etica.md` (B1) identifica como excluido, y la prueba sirve para saber si podrán leer el aviso en sus condiciones reales antes de construir HU-04 (ver `docs/prueba-usuarios.md`).
 - **Área del Conductor/a** (`/conductor`) y **área del Supervisor/a de logística** (`/supervisor`): existen en el código, pero no forman parte del MVP ni se validan en esta ronda.
 - **Cierre de imprevistos por el Jefe/a de Operaciones** (pantallas `/imprevistos`): disponible para ese rol, pero fuera del flujo principal del MVP.
 - **Ver los avisos después de la confirmación:** el estado de los avisos se muestra solo al registrar; el detalle del imprevisto no los muestra.
@@ -194,7 +194,7 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md).
 - **Correcciones según la retroalimentación** (ver sección 9).
 
 **En curso:**
-- **Avance 9:** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06); plan de pruebas con 21 filas ([docs/pruebas.md](docs/pruebas.md)); esquema de la base de datos ([src/supabase/esquema.sql](src/supabase/esquema.sql)); y correcciones de los Avances 6 y 7: SUS, perfiles, roles con nombre y grabación con audio en [docs/prueba-usuarios.md](docs/prueba-usuarios.md), y fundamentación del camino delgado en [docs/arquitectura.md](docs/arquitectura.md). Pendiente: sesiones con participantes, reunión con quien decide y análisis (`docs/validacion.md`).
+- **Avance 9:** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06); plan de pruebas con 21 filas ([docs/pruebas.md](docs/pruebas.md)); esquema de la base de datos ([src/supabase/esquema.sql](src/supabase/esquema.sql)); y correcciones de los Avances 6 y 7: SUS, perfiles, roles con nombre y grabación con audio en [docs/prueba-usuarios.md](docs/prueba-usuarios.md), y fundamentación del camino delgado en [docs/arquitectura.md](docs/arquitectura.md). Pendiente: sesiones con participantes, reunión con quien decide y análisis en [docs/validacion.md](docs/validacion.md), que ya tiene la plantilla lista para completar.
 - **Avance 8:**
   - **Parte A, robustecimiento ([docs/robustecimiento.md](docs/robustecimiento.md)):** listado de imprevistos con su estado, cambio de tipo, cierre con resolución y anulación con motivo (borrado lógico). Validación en tres capas (formulario, servidor y base de datos), estados de carga, vacío, error y éxito, y pruebas de robustez.
   - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.

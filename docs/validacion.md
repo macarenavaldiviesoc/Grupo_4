@@ -1,33 +1,83 @@
-# Validación con usuarios · resultados (Avance 9)
+# Validación con usuarios · Gestión de imprevistos en despachos mineros
 
-Resultados de las sesiones planificadas en [prueba-usuarios.md](prueba-usuarios.md)
-con el guion de [pauta-validacion.md](pauta-validacion.md).
+Este documento registra los resultados de las pruebas de usuarios planificadas en
+[prueba-usuarios.md](prueba-usuarios.md), con el guion de
+[pauta-validacion.md](pauta-validacion.md). Participan **7 personas**: 5
+coordinadores de despacho (P1, `Participante1` a `Participante5`) y 2
+conductores (P2, `Participante6` y `Participante7`). Para cada participante se
+distingue lo que **hizo** (comportamiento observado) de lo que **declaró**
+(opinión o comentario verbal), para luego agrupar los hallazgos por patrón y
+formular los insights como afirmaciones.
 
-> **Estado:** estructura vacía. Se completa con las notas y grabaciones de las
+> **Estado:** plantilla. Se completa con las notas y grabaciones de las
 > sesiones reales. No se escribe ningún hallazgo, cita o número que no venga de
 > una sesión.
 
 **Datos personales:** aquí no van nombres, correos, teléfonos ni empresas de
-los participantes. Se identifican solo como P1-1 … P1-5 (coordinadores) y
-P2-1, P2-2 (conductores). Grabaciones, consentimientos y planillas quedan en
-la carpeta del curso en Drive, con acceso restringido.
+los participantes. Grabaciones, consentimientos y planillas quedan en la
+carpeta del curso en Drive, con acceso restringido.
+
+---
 
 ## 1. Sesiones realizadas
 
 | Sesión | Participante | Perfil | Fecha | Condición (presencial, remota, sin señal…) | Consentimiento firmado | Grabación en Drive | SUS |
 |---|---|---|---|---|---|---|---|
-| 1 | P1-1 | P1 | | | | | |
-| 2 | P1-2 | P1 | | | | | |
-| 3 | P1-3 | P1 | | | | | |
-| 4 | P1-4 | P1 | | | | | |
-| 5 | P1-5 | P1 | | | | | |
-| 6 | P2-1 | P2 | | | | | |
-| 7 | P2-2 | P2 | | | | | |
+| 1 | Participante1 | P1 | | | | | |
+| 2 | Participante2 | P1 | | | | | |
+| 3 | Participante3 | P1 | | | | | |
+| 4 | Participante4 | P1 | | | | | |
+| 5 | Participante5 | P1 | | | | | |
+| 6 | Participante6 | P2 | | | | | |
+| 7 | Participante7 | P2 | | | | | |
 
 Responsables de cada sesión (facilita, registra, resguarda): ver
 [prueba-usuarios.md](prueba-usuarios.md), sección 5.
 
-## 2. Resultados por tarea
+---
+
+## 2. Registro por participante (lo observado vs. lo declarado)
+
+### Participante1 (P1)
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante2 (P1)
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante3 (P1)
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante4 (P1)
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante5 (P1)
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante6 (P2, tarea 4 con el prototipo de Figma)
+- **Condición real de la sesión** (sin señal, tipo de teléfono): *(pendiente)*
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+### Participante7 (P2, tarea 4 con el prototipo de Figma)
+- **Condición real de la sesión** (sin señal, tipo de teléfono): *(pendiente)*
+- **Qué hizo (observado):** *(pendiente)*
+- **Qué declaró:** *(pendiente)*
+- **Minutos relevantes de la grabación:** *(pendiente)*
+
+---
+
+## 3. Resultados por tarea
 
 | Tarea | Umbral (prueba-usuarios.md) | Resultado obtenido | ¿Cumple? |
 |---|---|---|---|
@@ -36,41 +86,43 @@ Responsables de cada sesión (facilita, registra, resguarda): ver
 | 3. Saber si los avisos llegaron (HU-05) | Eficacia 5/5 · menos de 30 s, sin ayuda | | |
 | 4. Leer el aviso en el teléfono (HU-04, P2, prototipo de Figma) | Eficacia 2/2 sin ayuda · menos de 1 min | | |
 
-**SUS:** promedio de los 5 coordinadores (P1) ___ (umbral ≥ 70). Los 2 conductores (P2) se informan por separado: ___ y ___.
+**SUS:** promedio de los 5 coordinadores (P1) ___ (umbral ≥ 70). Los 2
+conductores (P2) se informan por separado: ___ y ___.
 
-## 3. Hallazgos por patrón
+---
 
-Un hallazgo es un **patrón**: lo vivieron 3 o más participantes del mismo
-perfil. Lo que le pasó a una o dos personas va en la sección 4.
+## 4. Hallazgos agrupados por patrón (observados en 3 o más participantes)
 
-| N.º | Descripción (qué pasó, observado) | N de 5 | Severidad | Minuto de la grabación (participante · mm:ss) |
+Un hallazgo por patrón (el mismo problema observado en **3 o más participantes**), cada uno con sus cuatro atributos:
+
+- **Descripción de la falla**
+- **Número de participantes afectados** *(expresado como conteo, no como porcentaje)*
+- **Nivel de severidad** *(`bloquea`, `entorpece` o `estético`, según la regla de decisión de [prueba-usuarios.md](prueba-usuarios.md))*
+- **Minuto de la grabación en que se observa**
+
+| # | Descripción de la falla | Participantes afectados (conteo) | Nivel de severidad | Minuto de la grabación |
 |---|---|---|---|---|
-| H1 | | | | |
+| 1 | *(pendiente)* | *(pendiente)* | *(bloquea / entorpece / estético)* | *(pendiente)* |
 
-*Severidad:* Bloquea / Entorpece / Estético, según la regla de decisión de
-[prueba-usuarios.md](prueba-usuarios.md).
-
-## 4. Observaciones aisladas
-
-| Participante | Tarea | Minuto | Observado (cita textual) | Interpretado |
-|---|---|---|---|---|
-| | | | | |
+---
 
 ## 5. Insights
 
-Escritos como afirmaciones, cada uno ligado a los hallazgos que lo respaldan.
+*(Formulados como afirmaciones, no como preguntas. Cada uno indica los hallazgos que lo respaldan.)*
 
-- **I1:** _(afirmación)_ — respaldo: H_
+1. *(pendiente)*
+
+---
 
 ## 6. Priorización
 
 La priorización la hace el equipo (la IA no prioriza). Tablero MoSCoW:
-_(enlace, a cargo de Marcelo)_. Cada mejora se liga a su hallazgo; los WON'T
-llevan su justificación.
+*(enlace pendiente)*. Cada mejora se liga a su hallazgo; los WON'T llevan su
+justificación.
 
 | Mejora | Hallazgo | MoSCoW | Justificación |
 |---|---|---|---|
-| | H_ | | |
+| | # | | |
 
 **Clasificación de las fallas:**
 
@@ -78,8 +130,10 @@ llevan su justificación.
 |---|---|---|
 | | | |
 
+---
+
 ## 7. Iteración: MUST implementadas y vueltas a probar
 
 | MUST | Hallazgo | Commit o PR | Volvió a probarse (quién, cuándo, resultado) | Aviso al participante (fecha, medio) |
 |---|---|---|---|---|
-| | H_ | | | |
+| | # | | | |

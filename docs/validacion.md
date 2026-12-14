@@ -135,24 +135,24 @@ Un hallazgo por patrón (el mismo problema observado en **3 o más participantes
 
 | # | Descripción de la falla | Participantes afectados (conteo) | Nivel de severidad | Minuto de la grabación |
 |---|---|---|---|---|
-| H1 | Los nombres de los estados no se entienden: cada pantalla usa nombres distintos para cosas parecidas (abierto, en curso, en proceso, finalizado, resuelto), y se confunde el estado del despacho («En curso») con el del imprevisto («En proceso») | 3 (Participante2, Participante4 y Participante5) | *(por definir; el resumen la califica «Alta»)* | Participante4: 2:57–4:35. Resto *(pendiente)* |
+| H1 | Los nombres de los estados no se entienden: cada pantalla usa nombres distintos para cosas parecidas (abierto, en curso, en proceso, finalizado, resuelto), y se confunde el estado del despacho («En curso») con el del imprevisto («En proceso») | 3 de 5 (Participante2, Participante4 y Participante5) | Entorpece (el resumen la califica «Alta») | Participante4: 2:57–4:35. Resto *(pendiente)* |
 
 **Hallazgos vistos en menos de 3 participantes** (no son patrón todavía; se
 siguen observando en las sesiones que faltan):
 
-| # | Hallazgo | Participantes | Evidencia | Gravedad según el resumen |
+| # | Hallazgo | Participantes | Evidencia | Nivel de severidad |
 |---|---|---|---|---|
-| A1 | Cuesta encontrar el imprevisto, el historial o los borradores después de crearlos | 2 (Participante4 y Participante5) | «¿Dónde quedó?» (Participante4, 3:55); «¿Tendré algo guardado como borrador?» | Alta / Media |
-| A10 | Las credenciales de prueba son muy largas para escribirlas en la sesión | 1 (Participante4) | Observación de quien registra | — |
-| A11 | El Coordinador quiere marcar un imprevisto como resuelto y no puede (según la matriz de permisos, finalizar le corresponde al Jefe/a de Operaciones) | 1 (Participante4) | «¿No se puede poner "resuelto"?» (5:04) | — |
-| A2 | Los accesos «Despachos» e «Imprevistos» no parecen llevar a la misma información | 2 (Participante2 y Participante4) | Participante2 entra por Despachos; Participante4 busca por otro lado y se pierde | Media |
-| A3 | No queda claro si la acción se guardó | 1 (Participante2) | «voy a verificar si esto quedó» | Media |
-| A4 | En la anulación no queda claro si se anula el despacho o el imprevisto | 1 (Participante2) | min 1:38–1:57 | Media |
-| A5 | El conductor ve patentes y casos de otros conductores | 1 (Participante5) | «salen patentes de otras personas… no deberías poder verlos» | Crítica (permisos y privacidad) |
-| A6 | El conductor ve funciones de coordinador (programar despachos, «Programa reposición») y demasiadas opciones | 1 (Participante5) | «¿dónde programaría yo un despacho?… Me vienen a mí»; «hay como harta opción» | Alta |
-| A7 | Las pantallas vacías no explican qué va a pasar («Sin despachos en curso») | 1 (Participante5) | Explora sin saber qué esperar | Media |
-| A8 | Sin «Registrar nuevo Imprevisto» ni explicación en un despacho de otro coordinador | 1 (Participante1) | Falla 1 de [pruebas.md](pruebas.md), Participante_1.MOV min 1:37–1:56 | — |
-| A9 | Código del despacho con cuatro dígitos | 2 (Participante1 y Participante3) | Falla 2 de [pruebas.md](pruebas.md) | Estético |
+| A1 | Cuesta encontrar el imprevisto, el historial o los borradores después de crearlos | 2 de 5 (Participante4 y Participante5) | «¿Dónde quedó?» (Participante4, 3:55); «¿Tendré algo guardado como borrador?» (Participante5) | Entorpece (el resumen la califica «Alta / Media») |
+| A10 | Las credenciales de prueba son muy largas para escribirlas en la sesión | 1 de 5 (Participante4) | Observación de quien registra | — |
+| A11 | El Coordinador quiere marcar un imprevisto como resuelto y no puede (según la matriz de permisos, finalizar le corresponde al Jefe/a de Operaciones) | 1 de 5 (Participante4) | «¿No se puede poner "resuelto"?» (Participante4, 5:04) | — |
+| A2 | Los accesos «Despachos» e «Imprevistos» no parecen llevar a la misma información | 2 de 5 (Participante2 y Participante4) | Participante2 entra por Despachos; Participante4 busca por otro lado y se pierde | Entorpece (el resumen la califica «Media») |
+| A3 | No queda claro si la acción se guardó | 1 de 5 (Participante2) | «voy a verificar si esto quedó» (Participante2) | Entorpece (el resumen la califica «Media») |
+| A4 | En la anulación no queda claro si se anula el despacho o el imprevisto | 1 de 5 (Participante2) | min 1:38–1:57 | Entorpece (el resumen la califica «Media») |
+| A5 | El conductor ve patentes y casos de otros conductores | 1 de 5 (Participante5) | «salen patentes de otras personas… no deberías poder verlos» (Participante5) | Bloquea (el resumen la califica «Crítica»; permisos y privacidad) |
+| A6 | El conductor ve funciones de coordinador (programar despachos, «Programa reposición») y demasiadas opciones | 1 de 5 (Participante5) | «¿dónde programaría yo un despacho?… Me vienen a mí»; «hay como harta opción» (Participante5) | Entorpece (el resumen la califica «Alta») |
+| A7 | Las pantallas vacías no explican qué va a pasar («Sin despachos en curso») | 1 de 5 (Participante5) | Explora sin saber qué esperar | Entorpece (el resumen la califica «Media») |
+| A8 | Sin «Registrar nuevo Imprevisto» ni explicación en un despacho de otro coordinador | 1 de 5 (Participante1) | Falla 1 de [pruebas.md](pruebas.md), Participante_1.MOV min 1:37–1:56 | — |
+| A9 | Código del despacho con cuatro dígitos | 2 de 5 (Participante1 y Participante3) | Falla 2 de [pruebas.md](pruebas.md) | Es estético |
 
 **Revisión técnica de A5 y A6.** Las APIs reales de la app filtran por
 conductor: `/api/despachos` y `/api/despachos/[id]` solo devuelven los
@@ -178,7 +178,7 @@ confirmarlo con la grabación.
 ## 6. Priorización
 
 La priorización la hace el equipo (la IA no prioriza). Tablero MoSCoW:
-*(enlace pendiente)*. Cada mejora se liga a su hallazgo; los WON'T llevan su
+[Tablero MoSCoW en Notion](https://app.notion.com/p/436498f17d478006be00f901f8ea8b2d?v=436498f17d478016abb7000c319219ac). Cada mejora se liga a su hallazgo; los WON'T llevan su
 justificación.
 
 Recomendaciones del resumen del equipo, con su prioridad:
@@ -210,3 +210,35 @@ Las dos filas de abajo son correcciones ya hechas en el código. Falta que el eq
 |---|---|---|---|---|
 | Se quitaron los enlaces «Otras pantallas (maqueta)» del inicio del conductor, del área del coordinador y del supervisor, y del menú de /imprevistos. Las pantallas de maqueta siguen existiendo, pero no se llega a ellas desde la app | A5, A6 | *(pendiente)* | *(pendiente: repetir la sesión de Participante5)* | *(pendiente)* |
 | Mensaje que explica por qué no se puede registrar en un despacho ajeno | A8 (falla 1) | *(pendiente)* | *(pendiente)* | *(pendiente)* |
+
+
+---
+
+## 8. Reunión con cliente (contraste con criterios de aceptación y solicitudes de cambio)
+
+- **Contraparte (rol):** Ingeniera de proyectos (Coordinadora de despachos).
+- **Objetivo:** Contrastar la aplicación implementada con los criterios de aceptación acordados en [historias.md](historias.md) y registrar la clasificación y respuesta del equipo frente a cada solicitud de cambio.
+
+### 8.1 Contraste con los criterios de aceptación acordados
+
+| Historia / Criterio | Resultado observado en la reunión | Observaciones |
+|---|---|---|
+| **HU-01 (`C1`, `C2`) · Registrar un imprevisto de un despacho en curso** | **Cumplido** | Se verificó el registro completo indicando planta, tipo de imprevisto (*carga no lista*, *retraso* o *camión en espera*) y breve descripción, con generación de folio y validación de campos obligatorios. |
+| **HU-02 (`C3`, `C4`) · Buscar despacho y consultar su estado** | **Cumplido con solicitudes de mejora** | Se cumplieron la búsqueda, selección y consulta del estado del despacho. La contraparte levantó tres solicitudes de cambio sobre la pantalla de estado del despacho (sección 8.2). |
+| **HU-05 (`C5`) · Ver el estado de los avisos** | **Cumplido según alcance del MVP (pendiente de prueba real)** | Los avisos continúan en estado «Pendiente» con su nota informativa, tal como se acordó para esta fase. La cliente solicitó que el envío real se pruebe en una etapa posterior y pidió estimar el costo de esa implementación. |
+| **HU-06 (`C6`, `C7`) · Corregir tipo y anular imprevisto propio** | **Cumplido** | Sin observaciones adicionales en la sesión. |
+
+### 8.2 Solicitudes de cambio y respuesta del equipo
+
+Cada solicitud se clasifica en **información nueva**, **preferencia** o **reversión de una decisión**, consignando la respuesta del equipo (decisión, fundamento, costo y alcance que se dejaría fuera).
+
+| # | Solicitud del cliente | Clasificación | Decisión del equipo | Fundamento | Costo (esfuerzo e impacto) | Alcance que se dejaría fuera si se ejecuta ahora |
+|---|---|---|---|---|---|---|
+| 1 | **Cambiar la visual de la pantalla del Despacho para incluir a qué horas debe estar en cada lugar.** | **Información nueva** *(no estaba definida en `HU-02`/`C4`; actualmente `DESPACHOS` guarda solo `fecha_programada` y `fecha_real_entrega`, sin detalle horario por parada/lugar).* | **Posponer** para una iteración posterior. | El tiempo requerido para modificar el sistema y el esquema de la base de datos supera el plazo de entrega de este avance. | **Alto:** requiere modificar el esquema de BD (nuevas columnas o tabla de hitos/horarios por despacho y sus políticas RLS), actualizar la API `/api/despachos/[id]`, rediseñar la vista de despacho y re-ejecutar pruebas. | Comprometería el cierre, las pruebas funcionales ([pruebas.md](pruebas.md)) y la validación con usuarios del flujo principal comprometido para el MVP (`HU-01`, `HU-02`, `HU-05`, `HU-06`). |
+| 2 | **Incorporar los imprevistos generados dentro de la línea de tiempo del estado de cada despacho**, para entender en qué parte del proceso ocurrió cada imprevisto. | **Información nueva** *(en `C4` el historial del despacho y el listado de imprevistos se muestran por separado; actualmente `IMPREVISTOS` no registra la etapa del despacho al momento del incidente).* | **Posponer** para una iteración posterior. | Por restricción de tiempo en este avance, no alcanza el plazo para implementar y validar de forma segura la integración cronológica de imprevistos por etapa del proceso. | **Medio-alto:** requiere definir la asociación entre etapa del despacho e imprevisto, ajustar el contrato de `/api/despachos/[id]` y la vista `VistaEstadoDespacho`, y probar casos con múltiples imprevistos o anulaciones. | Restaría tiempo de ejecución y verificación a las pruebas y documentación comprometidas para la entrega actual del MVP. |
+| 3 | **Hacer más clara la descripción/etiqueta** para que se entienda que el «Estado actual» corresponde al despacho y no al imprevisto *(refuerza además el patrón `H1` de la sección 4)*. | **Preferencia** *(ajuste de redacción/claridad sobre la pantalla de `C4`, sin cambio funcional ni reversión de decisiones previas).* | **Aceptada para ejecutar luego** (no en este cierre inmediato). | Se acepta porque mejora la comprensión de la pantalla, pero se difiere a la siguiente actualización por tiempo de ejecución y verificación del despliegue actual. | **Bajo:** ajuste puntual de textos en la interfaz de estado del despacho (p. ej., especificar «Estado actual del despacho») seguido de una verificación visual y funcional acotada. | Ningún módulo funcional del MVP; sin embargo, aplicarlo ahora exigiría repetir el ciclo de despliegue y verificación antes del cierre del avance. |
+
+### 8.3 Seguimiento de avisos y estimación de costos
+
+- **Avisos en estado «Pendiente» (`HU-03`, `HU-04`, `HU-05`):** Se mantiene la decisión acordada para el MVP (sin envío automático de correos en esta fase). La cliente pidió que el envío real de avisos se pruebe posteriormente y solicitó **estimar el costo de esa implementación** (servicio externo de correo, horas de desarrollo/integración y pruebas) para evaluar la siguiente etapa.
+- **Respuesta del equipo:** No se revierte el alcance del MVP actual; la estimación de costos de implementación y las pruebas de envío real de notificaciones quedan registradas como insumo prioritario para la planificación de la próxima iteración.

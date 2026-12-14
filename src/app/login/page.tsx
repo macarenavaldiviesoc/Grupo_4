@@ -169,8 +169,7 @@ function FormularioLogin() {
         {ayuda === "rol" && (
           <p className="login-ayuda" role="status">
             Cada rol entra con su propia cuenta. Pide al equipo una cuenta de
-            prueba (@ejemplo.test) del rol que quieras probar. Con sesión
-            iniciada, «Otras pantallas (maqueta)» muestra las de todos los roles.
+            prueba (@ejemplo.test) del rol que quieras probar.
           </p>
         )}
       </div>

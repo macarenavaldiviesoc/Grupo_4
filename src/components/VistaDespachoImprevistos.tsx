@@ -7,6 +7,7 @@ import BotonCerrarSesionFull from "@/components/BotonCerrarSesionFull";
 import { formatearFechaRelativa } from "@/lib/fechas";
 import {
   claseEstado,
+  getEstadoDespachoLabel,
   getEstadoLabel,
   type DespachoDetalleResponse,
 } from "@/lib/imprevistos";
@@ -100,7 +101,7 @@ export default function VistaDespachoImprevistos({
     );
   }
 
-  const { despacho, imprevistos, puede_registrar } = datos;
+  const { despacho, imprevistos, puede_registrar, motivo_sin_registro } = datos;
   const totalImprevistos = imprevistos.length;
 
   const resumenContenido = (
@@ -170,6 +171,14 @@ export default function VistaDespachoImprevistos({
       </div>
 
       <div className="figma-spacer" />
+
+      {mostrarBotonRegistrar && !puede_registrar && motivo_sin_registro && (
+        <p className="figma-summary-box figma-helper" role="note">
+          {motivo_sin_registro === "despacho_ajeno"
+            ? `Solo puedes registrar imprevistos en los despachos a tu cargo. Este despacho está a cargo de ${despacho.coordinador_nombre ?? "otro coordinador"}.`
+            : `Este despacho está «${getEstadoDespachoLabel(despacho.estado)}». Solo se registran imprevistos en despachos en curso o con imprevisto.`}
+        </p>
+      )}
 
       {mostrarBotonRegistrar && puede_registrar && (
         <Link

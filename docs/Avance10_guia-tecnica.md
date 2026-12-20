@@ -1,6 +1,6 @@
 # Guía técnica — Registro de imprevistos en despachos
 
-**Para quién es esta guía:** para quien va a **mantener** el sistema o **instalarlo** desde cero: soporte, informática, u otro equipo de desarrollo que lo reciba. No es para quien lo usa a diario (eso está en la [guía de uso](guia-de-uso.md)) ni para quien solo quiere saber qué es (eso está en el [README](../Readme.md)).
+**Para quién es esta guía:** para quien va a **mantener** el sistema o **instalarlo** desde cero: soporte, informática, u otro equipo de desarrollo que lo reciba. No es para quien lo usa a diario (eso está en la [guía de uso](Avance10_guia-de-uso.md)) ni para quien solo quiere saber qué es (eso está en el [README](../Readme.md)).
 
 **Qué encontrará aquí:**
 
@@ -128,10 +128,10 @@ Lista visible, no secreta del equipo (el atajo de hoy se cobra después):
 |---|---|---|
 | **Supabase Free se pausa** tras ~7 días de baja actividad | Un proyecto gratuito sin uso deja de responder, **sin aviso previo** | Iniciar sesión al menos una vez por semana; al pausarse, reactivarlo desde el panel |
 | **Respaldo manual de datos** | En el plan gratuito no hay respaldo diario ni recuperación a un punto en el tiempo | Definir cada cuánto se exporta (`CSV`/`SQL`), dónde queda la copia y quién revisa que exista. Hoy: sin responsable asignado |
-| **Vercel Hobby es solo para uso no comercial** | Operar el sistema en una empresa exige pasarlo al plan Pro (USD 20/mes) | Decidir quién paga antes de pasar a piloto (ver [integración organizacional](integracion-organizacional.md)) |
+| **Vercel Hobby es solo para uso no comercial** | Operar el sistema en una empresa exige pasarlo al plan Pro (USD 20/mes) | Decidir quién paga antes de pasar a piloto (ver [integración organizacional](Avance10_integracion-organizacional.md)) |
 | **Cuentas atadas a correos personales** | Si un integrante se va, las credenciales quedan huérfanas | Traspasar titularidad de cuentas (GitHub, Vercel, Supabase, Google Drive, Notion, Figma) según el paquete de traspaso |
 | **Dependencias desactualizadas** | Dependabot avisa de vulnerabilidades en GitHub | Revisar los avisos de seguridad del repositorio y actualizar con prueba del recorrido principal antes de hacer `push` |
-| **Costos mensuales** | Hoy USD 0; operación real entre USD 45 y 65 al mes | Detalle de planes y escenarios en [docs/integracion-organizacional.md](integracion-organizacional.md), sección de costos y vencimientos |
+| **Costos mensuales** | Hoy USD 0; operación real entre USD 45 y 65 al mes | Detalle de planes y escenarios en [docs/Avance10_integracion-organizacional.md](Avance10_integracion-organizacional.md), sección de costos y vencimientos |
 
 ---
 

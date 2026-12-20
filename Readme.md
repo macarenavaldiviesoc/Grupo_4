@@ -16,12 +16,12 @@ Aplicación web para que el **Coordinador de Despacho** registre imprevistos de 
 |---|---|---|
 | Este README | Quien llega al repositorio | ¿Qué es esto, me sirve y en qué estado está? |
 | [Roadmap de Continuidad en Notion](https://app.notion.com/p/Avance-10-Roadmap-de-continuidad-43c498f17d4780b7b142c73e87943777?source=copy_link) | Quien pretende utilizar este desarrollo | ¿Cómo mantengo funcionando y de que funciones debo agregar? |
-| [Guía de uso](docs/guia-de-uso.md) | Quien va a usarlo en su trabajo | ¿Cómo hago mi tarea, paso a paso? |
-| [Guía técnica](docs/guia-tecnica.md) | Quien lo mantiene o lo instala | ¿Cómo lo levanto desde cero y por qué está así? |
+| [Guía de uso](docs/Avance10_guia-de-uso.md) | Quien va a usarlo en su trabajo | ¿Cómo hago mi tarea, paso a paso? |
+| [Guía técnica](docs/Avance10_guia-tecnica.md) | Quien lo mantiene o lo instala | ¿Cómo lo levanto desde cero y por qué está así? |
 
 Complementos:
 
-- [Integración organizacional y continuidad](docs/integracion-organizacional.md): mapa de actores, matriz RACI, costos y vencimientos, paquete de traspaso y condiciones para pasar a piloto (trabajado en la clase 8.1).
+- [Integración organizacional y continuidad](docs/Avance10_integracion-organizacional.md): mapa de actores, matriz RACI, costos y vencimientos, paquete de traspaso y condiciones para pasar a piloto (trabajado en la clase 8.1).
 - [Historias de usuario](docs/historias.md) · [Arquitectura y camino delgado](docs/arquitectura.md) · [Permisos](docs/permisos.md) · [Robustecimiento](docs/robustecimiento.md) · [Pruebas](docs/pruebas.md) · [Bitácora de uso de IA](docs/bitacora-ia/bitacora.md).
 
 **Enlaces principales**
@@ -31,9 +31,9 @@ Complementos:
 | Aplicación publicada (requiere inicio de sesión desde el Avance 8) | <https://grupo-4-sigma.vercel.app/> |
 | Video de las pruebas de rotura (Avance 8) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
 | Video de demostración de la PoC (Avance 7) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) |
-| Guía de uso (Avance 10) | [docs/guia-de-uso.md](docs/guia-de-uso.md) |
-| Guía técnica (Avance 10) | [docs/guia-tecnica.md](docs/guia-tecnica.md) |
-| Integración organizacional y continuidad (Avance 10, clase 8.1) | [docs/integracion-organizacional.md](docs/integracion-organizacional.md) |
+| Guía de uso (Avance 10) | [docs/Avance10_guia-de-uso.md](docs/Avance10_guia-de-uso.md) |
+| Guía técnica (Avance 10) | [docs/Avance10_guia-tecnica.md](docs/Avance10_guia-tecnica.md) |
+| Integración organizacional y continuidad (Avance 10, clase 8.1) | [docs/Avance10_integracion-organizacional.md](docs/Avance10_integracion-organizacional.md) |
 | Robustecimiento: reglas de validación y pruebas | [docs/robustecimiento.md](docs/robustecimiento.md) |
 | Permisos: matriz, políticas RLS y pruebas de rotura | [docs/permisos.md](docs/permisos.md) |
 | Prototipo en Figma | [Entrega 4](https://www.figma.com/design/LsDxkm3a9WNEiHiWuEvOw0/Entrega-4--copia-?node-id=95-2) |
@@ -137,7 +137,7 @@ Para correrla en un computador propio (solo desarrollo):
      5. En **Authentication → Users → Add user** (con «Auto Confirm User»), crear las cuentas de prueba. Después, ejecutar el paso 7 de avance8-supabase.sql para vincular sus correos a los usuarios ficticios 101 (Coordinador) y 103 (Jefe), y el paso 8 para verificar.
      6. Para el plan de pruebas (fila 2 de C5), ejecutar [docs/sql/avance9-despacho-sin-conductor.sql](docs/sql/avance9-despacho-sin-conductor.sql), que crea el despacho ficticio 1005 sin conductor asignado.
 
-El detalle de cada paso, con las decisiones técnicas y sus motivos, está en la [guía técnica](docs/guia-tecnica.md).
+El detalle de cada paso, con las decisiones técnicas y sus motivos, está en la [guía técnica](docs/Avance10_guia-tecnica.md).
 
 ---
 
@@ -148,7 +148,7 @@ El detalle de cada paso, con las decisiones técnicas y sus motivos, está en la
 - **Coordinador de Despacho:** registrar un imprevisto (elegir un despacho propio, el tipo y la descripción), ver el listado de imprevistos con su estado, cambiar el tipo y anular los propios mientras estén abiertos, indicando el motivo.
 - **Jefe/a de Operaciones:** ver el listado, cambiar el tipo y cerrar los imprevistos de los despachos que supervisa, con la descripción de la resolución.
 
-La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md). El paso a paso, con una captura por cada paso decisivo, está en la [guía de uso](docs/guia-de-uso.md).
+La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md). El paso a paso, con una captura por cada paso decisivo, está en la [guía de uso](docs/Avance10_guia-de-uso.md).
 
 **Videos:** en [esta carpeta de Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing) están el recorrido de la PoC (Avance 7) y las pruebas de rotura con las dos cuentas de prueba (Avance 8).
 
@@ -175,7 +175,7 @@ La matriz completa de permisos está en [docs/permisos.md](docs/permisos.md). El
   - **Parte B, seguridad ([docs/permisos.md](docs/permisos.md)):** inicio de sesión con Supabase Auth, verificación de rol y pertenencia en el servidor, políticas RLS y pruebas de rotura con dos cuentas de roles distintos.
   - SQL ejecutado en Supabase (restricciones, roles y RLS activado en las 8 tablas), dos cuentas de prueba creadas y vinculadas, variables configuradas en Vercel y video de las pruebas de rotura ([Google Drive](https://drive.google.com/drive/folders/1p0eljQNjPvJON0yX9kPhgGzzr6emPcjJ?usp=sharing)).
 - **Avance 9 (validación):** alcance del MVP definido (HU-01, HU-02, HU-05 y HU-06); plan de pruebas con 21 filas ([docs/pruebas.md](docs/pruebas.md)); esquema de la base de datos ([src/supabase/esquema.sql](src/supabase/esquema.sql)); sesiones con participantes, reunión con quien decide y análisis ([docs/validacion.md](docs/validacion.md)).
-- **Avance 10 (documentación):** este README actualizado con el estado real y lo que el sistema no hace, [guía de uso](docs/guia-de-uso.md), [guía técnica](docs/guia-tecnica.md) e [integración organizacional y continuidad](docs/integracion-organizacional.md), con los enlaces probados desde fuera del equipo.
+- **Avance 10 (documentación):** este README actualizado con el estado real y lo que el sistema no hace, [guía de uso](docs/Avance10_guia-de-uso.md), [guía técnica](docs/Avance10_guia-tecnica.md) e [integración organizacional y continuidad](docs/Avance10_integracion-organizacional.md), con los enlaces probados desde fuera del equipo.
 
 **En curso:**
 
